@@ -6,7 +6,7 @@
 // Local preview automatically loads .env.local; secret files must stay out of Git.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "detalabs-ai",
+  "name": "detalabs-ai-app",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-24",
   "compatibility_flags": ["nodejs_compat"],

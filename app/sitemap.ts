@@ -1,3 +1,4 @@
+import { hasSupabaseConfig } from "@/lib/supabase-config";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 import { services } from "@/content/site";
@@ -27,10 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
   try {
-    if (
-      process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    ) {
+    if (hasSupabaseConfig()) {
       for (const post of await getPublicBlogs()) {
         entries.push({
           url: `${siteUrl}/blog/${post.slug}`,

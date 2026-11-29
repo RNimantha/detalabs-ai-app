@@ -1,3 +1,4 @@
+import { hasSupabaseConfig } from "@/lib/supabase-config";
 import { Section, Container, Action } from "@/components/marketing/shared";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -26,11 +27,9 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post =
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-      ? await getBlogBySlug((await params).slug)
-      : null;
+  const post = hasSupabaseConfig()
+    ? await getBlogBySlug((await params).slug)
+    : null;
   if (!post) {
     return {
       title: "Post Not Found",
@@ -72,11 +71,9 @@ export default async function BlogPostPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const post =
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-      ? await getBlogBySlug((await params).slug)
-      : null;
+  const post = hasSupabaseConfig()
+    ? await getBlogBySlug((await params).slug)
+    : null;
 
   if (!post) {
     notFound();

@@ -2,6 +2,8 @@
 
 Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and the server-only `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and your deployment environment. Never expose the service role key in a browser variable.
 
+For Cloudflare production, use the server runtime bindings `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`. They take precedence over the `NEXT_PUBLIC_` aliases and keep server-rendered articles working when a CI build has no public Supabase variables.
+
 ## New installation
 
 1. Add this project's direct or session-pooler Postgres connection string as `SUPABASE_DB_URL` in `.env.local`, including the database password, then run `npm run db:migrate`. The script verifies that the database URL matches the configured Supabase project and applies the blog schema and storage policies in one transaction. Keep this URL server-only. Alternatively, run `complete-schema.sql` followed by `storage-policies.sql` in the Supabase SQL Editor.

@@ -36,6 +36,13 @@ function fixture({ row, userId = "auth-user", authError = null } = {}) {
         },
       },
       require(name) {
+        if (name === "@/lib/supabase-config")
+          return {
+            getSupabaseConfig: () => ({
+              url: "https://test.invalid",
+              anonKey: "mock",
+            }),
+          };
         if (name === "@/supabase/server")
           return { supabaseAdmin: { from: () => query } };
         if (name === "@supabase/supabase-js")

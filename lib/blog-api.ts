@@ -1,3 +1,4 @@
+import { hasSupabaseConfig } from "@/lib/supabase-config";
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { validateAdminSession } from "@/lib/admin-auth";
@@ -11,11 +12,7 @@ export class BlogHttpError extends Error {
   }
 }
 export function requireBlogConfiguration(admin = false) {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    (admin && !process.env.SUPABASE_SERVICE_ROLE_KEY)
-  ) {
+  if (!hasSupabaseConfig(admin)) {
     throw new BlogHttpError(
       503,
       "The blog service is not configured. Please contact the site administrator.",

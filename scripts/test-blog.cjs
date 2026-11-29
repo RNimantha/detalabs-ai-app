@@ -8,6 +8,7 @@ const ts = require("typescript");
 function fixture({
   respond = () => ({ data: null, error: null }),
   authenticated = true,
+  runtimeOnly = false,
 } = {}) {
   const calls = [],
     cache = new Map();
@@ -59,11 +60,17 @@ function fixture({
         File,
         Buffer,
         process: {
-          env: {
-            NEXT_PUBLIC_SUPABASE_URL: "https://mock.invalid",
-            NEXT_PUBLIC_SUPABASE_ANON_KEY: "mock",
-            SUPABASE_SERVICE_ROLE_KEY: "mock",
-          },
+          env: runtimeOnly
+            ? {
+                SUPABASE_URL: "https://runtime.invalid",
+                SUPABASE_ANON_KEY: "runtime-anon",
+                SUPABASE_SERVICE_ROLE_KEY: "runtime-service",
+              }
+            : {
+                NEXT_PUBLIC_SUPABASE_URL: "https://mock.invalid",
+                NEXT_PUBLIC_SUPABASE_ANON_KEY: "mock",
+                SUPABASE_SERVICE_ROLE_KEY: "mock",
+              },
         },
         require(name) {
           if (name === "@/supabase/server")
@@ -228,14 +235,12 @@ test("post creation sanitizes content and defaults to a draft", async () => {
       error: null,
     }),
   });
-  const response = await f
-    .load("app/api/admin/blogs/route.ts")
-    .POST(
-      request("/api/admin/blogs", {
-        ...valid,
-        content: '<p onclick="bad()">Safe</p>',
-      }),
-    );
+  const response = await f.load("app/api/admin/blogs/route.ts").POST(
+    request("/api/admin/blogs", {
+      ...valid,
+      content: '<p onclick="bad()">Safe</p>',
+    }),
+  );
   assert.equal(response.status, 201);
   const row = f.calls
     .flatMap((q) => q.actions)
@@ -275,17 +280,15 @@ test("comment submission forces moderation and does not echo personal data", asy
       error: null,
     }),
   });
-  const response = await f
-    .load("app/api/blog/[slug]/comments/route.ts")
-    .POST(
-      request("/api/blog/a-post/comments", {
-        author_name: "Reader",
-        author_email: "private@example.com",
-        content: "Hello",
-        is_approved: true,
-      }),
-      context,
-    );
+  const response = await f.load("app/api/blog/[slug]/comments/route.ts").POST(
+    request("/api/blog/a-post/comments", {
+      author_name: "Reader",
+      author_email: "private@example.com",
+      content: "Hello",
+      is_approved: true,
+    }),
+    context,
+  );
   assert.equal(response.status, 201);
   assert.doesNotMatch(
     JSON.stringify(await response.json()),
@@ -345,23 +348,56 @@ test("view deduplication returns actual counts without incrementing cached count
 
 test("concurrent posts with the same title retry a URL collision", async () => {
   let inserts = 0;
-  const f = fixture({ respond: q => {
-    if (!q.actions.some(a => a[0] === 'insert')) return { data: null, error: null };
-    inserts++;
-    return inserts === 1 ? { data: null, error: { code: '23505' } } : { data: { id: 'created' }, error: null };
-  } });
-  await f.load('lib/blog-db.ts').createBlog(valid);
-  const rows = f.calls.flatMap(q => q.actions).filter(a => a[0] === 'insert').map(a => a[1]);
-  assert.equal(rows.length, 2); assert.equal(rows[0].slug, 'a-useful-post'); assert.notEqual(rows[0].slug, rows[1].slug);
+  const f = fixture({
+    respond: (q) => {
+      if (!q.actions.some((a) => a[0] === "insert"))
+        return { data: null, error: null };
+      inserts++;
+      return inserts === 1
+        ? { data: null, error: { code: "23505" } }
+        : { data: { id: "created" }, error: null };
+    },
+  });
+  await f.load("lib/blog-db.ts").createBlog(valid);
+  const rows = f.calls
+    .flatMap((q) => q.actions)
+    .filter((a) => a[0] === "insert")
+    .map((a) => a[1]);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].slug, "a-useful-post");
+  assert.notEqual(rows[0].slug, rows[1].slug);
 });
 
 test("image upload rejects SVG, missing files and disguised content", async () => {
-  for (const file of [new File(['<svg/>'], 'bad.svg', { type: 'image/svg+xml' }), new File(['not an image'], 'bad.png', { type: 'image/png' }), 'not-a-file']) {
+  for (const file of [
+    new File(["<svg/>"], "bad.svg", { type: "image/svg+xml" }),
+    new File(["not an image"], "bad.png", { type: "image/png" }),
+    "not-a-file",
+  ]) {
     const f = fixture();
-    const body = new FormData(); body.append('file', file);
-    const { NextRequest } = require('next/server');
-    const req = new NextRequest('http://localhost/api/admin/upload-image', { method: 'POST', headers: { cookie: 'admin_session=mock' }, body });
-    const response = await f.load('app/api/admin/upload-image/route.ts').POST(req);
-    assert.equal(response.status, 400); assert.equal(f.calls.length, 0);
+    const body = new FormData();
+    body.append("file", file);
+    const { NextRequest } = require("next/server");
+    const req = new NextRequest("http://localhost/api/admin/upload-image", {
+      method: "POST",
+      headers: { cookie: "admin_session=mock" },
+      body,
+    });
+    const response = await f
+      .load("app/api/admin/upload-image/route.ts")
+      .POST(req);
+    assert.equal(response.status, 400);
+    assert.equal(f.calls.length, 0);
   }
+});
+
+test("runtime-only Cloudflare bindings configure blog access without build-time public values", () => {
+  const f = fixture({ runtimeOnly: true });
+  const config = f.load("lib/supabase-config.ts");
+  assert.equal(config.hasSupabaseConfig(), true);
+  assert.equal(config.hasSupabaseConfig(true), true);
+  assert.equal(config.getSupabaseConfig().url, "https://runtime.invalid");
+  assert.doesNotThrow(() =>
+    f.load("lib/blog-api.ts").requireBlogConfiguration(true),
+  );
 });

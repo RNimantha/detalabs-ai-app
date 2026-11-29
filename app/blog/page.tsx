@@ -1,3 +1,4 @@
+import { hasSupabaseConfig } from "@/lib/supabase-config";
 import Link from "next/link";
 import Image from "next/image";
 import { formatBlogDate } from "@/lib/blog-format";
@@ -10,13 +11,8 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata("Insights", blog.description, "/blog");
 export default async function BlogPage() {
   let posts: Blog[] = [];
-  let unavailable =
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  let unavailable = !hasSupabaseConfig();
+  if (hasSupabaseConfig()) {
     try {
       const { getPublicBlogs } = await import("@/lib/blog-db");
       posts = await getPublicBlogs();

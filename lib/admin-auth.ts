@@ -1,3 +1,4 @@
+import { getSupabaseConfig } from "@/lib/supabase-config";
 import { supabaseAdmin } from "@/supabase/server";
 import bcrypt from "bcryptjs";
 import { createClient } from "@supabase/supabase-js";
@@ -102,17 +103,14 @@ export async function authenticateAdmin(
   if (admin.password.startsWith("supabase-auth:")) {
     // Only explicitly linked admin rows can use Supabase Auth credentials.
     const authUserId = admin.password.slice("supabase-auth:".length);
-    const auth = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false,
-        },
+    const config = getSupabaseConfig();
+    const auth = createClient(config.url, config.anonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
       },
-    );
+    });
     const result = await auth.auth.signInWithPassword({
       email: admin.email,
       password,

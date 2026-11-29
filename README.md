@@ -275,6 +275,8 @@ The repository uses OpenNext and Cloudflare **Workers**, with settings in `open-
 
 For repository-connected Workers Builds, the configured workflow is build command `npm run build:cloudflare` and deploy command `npx wrangler deploy`.
 
+For the blog and admin, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` as runtime variables or secrets on the production Worker. The server prefers these runtime bindings and accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as local/backward-compatible alternatives. With the runtime bindings configured, a GitHub build does not need to inline the public Supabase values for server-rendered Insights pages. The production Worker is `detalabs-ai-app`, which serves `detalabsai.com`.
+
 Provision `GOOGLE_LEADS_WEBHOOK_SECRET` as a runtime secret, for example with `npx wrangler secret put GOOGLE_LEADS_WEBHOOK_SECRET`. Blog and admin also need the Supabase values. Use your own Google deployment URL when appropriate.
 
 Build output is generated in `.open-next/`. Cloudflare image optimization is disabled by the build configuration because the shipped images are already compressed.
