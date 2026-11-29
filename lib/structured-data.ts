@@ -36,10 +36,13 @@ export function organizationGraph() {
         telephone: site.phone,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Colombo",
-          addressCountry: "LK",
+          streetAddress: site.addressParts.street,
+          addressLocality: site.addressParts.locality,
+          postalCode: site.addressParts.postalCode,
+          addressCountry: site.addressParts.country,
         },
         areaServed: "Worldwide",
+        ...(site.social.some((s) => s.url) ? { sameAs: site.social.filter((s) => s.url).map((s) => s.url) } : {}),
         knowsAbout: [
           "Artificial intelligence",
           "Machine learning",

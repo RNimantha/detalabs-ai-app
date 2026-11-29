@@ -5,7 +5,39 @@ export const site = {
   email: "info@detalabsai.com",
   phone: "+94 74 195 7668",
   location: "Colombo, Sri Lanka",
+  address: "Level 12, One Galle Face Tower, 1A Centre Road, Colombo 00200, Sri Lanka",
+  addressParts: {
+    street: "Level 12, One Galle Face Tower, 1A Centre Road",
+    locality: "Colombo",
+    postalCode: "00200",
+    country: "LK",
+  },
+  addressLines: ["Level 12, One Galle Face Tower", "1A Centre Road", "Colombo 00200", "Sri Lanka"],
+  officeLabel: "Colombo (HQ)",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=One+Galle+Face+Tower%2C+1A+Centre+Road%2C+Colombo+00200",
   consultation: "Book a consultation",
+  headerCta: "Let's talk",
+  followLabel: "Follow us",
+  footerLabels: {
+    getInTouch: "Get in touch",
+    menu: "Menu",
+    products: "Products",
+    office: "Office",
+    directions: "Get directions",
+  },
+  footerMenu: [
+    { label: "About us", href: "/about" },
+    { label: "Work", href: "/work" },
+    { label: "Real Estate", href: "/real-estate" },
+    { label: "Insights", href: "/blog" },
+    { label: "Contact", href: "/contact" },
+  ],
+  // Company profiles. An entry with an empty url is hidden until the link is added.
+  social: [
+    { network: "linkedin", label: "LinkedIn", url: "" },
+    { network: "instagram", label: "Instagram", url: "" },
+    { network: "youtube", label: "YouTube", url: "" },
+  ],
   exploreProduct: "Explore StelVoice",
   nav: [
     { label: "Real Estate", href: "/real-estate" },
@@ -59,6 +91,32 @@ export const services = [
     icon: "data",
   },
   {
+    slug: "data-engineering",
+    title: "Data Engineering",
+    intro: "Build the pipelines and data foundations your reporting and AI depend on.",
+    capabilities: [
+      "Data pipelines & ETL / ELT",
+      "Data warehouses & lakehouses",
+      "Data quality & deduplication",
+      "Cloud data platforms",
+    ],
+    link: "Explore data engineering",
+    icon: "pipeline",
+  },
+  {
+    slug: "ai-native-software-engineering",
+    title: "AI-native Software Engineering",
+    intro: "Custom software with AI built into the workflow, engineered to fit your business logic.",
+    capabilities: [
+      "AI-powered business applications",
+      "Agent and LLM integrations",
+      "APIs & system integrations",
+      "Testing, CI/CD & maintenance",
+    ],
+    link: "Explore AI-native software engineering",
+    icon: "software",
+  },
+  {
     slug: "ai-marketing",
     title: "AI Marketing",
     intro: "Connect your message to the right audience, then learn what works.",
@@ -83,6 +141,19 @@ export const services = [
     ],
     link: "Explore web development",
     icon: "web",
+  },
+  {
+    slug: "product-design-data-visualization",
+    title: "Product Design & Data Visualization",
+    intro: "Clear interfaces and dashboards that make complex systems easy to use.",
+    capabilities: [
+      "UX research & product design",
+      "Prototypes & design systems",
+      "Dashboards & data visualization",
+      "Reporting for decision makers",
+    ],
+    link: "Explore product design & data visualization",
+    icon: "design",
   },
 ] as const;
 export type Service = (typeof services)[number];
@@ -163,7 +234,10 @@ export type ClientLogo = {
   wordmark?: string;
 };
 export const clientLogos: ClientLogo[] = [
-  { name: "Varvani Media", logo: "/clients/varvani-media.png", width: 600, height: 162, treatment: "multiply" },
+  { name: "Toyota Thailand", logo: "/clients/toyota-thailand.png", width: 903, height: 160, treatment: "darken" },
+  { name: "Prime Lands Sri Lanka", logo: "/clients/prime-lands.png", width: 640, height: 160, treatment: "darken" },
+  { name: "Home Lands Sri Lanka", logo: "/clients/home-lands.png", width: 814, height: 160, treatment: "darken" },
+  { name: "Varvani Media", logo: "/clients/varvani-media-transparent.png", width: 600, height: 162, treatment: "darken" },
   { name: "Inner Circle Management", logo: "/clients/inner-circle.png", width: 240, height: 240, treatment: "mono", wordmark: "Inner Circle" },
   { name: "BenCo Realty", logo: "/clients/benco-realty.png", width: 640, height: 210, treatment: "darken" },
 ];
@@ -176,7 +250,7 @@ export const home = {
   subhead:
     "AI engineering, data science & machine learning, AI marketing, and web development, from one team that connects your idea to the people who need it.",
   heroNote: "From a focused first project to a full product launch.",
-  servicesEyebrow: "FOUR DISCIPLINES. ONE TEAM.",
+  servicesEyebrow: "SEVEN DISCIPLINES. ONE TEAM.",
   servicesTitle: "Everything your next idea needs.",
   servicesIntro:
     "Bring us a specific challenge or a product to build. We connect the technical work with the way it reaches your customers.",
@@ -237,6 +311,81 @@ export const home = {
   realEstateCaseLink: "Read the case study",
   realEstateLink: "See how we help real estate teams",
   clientsLabel: "Teams we work with",
+  // Homepage layout (2026-11 redesign). Facts here must already be published elsewhere.
+  heroKicker: "AI STUDIO · COLOMBO, SRI LANKA · SINCE 2022",
+  heroCta: "Book a free consultation",
+  deliverLabel: "WHAT WE DELIVER",
+  deliverItems: [
+    "70% lower running cost after our StelVoice redesign",
+    "Every sales call scored, mapped and coached",
+    "Sinhala A/L exam papers with marking schemes",
+    "Property films from floor plans, before anything is built",
+    "Small fine-tuned models for private, low-cost AI",
+    "Forecasts with probabilities, not single guesses",
+  ],
+  industriesTitle: "Industries we work with",
+  industriesIntro:
+    "From property developers and insurers to classrooms and clinics, we learn how your industry works before we build for it.",
+  industries: [
+    { label: "Real estate and property", href: "/real-estate", icon: "building" },
+    { label: "Education", href: "/products/exora", icon: "education" },
+    { label: "Insurance", href: "/services/ai-native-software-engineering", icon: "insurance" },
+    { label: "Marketing and advertising", href: "/services/ai-marketing", icon: "marketing" },
+    { label: "Medical solutions", href: "/services/data-science", icon: "medical" },
+    { label: "Sales teams and call centres", href: "/products/stelvoice", icon: "phone" },
+    { label: "Fashion and retail brands", href: "/services/ai-marketing", icon: "retail" },
+    { label: "Startups and SaaS", href: "/services/web-development", icon: "launch" },
+  ],
+  stats: [
+    { value: "2022", label: "Building together since" },
+    { value: "7", label: "Disciplines, one team" },
+    { value: "2", label: "Products of our own" },
+  ],
+  statsText: "Meet the founders and see how we work.",
+  statsLink: "More about us",
+  projectsTitle: "Work we have delivered",
+  projectsLink: "Explore our work",
+  projects: [
+    {
+      tag: "Real estate",
+      title: "StelVoice for a Sri Lankan real estate developer",
+      href: "/real-estate#case-study",
+      image: "/stelvoice/dashboard.webp",
+    },
+    {
+      tag: "Property films",
+      title: "Property films from floor plans and 3D models",
+      href: "/real-estate",
+      image: "/media/real-estate/posters/hero_villa_film.jpg",
+    },
+    {
+      tag: "Education",
+      title: "Exora AI: Sinhala exam papers for A/L teachers",
+      href: "/products/exora",
+      image: "/exora/paper-builder.webp",
+    },
+    {
+      tag: "AI engineering",
+      title: "From research trend to working prototype with AI agents",
+      href: "/work/research-to-prototype-agents",
+      caseSlug: "research-to-prototype-agents",
+    },
+    {
+      tag: "Data science",
+      title: "Forecasting under uncertainty with simulation",
+      href: "/work/simulation-forecasting",
+      caseSlug: "simulation-forecasting",
+    },
+  ],
+  statementStart: "We bring",
+  statementPillA: "AI engineering",
+  statementMiddle: "and",
+  statementPillB: "creative production",
+  statementEnd: "together, under one roof.",
+  statementCta: "Talk to our team",
+  talkTitle: "Let's talk",
+  talkText: "Book a free consultation. Tell us what you want to build, improve or bring to market.",
+  talkNote: "You speak directly to the founders. Based in Sri Lanka (GMT+5:30), calls booked in your working hours.",
   insightsEyebrow: "LATEST INSIGHTS",
   insightsTitle: "Notes from the studio.",
   insightsIntro:

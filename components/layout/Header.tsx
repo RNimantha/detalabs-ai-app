@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { site, services } from "@/content/site";
 import { Container } from "@/components/marketing/shared";
 
@@ -179,7 +179,8 @@ export default function Header() {
               href="/contact"
               onClick={() => setOpen(false)}
             >
-              {site.consultation}
+              {site.headerCta}
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </nav>
         </Container>

@@ -154,29 +154,37 @@ export default function ContactForm() {
           )}
         </div>
       </div>
-      <fieldset
-        className="consultation-services"
-        data-invalid={!!errors.service}
-        aria-describedby={errors.service ? "service-error" : undefined}
-      >
-        <legend>
+      <div className="consultation-field">
+        <label htmlFor="service">
           {contact.fields.service}
           <span aria-hidden="true"> *</span>
-        </legend>
-        <div className="consultation-service-grid">
-          {contact.services.map((service) => (
-            <label className="consultation-service" key={service}>
-              <input type="radio" name="service" value={service} required />
-              <span>{service}</span>
-            </label>
-          ))}
+        </label>
+        <div className="consultation-select">
+          <select
+            id="service"
+            name="service"
+            required
+            defaultValue=""
+            aria-invalid={!!errors.service}
+            aria-describedby={errors.service ? "service-error" : undefined}
+          >
+            <option value="" disabled>
+              {contact.chooseService}
+            </option>
+            {contact.services.map((service) => (
+              <option key={service} value={service}>
+                {service}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
         </div>
         {errors.service && (
           <p className="field-error" id="service-error">
             {errors.service}
           </p>
         )}
-      </fieldset>
+      </div>
       <div className="consultation-field">
         <label htmlFor="message">
           {contact.fields.message}

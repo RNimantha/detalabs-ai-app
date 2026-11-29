@@ -4,17 +4,22 @@ import { contact } from "@/content/pages";
 import { site, services } from "@/content/site";
 import { pageMetadata, absoluteUrl, schemaIds } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
-import { Section, Container } from "@/components/marketing/shared";
+import { PageHero, V2Page } from "@/components/marketing/v2";
 import ContactForm from "@/components/marketing/ContactForm";
 export const metadata = pageMetadata("Contact", contact.description, "/contact");
 export default function ContactPage() {
   const { aside } = contact;
   return (
-    <Section>
-      <Container>
-        <p className="eyebrow">{contact.eyebrow}</p>
-        <h1>{contact.title}</h1>
-        <p className="page-intro">{contact.description}</p>
+    <V2Page>
+      <div className="hv-stage v2-stage">
+        <PageHero
+          tag={contact.tag}
+          title={contact.titleLead}
+          pill={contact.titlePill}
+          intro={<p>{contact.description}</p>}
+        />
+      </div>
+      <div className="v2-wrap v2-overlap v2-contact">
         <div className="contact-layout">
           <ContactForm />
           <aside className="contact-aside">
@@ -47,7 +52,9 @@ export default function ContactPage() {
                   </span>
                   <span>
                     <small>{aside.locationLabel}</small>
-                    {site.location}
+                    <a href={site.mapUrl} target="_blank" rel="noopener noreferrer">
+                      {site.address}
+                    </a>
                   </span>
                 </li>
               </ul>
@@ -94,7 +101,7 @@ export default function ContactPage() {
             about: { "@id": schemaIds.organization },
           }}
         />
-      </Container>
-    </Section>
+      </div>
+    </V2Page>
   );
 }

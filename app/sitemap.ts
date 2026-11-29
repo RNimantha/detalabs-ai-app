@@ -2,6 +2,7 @@ import { hasSupabaseConfig } from "@/lib/supabase-config";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 import { services } from "@/content/site";
+import { engineeringWork } from "@/content/engineering-work";
 import { getPublicBlogs } from "@/lib/blog-db";
 
 // Rendered on request so newly published blog posts appear without a redeploy.
@@ -15,6 +16,7 @@ const pages: { path: string; priority: number }[] = [
   { path: "/products/exora", priority: 0.9 },
   { path: "/about", priority: 0.7 },
   { path: "/work", priority: 0.7 },
+  ...engineeringWork.cases.map((c) => ({ path: `/work/${c.slug}`, priority: 0.6 })),
   { path: "/real-estate", priority: 0.9 },
   { path: "/contact", priority: 0.8 },
   { path: "/blog", priority: 0.6 },

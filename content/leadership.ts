@@ -11,14 +11,16 @@ export type Leader = {
 export const leadership = {
   title: "Our leadership team",
   description: "Meet the people leading DetaLabs AI.",
+  directNote:
+    "You speak directly to the founders. Based in Sri Lanka (GMT+5:30), calls booked in your working hours.",
   profileLabel: "Profile",
   githubLabel: "GitHub",
   linkedinLabel: "LinkedIn",
   members: [
     {
       name: "Nimantha Bandara",
-      role: "Founder & CEO",
-      bio: "Lead AI Consultant at Avonet Technologies, with 6+ years in machine learning and deep learning. MSc in AI and Data Science from the University of Sri Jayewardenepura.",
+      role: "Founder and CEO",
+      bio: "Six years in data science and analytics, specialising in AI agents, computer vision, reinforcement learning and Azure AI. He is also Lead AI/ML Engineer at Avonet Technologies. MSc in Data Science and AI (University of Sri Jayewardenepura) and BSc (Special) in Statistics (University of Colombo).",
       image: "/nimantha.jpg",
       profile: "https://nimantha.detalabsai.com/",
       github: "https://github.com/RNimantha",
@@ -26,8 +28,8 @@ export const leadership = {
     },
     {
       name: "Dishara Hettiarachchi",
-      role: "Co-Founder",
-      bio: "Principal Engineer specializing in scalable AI systems. Msc in AI and Data Science in Sri J'Pura University.",
+      role: "Co-founder and Director",
+      bio: "Leads AI systems architecture and creative direction. He designed StelVoice and its call sentiment engine, and directs every property film we make. MSc in Data Science and AI (University of Sri Jayewardenepura), BSc in Physics, and an award-winning painter, which is why our work is built like software and framed like art.",
       image: "/dishara.jpeg",
       profile: "https://www.linkedin.com/in/disharahettiarachchi/",
       linkedin: "https://www.linkedin.com/in/disharahettiarachchi/",

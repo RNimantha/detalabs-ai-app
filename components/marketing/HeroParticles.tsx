@@ -16,6 +16,7 @@ type Dot = {
 
 const NAVY = "11, 31, 58";
 const GOLD = "201, 162, 39";
+const MIST = "160, 182, 214"; // light slate for dark backgrounds
 
 /**
  * Decorative particle field behind the homepage hero: navy and gold dots that drift
@@ -23,7 +24,7 @@ const GOLD = "201, 162, 39";
  * scrim (CSS) keeps the headline readable. Pauses off screen and in background tabs;
  * draws a single still frame when the visitor prefers reduced motion.
  */
-export default function HeroParticles() {
+export default function HeroParticles({ tone = "light" }: { tone?: "light" | "dark" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -44,8 +45,9 @@ export default function HeroParticles() {
       const count = Math.round(Math.min(260, Math.max(90, (w * h) / (narrow ? 5200 : 4200))));
       dots = Array.from({ length: count }, () => {
         const bias = Math.pow(Math.random(), 0.6); // pushes dots toward the right/bottom
-        const hx = narrow ? Math.random() : 0.32 + bias * 0.68;
-        const hy = narrow ? 0.42 + bias * 0.58 : Math.random();
+        // Dark tone: centred copy, so dots spread across the whole field.
+        const hx = tone === "dark" || narrow ? Math.random() : 0.32 + bias * 0.68;
+        const hy = tone === "dark" ? Math.random() : narrow ? 0.42 + bias * 0.58 : Math.random();
         return {
           hx,
           hy,
@@ -55,7 +57,7 @@ export default function HeroParticles() {
           vy: 0,
           r: 1.2 + Math.pow(Math.random(), 2.2) * 6.5,
           gold: Math.random() < 0.22,
-          a: 0.18 + Math.random() * 0.55,
+          a: tone === "dark" ? 0.12 + Math.random() * 0.4 : 0.18 + Math.random() * 0.55,
           phase: Math.random() * Math.PI * 2,
         };
       });
@@ -101,7 +103,7 @@ export default function HeroParticles() {
         }
         ctx.beginPath();
         ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${d.gold ? GOLD : NAVY}, ${d.a})`;
+        ctx.fillStyle = `rgba(${d.gold ? GOLD : tone === "dark" ? MIST : NAVY}, ${d.a})`;
         ctx.fill();
       }
     };
@@ -155,7 +157,7 @@ export default function HeroParticles() {
       host.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [tone]);
 
   return <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />;
 }

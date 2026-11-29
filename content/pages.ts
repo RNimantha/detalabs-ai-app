@@ -5,6 +5,14 @@ export const pageLabels = {
   process: "How we approach it",
   faq: "Questions, answered",
   serviceEyebrow: "OUR SERVICES",
+  servicesTag: "Services",
+  servicesTitleLead: "Build, launch, and grow with",
+  servicesTitlePill: "one team.",
+  talkCta: "Let's talk",
+  problemsIntro: "If any of these sound familiar, we can help.",
+  capabilitiesIntro: "What we design, build and run for you in this area.",
+  processTitle: "How we work",
+  processIntro: "A clear path from the first conversation to a system in use.",
   servicesTitle: "Build, launch, and grow with one team.",
   servicesDescription:
     "Choose the support you need today. Connect the other disciplines as your project develops.",
@@ -90,6 +98,37 @@ export const serviceDetails: Record<
       },
     ],
   },
+  "product-design-data-visualization": {
+    description:
+      "Design products and dashboards that make complex systems easy to understand and pleasant to use.",
+    problems: [
+      "Powerful software is hard to use, so people avoid it.",
+      "Dashboards show lots of numbers but do not answer the real questions.",
+      "Teams need to test an idea with users before investing in a full build.",
+    ],
+    process: [
+      "Research who uses the product or dashboard and the decisions they need to make.",
+      "Prototype and test the design with real users and real data.",
+      "Hand over a design system and build-ready designs, or build it with our engineers.",
+    ],
+    faqs: [
+      {
+        question: "Can you design dashboards for our existing data?",
+        answer:
+          "Yes. We start from the questions your team needs answered, then design charts and views that answer them clearly with your data.",
+      },
+      {
+        question: "Do you only design, or also build?",
+        answer:
+          "Both. We can deliver designs for your team to build, or design and build the product with our engineers.",
+      },
+      {
+        question: "Can we start with a prototype?",
+        answer:
+          "Yes. A clickable prototype is often the quickest way to test an idea with users before committing to development.",
+      },
+    ],
+  },
   "ai-marketing": {
     description:
       "Create property films, social content and campaigns with a clear message, relevant targeting, and reporting your team can act on.",
@@ -123,6 +162,68 @@ export const serviceDetails: Record<
         question: "Can you guarantee results?",
         answer:
           "No. Results depend on the offer, audience, budget, market, and execution. We agree on useful measures and a review process rather than promise a return.",
+      },
+    ],
+  },
+  "data-engineering": {
+    description:
+      "Build reliable pipelines, warehouses and data foundations so your reports, dashboards and AI run on data you can trust.",
+    problems: [
+      "Data sits in spreadsheets, apps and databases that do not talk to each other.",
+      "Reports disagree because the same customer or product appears many times.",
+      "AI and analytics projects stall because the data is not ready for them.",
+    ],
+    process: [
+      "Map your data sources, owners, volumes and the decisions the data must support.",
+      "Design the pipelines and storage, then build and test them against real data.",
+      "Automate, monitor and document the platform so your team can run it.",
+    ],
+    faqs: [
+      {
+        question: "Which data platforms do you work with?",
+        answer:
+          "We choose tools to fit your data and budget, from managed cloud databases to Spark-based lakehouses such as Delta Lake. We review your existing stack before recommending anything new.",
+      },
+      {
+        question: "Can you clean up duplicate customer records?",
+        answer:
+          "Yes. We build entity resolution pipelines that match records across sources and keep one trusted master record per customer.",
+      },
+      {
+        question: "Do we need data engineering before AI?",
+        answer:
+          "Often, yes. Most AI and forecasting work depends on clean, connected data. We assess your data readiness first and build only what the next step needs.",
+      },
+    ],
+  },
+  "ai-native-software-engineering": {
+    description:
+      "Design and build custom software with AI inside the workflow, engineered around your business logic and ready for real users.",
+    problems: [
+      "Off-the-shelf tools do not fit how your team actually works.",
+      "AI features stay as demos because they are not built into a real product.",
+      "Manual steps between systems slow the team down and cause errors.",
+    ],
+    process: [
+      "Understand the workflow, the users and where AI genuinely helps.",
+      "Build in focused releases with automated tests and regular reviews with you.",
+      "Deploy with monitoring, then maintain and improve the software over time.",
+    ],
+    faqs: [
+      {
+        question: "What does AI-native mean?",
+        answer:
+          "The software is designed with AI as part of the workflow from the start, such as an assistant that drafts, checks or classifies inside the app, rather than an AI feature added later.",
+      },
+      {
+        question: "Can you integrate with our existing systems?",
+        answer:
+          "Yes. We connect to your APIs, databases and tools, and we agree access and security requirements during discovery.",
+      },
+      {
+        question: "Do you support the software after launch?",
+        answer:
+          "Yes. We offer ongoing maintenance and improvement, including model and prompt updates when the AI parts need them.",
       },
     ],
   },
@@ -177,12 +278,79 @@ export const about = {
   productDescription:
     "StelVoice is our AI sales conversation intelligence platform for real estate teams. It brings together recorded-call analysis, project claim verification, KPI scoring, and coaching.",
   productLink: "Explore StelVoice",
+  exoraDescription:
+    "Exora AI is our exam paper studio for Sinhala-medium A/L teachers. It turns English, Singlish or Sinhala instructions into Sinhala questions, imports past papers with their diagrams, and prints papers with matching marking schemes. Teachers approve every question.",
+  exoraLink: "Explore Exora AI",
+  tag: "About DetaLabs AI",
+  titleLead: "One team, from the first idea to",
+  titlePill: "what comes next.",
+  glanceTitle: "DetaLabs AI at a glance",
+  glance: [
+    { label: "Headquarters", value: "Colombo, Sri Lanka" },
+    { label: "Office", value: "Level 12, One Galle Face Tower, 1A Centre Road, Colombo 00200" },
+    {
+      label: "Core expertise",
+      value: ["AI Engineering", "Data Science & ML", "Data Engineering", "AI-native Software", "Web Development", "Product Design", "AI Marketing"],
+    },
+    {
+      label: "Industries served",
+      value: ["Real estate", "Education", "Insurance", "Marketing", "Medical solutions", "Retail"],
+    },
+    { label: "Markets served", value: "The Gulf, Europe, UK, Australia and Asia" },
+  ],
+  principlesEyebrow: "HOW WE WORK",
+  principlesTitle: "A practical",
+  principlesPill: "AI approach",
+  principlesIntro: "Four principles we apply on every engagement, in this order.",
+  principles: [
+    {
+      chip: "Problem first",
+      title: "Start with the business problem",
+      text: "We begin with the decision or workflow you want to improve, not with a model. If simpler software solves it better, we will say so.",
+    },
+    {
+      chip: "Focused scope",
+      title: "Agree a small, useful first step",
+      text: "We agree a focused scope with clear success criteria, deliver it, review it with you, and then decide what comes next.",
+    },
+    {
+      chip: "Safe AI",
+      title: "Build in safeguards from the start",
+      text: "Approved information, limited permissions, visible uncertainty and human review where the result matters.",
+    },
+    {
+      chip: "One team",
+      title: "Connect the build to the launch",
+      text: "Engineering, data, design and marketing work together, so what we build reaches the people who need it.",
+    },
+  ],
+  productsTitle: "We build products, too.",
 };
 export const work = {
   title: "The work, in motion.",
+  tag: "Our work",
+  titleLead: "The work, in",
+  titlePill: "motion.",
+  featuredTitle: "Featured work",
+  productsTitle: "Products we have built",
+  productsIntro: "Our own SaaS products, designed, engineered and run by our team.",
+  products: [
+    {
+      tag: "Real estate",
+      title: "StelVoice: every sales call scored, mapped and coached",
+      href: "/products/stelvoice",
+      image: "/stelvoice/call-analysis.webp",
+    },
+    {
+      tag: "Education",
+      title: "Exora AI: Sinhala exam papers for A/L teachers",
+      href: "/products/exora",
+      image: "/exora/ai-question-studio.webp",
+    },
+  ],
   eyebrow: "SELECTED WORK",
   description:
-    "Explore our property production examples, from floor-plan walkthroughs and 3D-controlled films to social reels, alongside our StelVoice product.",
+    "Explore our property production examples, from floor-plan walkthroughs and 3D-controlled films to social reels, our engineering case studies in AI, data science and web development, and our StelVoice product.",
 };
 export const legal = {
   privacy: {
@@ -233,6 +401,9 @@ export const notFoundContent = {
 };
 export const blog = {
   title: "Notes on AI, products, and growth.",
+  tag: "Insights",
+  titleLead: "Notes on AI, products,",
+  titlePill: "and growth.",
   eyebrow: "DETALABS AI INSIGHTS",
   description: "Articles and perspectives from the studio.",
   empty: "No articles are available yet. Check back for new posts.",
@@ -241,6 +412,9 @@ export const blog = {
   read: "Read article",
 };
 export const contact = {
+  tag: "Contact",
+  titleLead: "Tell us what you want to build.",
+  titlePill: "Let's talk.",
   formEyebrow: "START A CONVERSATION",
   formTitle: "Tell us about your project.",
   formDescription:
@@ -253,7 +427,7 @@ export const contact = {
     directTitle: "Reach us directly",
     emailLabel: "Email",
     phoneLabel: "Phone",
-    locationLabel: "Based in",
+    locationLabel: "Office",
     nextTitle: "What happens next",
     steps: [
       {
@@ -301,6 +475,7 @@ export const contact = {
   ],
   choose: "Select a service",
   chooseBudget: "Select a budget range",
+  chooseService: "Select a service",
   submit: "Send inquiry",
   pending: "Sending…",
   success: "Your inquiry has been saved. Thank you for getting in touch.",

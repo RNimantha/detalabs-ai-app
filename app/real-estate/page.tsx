@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import RealEstateExperience, {
   type RealEstatePost,
 } from "@/components/real-estate/RealEstateExperience";
@@ -9,13 +9,6 @@ import { isBlogImageUrl } from "@/lib/blog-content";
 import { pageMetadata } from "@/lib/seo";
 import "./real-estate.css";
 
-const serif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-dm-serif",
-  display: "swap",
-});
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -56,7 +49,7 @@ async function latestPosts(): Promise<RealEstatePost[]> {
 export default async function RealEstatePage() {
   const posts = await latestPosts();
   return (
-    <div className={`${serif.variable} ${mono.variable}`}>
+    <div className={mono.variable}>
       <RealEstateExperience posts={posts} />
     </div>
   );

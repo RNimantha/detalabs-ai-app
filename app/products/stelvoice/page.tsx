@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { stelvoice as sv } from "@/content/stelvoice";
 import { siteUrl, schemaIds, breadcrumbSchema } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import { FAQ } from "@/components/marketing/shared";
 import {
-  Section,
-  Container,
-  Card,
-  Action,
-  FAQ,
-} from "@/components/marketing/shared";
+  V2Page,
+  PillButton,
+  SplitSection,
+  NumberedList,
+  Panel,
+} from "@/components/marketing/v2";
 import ProductScreenshot from "@/components/marketing/ProductScreenshot";
 import ProductInquiryForm from "@/components/marketing/ProductInquiryForm";
 import ProductSignIn from "@/components/marketing/ProductSignIn";
@@ -48,64 +49,63 @@ export default async function StelVoicePage({
       ? query.request
       : "demo";
   return (
-    <div className="stelvoice-page">
-      <Section className="sv-hero" id="overview">
-        <Container>
-          <div>
-            <p className="eyebrow">{sv.eyebrow}</p>
-            <h1>{sv.headline}</h1>
-            <p className="sv-description">{sv.description}</p>
-            <div className="hero-actions">
-              <Action href="#demo">{sv.demo}</Action>
-              <Action href="#features" secondary>
-                {sv.explore}
-              </Action>
+    <V2Page>
+      <div className="stelvoice-page v2-product">
+        <div className="hv-stage v2-stage">
+          <section className="v2-hero v2-product-hero" id="overview">
+            <div className="v2-hero-glow" aria-hidden="true" />
+            <div className="v2-wrap v2-product-hero-grid">
+              <div>
+                <p className="v2-tag">{sv.name}</p>
+                <h1>{sv.headline}</h1>
+                <div className="v2-hero-intro">
+                  <p>{sv.description}</p>
+                </div>
+                <div className="v2-actions">
+                  <PillButton href="#demo">{sv.demo}</PillButton>
+                  <a className="v2-ghost" href="#features">
+                    {sv.explore}
+                  </a>
+                </div>
+                <ProductSignIn />
+                <p className="v2-hero-note">{sv.supportLine}</p>
+              </div>
+              <div className="v2-product-shot">
+                <div className="sv-preview-title">
+                  {sv.name}
+                  <span>{sv.assisted}</span>
+                </div>
+                <ProductScreenshot screen={sv.screenshots[0]} priority />
+              </div>
             </div>
-            <ProductSignIn />
-            <p className="sv-support-line">{sv.supportLine}</p>
-          </div>
-          <div className="sv-hero-preview">
-            <div className="sv-preview-title">
-              {sv.name}
-              <span>{sv.assisted}</span>
-            </div>
-            <ProductScreenshot screen={sv.screenshots[0]} priority />
-          </div>
-        </Container>
-      </Section>
-      <nav className="sv-section-nav" aria-label={sv.name}>
-        <Container>
-          {sv.nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`}>
-              {item.label}
-            </a>
-          ))}
-        </Container>
-      </nav>
-      <Section>
-        <Container>
-          <div className="section-heading">
-            <h2>{sv.problemTitle}</h2>
-            <p>{sv.problemDescription}</p>
-          </div>
-          <div className="sv-four-grid">
-            {sv.problems.map((item) => (
-              <Card key={item.title} className="sv-problem">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </Card>
+          </section>
+          <nav className="v2-subnav v2-wrap" aria-label={sv.name}>
+            {sv.nav.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
             ))}
-          </div>
-        </Container>
-      </Section>
-      <Section id="features" className="process-section">
-        <Container>
-          <div className="section-heading">
+          </nav>
+        </div>
+
+        <SplitSection
+          eyebrow={sv.eyebrow}
+          title={sv.problemTitle}
+          intro={<p>{sv.problemDescription}</p>}
+          cta={{ href: "#demo", label: sv.demo }}
+        >
+          <NumberedList
+            items={sv.problems.map((item) => ({ title: item.title, body: <p>{item.description}</p> }))}
+          />
+        </SplitSection>
+
+        <Panel id="features">
+          <div className="hv-center-head">
             <h2>{sv.featuresTitle}</h2>
           </div>
-          <div className="sv-feature-groups">
+          <div className="v2-feature-groups">
             {sv.featureGroups.map((group) => (
-              <div key={group.title}>
+              <div key={group.title} className="v2-feature-group">
                 <h3>{group.title}</h3>
                 <dl>
                   {group.features.map((feature) => (
@@ -118,60 +118,62 @@ export default async function StelVoicePage({
               </div>
             ))}
           </div>
-        </Container>
-      </Section>
-      <Section className="sv-claims">
-        <Container>
-          <div className="sv-claims-intro">
-            <div>
-              <h2>{sv.claimTitle}</h2>
-              <p>{sv.claimDescription}</p>
-            </div>
-            <div className="sv-claim-example">
-              <p className="eyebrow">{sv.exampleLabel}</p>
-              <dl>
-                {[
-                  [sv.statementLabel, sv.statement],
-                  [sv.factLabel, sv.fact],
-                  [sv.resultLabel, sv.result],
-                  [sv.reviewLabel, sv.review],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-          <dl className="sv-claim-categories">
-            {sv.claimCategories.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.description}</dd>
+
+          <div className="v2-dark-block v2-claims">
+            <div className="v2-claims-intro">
+              <div>
+                <h2>{sv.claimTitle}</h2>
+                <p>{sv.claimDescription}</p>
               </div>
-            ))}
-          </dl>
-          <p className="sv-claim-note">{sv.claimNote}</p>
-        </Container>
-      </Section>
-      <Section id="how-it-works">
-        <Container>
-          <h2>{sv.howTitle}</h2>
-          <ol className="sv-workflow">
-            {sv.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="sv-quality-note">{sv.qualityNote}</p>
-        </Container>
-      </Section>
-      <Section className="process-section">
-        <Container>
-          <div className="section-heading">
+              <div className="v2-claim-example">
+                <span className="v2-chip">{sv.exampleLabel}</span>
+                <dl>
+                  {[
+                    [sv.statementLabel, sv.statement],
+                    [sv.factLabel, sv.fact],
+                    [sv.resultLabel, sv.result],
+                    [sv.reviewLabel, sv.review],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+            <dl className="v2-claim-categories">
+              {sv.claimCategories.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.description}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="v2-dark-note">{sv.claimNote}</p>
+          </div>
+        </Panel>
+
+        <section className="v2-wrap v2-plain" id="how-it-works">
+          <div className="v2-process v2-process--flat">
+            <div className="v2-process-head">
+              <h2>{sv.howTitle}</h2>
+              <p>{sv.qualityNote}</p>
+            </div>
+            <ol className="v2-process-many">
+              {sv.steps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="v2-num v2-num--light">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <Panel>
+          <div className="hv-center-head">
             <h2>{sv.screenshotsTitle}</h2>
           </div>
           <div className="sv-gallery">
@@ -179,24 +181,16 @@ export default async function StelVoicePage({
               <ProductScreenshot key={screen.src} screen={screen} />
             ))}
           </div>
-        </Container>
-      </Section>
-      <Section id="use-cases">
-        <Container>
-          <h2>{sv.useCasesTitle}</h2>
-          <dl className="sv-use-cases">
-            {sv.audiences.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </Section>
-      <Section className="process-section">
-        <Container>
-          <div className="sv-technical">
+        </Panel>
+
+        <SplitSection id="use-cases" title={sv.useCasesTitle} cta={{ href: "#demo", label: sv.demo }}>
+          <NumberedList
+            items={sv.audiences.map((item) => ({ title: item.title, body: <p>{item.description}</p> }))}
+          />
+        </SplitSection>
+
+        <Panel>
+          <div className="v2-two-cards">
             <div>
               <h2>{sv.languagesTitle}</h2>
               <p>{sv.languages}</p>
@@ -213,42 +207,39 @@ export default async function StelVoicePage({
               </ul>
             </div>
           </div>
-        </Container>
-      </Section>
-      <Section id="pricing">
-        <Container className="sv-pricing">
-          <div>
-            <p className="eyebrow">{sv.name}</p>
-            <h2>{sv.pricingTitle}</h2>
-            <p>{sv.pricingDescription}</p>
-            <p>{sv.pricingNote}</p>
+          <div className="v2-dark-block v2-pricing" id="pricing">
+            <div>
+              <span className="v2-chip">{sv.name}</span>
+              <h2>{sv.pricingTitle}</h2>
+              <p>{sv.pricingDescription}</p>
+              <p className="v2-dark-note">{sv.pricingNote}</p>
+            </div>
+            <div className="v2-actions v2-actions--stack">
+              <PillButton href={`${sv.path}?request=pricing#demo`}>{sv.pricingCTA}</PillButton>
+              <a className="v2-ghost" href={`${sv.path}?request=trial#demo`}>
+                {sv.trial}
+              </a>
+            </div>
           </div>
-          <div className="sv-pricing-actions">
-            <Action href={`${sv.path}?request=pricing#demo`}>
-              {sv.pricingCTA}
-            </Action>
-            <Action href={`${sv.path}?request=trial#demo`} secondary>
-              {sv.trial}
-            </Action>
+        </Panel>
+
+        <div className="v2-wrap v2-faq" id="faqs">
+          <FAQ title={sv.faqTitle} items={[...sv.faqs]} />
+        </div>
+
+        <section className="v2-wrap hv-talk" id="demo">
+          <div className="hv-talk-copy">
+            <h2>
+              <span className="hv-pill hv-pill--solid">{sv.demo}</span>
+            </h2>
+            <p className="hv-talk-text">{sv.finalTitle}</p>
+            <p className="hv-talk-note">{sv.finalDescription}</p>
+            <p className="hv-talk-note">{sv.assisted}</p>
           </div>
-        </Container>
-      </Section>
-      <div id="faqs">
-        <FAQ title={sv.faqTitle} items={[...sv.faqs]} />
-      </div>
-      <Section className="sv-demo-section" id="demo">
-        <Container>
-          <div className="section-heading">
-            <h2>{sv.finalTitle}</h2>
-            <p>{sv.finalDescription}</p>
-            <p className="sv-quality-note">{sv.assisted}</p>
+          <div className="hv-talk-form">
+            <ProductInquiryForm key={initialRequest} initialRequest={initialRequest} />
           </div>
-          <ProductInquiryForm
-            key={initialRequest}
-            initialRequest={initialRequest}
-          />
-        </Container>
-      </Section>
+        </section>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -278,6 +269,7 @@ export default async function StelVoicePage({
           { name: sv.name, path: sv.path },
         ])}
       />
-    </div>
+      </div>
+    </V2Page>
   );
 }

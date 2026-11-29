@@ -5,6 +5,9 @@ import {
   ChartNoAxesCombined,
   ChartScatter,
   Code2,
+  Cpu,
+  Database,
+  LayoutDashboard,
 } from "lucide-react";
 import { home, site, type Service, type CaseStudy } from "@/content/site";
 
@@ -65,6 +68,9 @@ export function ServiceCard({ service }: { service: Service }) {
     data: ChartScatter,
     marketing: ChartNoAxesCombined,
     web: Code2,
+    pipeline: Database,
+    software: Cpu,
+    design: LayoutDashboard,
   }[service.icon];
   return (
     <Card className="service-card">

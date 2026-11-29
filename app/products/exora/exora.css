@@ -148,3 +148,80 @@
 .public-site .exora b {
   font-weight: 700;
 }
+
+/* ==========================================================================
+   2026-11 redesign: DetaLabs navy and gold, matching the rest of the site.
+   Layout and content are unchanged; only colour, type weight and shapes.
+   ========================================================================== */
+.public-site .exora {
+  --indigo: #1e3a5f; --violet: #a8841a; --deep: #071528; --deep-2: #0d2645;
+  --gold: #c9a227; --gold-soft: #f5d77a; --bg-soft: #eef2f7;
+  --shadow: 0 30px 60px -20px rgba(7, 21, 40, .35), 0 12px 24px -12px rgba(7, 21, 40, .2);
+}
+.public-site .exora .ex-wrap { width: min(1344px, 100% - 48px); }
+.public-site .exora h1, .public-site .exora h2 { font-family: var(--font-manrope), 'Manrope', sans-serif; font-weight: 500; letter-spacing: -.03em; }
+.public-site .exora h3, .public-site .exora h4 { font-family: var(--font-manrope), 'Manrope', sans-serif; font-weight: 600; }
+.public-site .exora :focus-visible { outline-color: var(--gold); }
+
+/* Hero */
+.public-site .exora .ex-hero {
+  background:
+    radial-gradient(45% 60% at 85% 10%, rgba(201, 162, 39, .18), transparent 70%),
+    linear-gradient(rgba(148, 163, 184, .06) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(148, 163, 184, .06) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(180deg, #071528 0%, #0b1f3a 60%, #0d2645 100%);
+  padding-top: 112px;
+}
+.public-site .exora .ex-eyebrow { background: transparent; border-color: rgba(201, 162, 39, .75); color: #f1f5f9; font-weight: 500; font-size: 14px; }
+.public-site .exora .ex-eyebrow .ex-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(201, 162, 39, .25); }
+.public-site .exora .ex-hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.75rem); line-height: 1.14; }
+.public-site .exora .ex-hero h1 span {
+  display: inline-block; padding: 0 .35em .05em; border: 1.5px solid var(--gold); border-radius: 999px;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold-soft);
+}
+.public-site .exora .ex-hero p.ex-lead { color: #cbd5e1; font-size: 1.125rem; }
+.public-site .exora .ex-chip { border-radius: 999px; color: #e2e8f0; }
+
+/* Buttons: gold pill, ghost pill */
+.public-site .exora .ex-btn { border-radius: 999px; padding: 15px 28px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.public-site .exora .ex-btn-light { background: var(--gold); color: var(--deep); }
+.public-site .exora .ex-btn-light:hover { background: #d9b23a; box-shadow: 0 10px 24px rgba(201, 162, 39, .3); }
+.public-site .exora .ex-btn-ghost { border-color: rgba(255, 255, 255, .45); }
+.public-site .exora .ex-btn-primary { background: var(--gold); color: var(--deep); box-shadow: none; }
+
+/* Prompt card */
+.public-site .exora .ex-prompt-card { border-radius: 18px; }
+.public-site .exora .ex-prompt-card b { color: var(--violet); }
+
+/* Sections */
+.public-site .exora { background: var(--bg-soft); }
+.public-site .exora .ex-section:not(.ex-soft):not(.ex-privacy) { background: var(--bg-soft); }
+.public-site .exora .ex-soft { background: #fff; border-radius: 28px; width: min(1344px, 100% - 48px); margin-inline: auto; }
+.public-site .exora .ex-trust { background: var(--bg-soft); }
+.public-site .exora .ex-kicker { color: var(--violet); letter-spacing: .16em; font-size: 12px; }
+.public-site .exora .ex-section h2, .public-site .exora .ex-sinhala h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); color: #071528; }
+.public-site .exora .ex-card, .public-site .exora .ex-mini, .public-site .exora .ex-step, .public-site .exora details { border-radius: 22px; }
+.public-site .exora .ex-card .ex-icon { background: rgba(201, 162, 39, .14); color: var(--violet); border-radius: 50%; }
+.public-site .exora .ex-paper .ex-tag { color: var(--violet); background: rgba(201, 162, 39, .12); }
+.public-site .exora .ex-example { border-color: rgba(201, 162, 39, .6); }
+.public-site .exora .ex-frame { border-radius: 18px; }
+.public-site .exora summary::after { color: var(--violet); }
+
+/* Dark blocks */
+.public-site .exora .ex-privacy { background: linear-gradient(180deg, #071528, #0b1f3a); width: min(1344px, 100% - 48px); margin: 24px auto; border-radius: 28px; }
+.public-site .exora .ex-privacy .ex-kicker { color: var(--gold); }
+.public-site .exora .ex-privacy .ex-section-head p, .public-site .exora .ex-privacy .ex-mini p { color: #cbd5e1; }
+.public-site .exora .ex-cta { padding-top: 24px; }
+.public-site .exora .ex-cta-box {
+  background: radial-gradient(60% 80% at 85% 0%, rgba(201, 162, 39, .22), transparent 65%), linear-gradient(160deg, #071528, #0d2645);
+  border-radius: 28px;
+}
+.public-site .exora .ex-cta-box p, .public-site .exora .ex-cta-box p.ex-product-of { color: #cbd5e1; }
+.public-site .exora .ex-soft .ex-wrap, .public-site .exora .ex-privacy .ex-wrap { width: min(1200px, 100% - 96px); }
+.public-site .exora .ex-step::before { background: #071528; border-radius: 50%; color: var(--gold); }
+@media (max-width: 760px) {
+  .public-site .exora .ex-wrap, .public-site .exora .ex-soft, .public-site .exora .ex-privacy { width: calc(100% - 24px); }
+  .public-site .exora .ex-soft .ex-wrap, .public-site .exora .ex-privacy .ex-wrap { width: calc(100% - 32px); }
+  .public-site .exora .ex-hero { padding-top: 64px; }
+  .public-site .exora .ex-hero h1 span { white-space: normal; }
+}

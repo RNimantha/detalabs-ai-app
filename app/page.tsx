@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PropertyFilms from "@/components/marketing/PropertyFilms";
-import ServiceGrid from "@/components/marketing/ServiceGrid";
+import { Suspense } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+} from "lucide-react";
 import LatestInsights from "@/components/marketing/LatestInsights";
 import ClientLogos from "@/components/marketing/ClientLogos";
 import HeroParticles from "@/components/marketing/HeroParticles";
-import { Suspense } from "react";
+import { LetsTalk } from "@/components/marketing/v2";
+import { IndustryPills } from "@/components/marketing/IndustryPills";
+import { ProjectCards } from "@/components/marketing/ProjectCards";
 import { pageMetadata } from "@/lib/seo";
-import { Globe2, MapPin } from "lucide-react";
-import {
-  site,
-  home,
-  services,
-  testimonials,
-} from "@/content/site";
-import {
-  Container,
-  Section,
-  Action,
-  CTABand,
-  Testimonials,
-} from "@/components/marketing/shared";
+import { site, home, services, testimonials } from "@/content/site";
+import { Container, Section, Testimonials } from "@/components/marketing/shared";
+
 // Rendered per request so newly published blog posts appear on the homepage straight away.
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -37,134 +31,126 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
 };
+
 export default function Home() {
+  const lines = home.headline.split(". ").map((l, i, a) => (i < a.length - 1 ? `${l}.` : l));
+  const lastLine = lines.pop();
   return (
-    <>
-      <Section className="hero">
-        <HeroParticles />
-        <div className="hero-fade" aria-hidden="true" />
-        <Container>
-          <div className="hero-copy">
-            <p className="hero-location">
-              <span>
-                <MapPin size={15} aria-hidden="true" />
-                {home.basedIn}
-              </span>
-              <span className="hero-location-dot" aria-hidden="true" />
-              <span>
-                <Globe2 size={15} aria-hidden="true" />
-                {home.servingWorld}
-              </span>
-            </p>
-            <p className="eyebrow">{home.eyebrow}</p>
+    <div className="home-v2">
+      {/* Dark stage: hero, client logos and the services panel. */}
+      <div className="hv-stage">
+        <HeroParticles tone="dark" />
+        <div className="hv-stage-glow" aria-hidden="true" />
+        <Section className="hv-hero">
+          <Container>
+            <p className="hv-kicker">{home.heroKicker}</p>
             <h1>
-              {home.headline.split(". ").map((line, i) => (
-                <span key={line} className={i === 2 ? "hero-emphasis" : ""}>
-                  {line}
-                  {i < 2 ? "." : ""}
-                </span>
+              {lines.map((l) => (
+                <span key={l}>{l} </span>
               ))}
+              <span className="hv-pill">{lastLine}</span>
             </h1>
-            <p className="hero-description">{home.subhead}</p>
-            <div className="hero-actions">
-              <Action href="/contact">{site.consultation}</Action>
-              <Action href="/products/stelvoice" secondary>
-                {site.exploreProduct}
-              </Action>
-            </div>
-            <p className="hero-note">{home.heroNote}</p>
-          </div>
-        </Container>
-      </Section>
-      <ClientLogos />
-      <Section className="product-band">
-        <Container>
-          <div className="product-copy">
-            <p className="eyebrow">{home.productEyebrow}</p>
-            <h2>{home.productTitle}</h2>
-            <p>{home.productDescription}</p>
-            <ul>
-              {home.productBenefits.map((benefit, i) => (
-                <li key={i}>{benefit}</li>
-              ))}
-            </ul>
-            <Action href="/products/stelvoice">{home.productLink}</Action>
-          </div>
-          <figure className="home-product-preview">
-            <video
-              controls
-              playsInline
-              preload="none"
-              poster={home.productVideoPoster}
-              aria-label={home.productVideoLabel}
-            >
-              <source src={home.productVideoSrc} type="video/mp4" />
-              <a href={home.productVideoSrc}>{home.productVideoFallback}</a>
-            </video>
-            <figcaption>{home.productVideoLabel}</figcaption>
-          </figure>
-        </Container>
-      </Section>
-      <PropertyFilms featured />
-      <Section className="re-case-band">
-        <Container>
-          <div className="re-case-copy">
-            <p className="eyebrow">{home.realEstateEyebrow}</p>
-            <h2>{home.realEstateTitle}</h2>
-            <p>{home.realEstateIntro}</p>
-            <div className="re-case-actions">
-              <Action href="/real-estate#case-study">{home.realEstateCaseLink}</Action>
-              <Link className="re-case-link" href="/real-estate">
-                {home.realEstateLink}
-              </Link>
-            </div>
-          </div>
-          <Link className="re-case-stat" href="/real-estate#case-study">
-            <span className="re-case-number">{home.realEstateStat}</span>
-            <span className="re-case-label">{home.realEstateStatLabel}</span>
-            <span className="re-case-note">{home.realEstateStatNote}</span>
-          </Link>
-        </Container>
-      </Section>
-      <Section className="services-section">
-        <Container>
-          <div className="services-head">
-            <div>
-              <p className="eyebrow">{home.servicesEyebrow}</p>
-              <h2>{home.servicesTitle}</h2>
-            </div>
-            <div className="services-head-side">
-              <p>{home.servicesIntro}</p>
-              <Link className="text-link" href="/contact">
-                {home.servicesUnsure}
-              </Link>
-            </div>
-          </div>
-          <ServiceGrid services={services} />
-        </Container>
-      </Section>
-      <Section className="process-section">
-        <Container>
-          <div className="section-heading">
-            <p className="eyebrow">{home.processEyebrow}</p>
-            <h2>{home.processTitle}</h2>
-          </div>
-          <ol className="process-grid">
-            {home.steps.map((step) => (
-              <li key={step.title}>
-                <div className="process-dot" aria-hidden="true" />
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
+            <p className="hv-sub">{home.subhead}</p>
+            <Link className="hv-btn" href="/contact">
+              {home.heroCta}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </Container>
+        </Section>
+
+        <ClientLogos />
+
+        <div className="hv-wrap">
+          <ul className="hv-services" aria-label={home.servicesTitle}>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="hv-service">
+                  <span className="hv-service-title">{s.title}</span>
+                  <span className="hv-service-text">{s.intro}</span>
+                  <span className="hv-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </Link>
               </li>
             ))}
-          </ol>
-        </Container>
-      </Section>
-      <Suspense fallback={null}>
-        <LatestInsights />
-      </Suspense>
-      <Testimonials entries={testimonials} />
-      <CTABand />
-    </>
+          </ul>
+
+          <div className="hv-ticker" aria-label={home.deliverLabel}>
+            <span className="hv-ticker-label">{home.deliverLabel}</span>
+            <div className="hv-ticker-viewport">
+              <div className="hv-ticker-track">
+                {[0, 1].map((copy) => (
+                  <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                    {home.deliverItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Light panel: industries, stats, delivered work. */}
+      <div className="hv-wrap">
+        <div className="hv-panel">
+          <div className="hv-center-head">
+            <h2>{home.industriesTitle}</h2>
+            <p>{home.industriesIntro}</p>
+          </div>
+          <IndustryPills />
+
+          <div className="hv-stats">
+            {home.stats.map((st) => (
+              <div key={st.label} className="hv-stat">
+                <span className="hv-stat-value">{st.value}</span>
+                <span className="hv-stat-label">{st.label}</span>
+              </div>
+            ))}
+            <div className="hv-stat-cta">
+              <p>{home.statsText}</p>
+              <Link className="hv-btn" href="/about">
+                {home.statsLink}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="hv-row-head">
+            <h2>{home.projectsTitle}</h2>
+            <Link className="hv-btn hv-btn--dark" href="/work">
+              {home.projectsLink}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <ProjectCards items={home.projects} />
+
+          <Testimonials entries={testimonials} />
+        </div>
+      </div>
+
+      {/* Statement */}
+      <section className="hv-statement">
+        <h2>
+          {home.statementStart} <span className="hv-pill hv-pill--outline">{home.statementPillA}</span>{" "}
+          {home.statementMiddle} <span className="hv-pill hv-pill--solid">{home.statementPillB}</span>{" "}
+          {home.statementEnd}
+        </h2>
+        <Link className="hv-btn" href="/contact">
+          {home.statementCta}
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </section>
+
+      {/* Insights */}
+      <div className="hv-wrap hv-insights">
+        <Suspense fallback={null}>
+          <LatestInsights />
+        </Suspense>
+      </div>
+
+      <LetsTalk />
+    </div>
   );
 }

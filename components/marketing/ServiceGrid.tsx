@@ -5,6 +5,9 @@ import {
   ChartNoAxesCombined,
   ChartScatter,
   Code2,
+  Cpu,
+  Database,
+  LayoutDashboard,
 } from "lucide-react";
 import type { Service } from "@/content/site";
 
@@ -13,9 +16,12 @@ const icons = {
   data: ChartScatter,
   marketing: ChartNoAxesCombined,
   web: Code2,
+  pipeline: Database,
+  software: Cpu,
+  design: LayoutDashboard,
 };
 
-/** Homepage overview: the four disciplines side by side, each card links to its service page. */
+/** Homepage overview: every discipline side by side, each card links to its service page. */
 export default function ServiceGrid({ services }: { services: readonly Service[] }) {
   return (
     <ol className="service-grid">

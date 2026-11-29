@@ -40,6 +40,7 @@ export function GET() {
     `- Email: ${site.email}`,
     `- Phone: ${site.phone}`,
     `- Location: ${site.location} (serving clients worldwide)`,
+    `- Office: ${site.address}`,
     `- [Book a consultation](${siteUrl}/contact)`,
     "",
     "## More",

@@ -86,7 +86,7 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <div className="blog-shell insights-article-shell">
+      <div className="blog-shell insights-article-shell v2-article">
         <div className="insights-article-container">
           <JsonLd
             data={[
