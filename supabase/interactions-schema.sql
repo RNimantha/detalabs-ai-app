@@ -51,26 +51,11 @@ ALTER TABLE blog_likes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE blog_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE blog_views ENABLE ROW LEVEL SECURITY;
 
--- RLS Policies for likes (public read, insert)
+-- Only server APIs using the service role may access interaction records.
 DROP POLICY IF EXISTS "Public can view likes" ON blog_likes;
-CREATE POLICY "Public can view likes" ON blog_likes
-  FOR SELECT USING (true);
-
 DROP POLICY IF EXISTS "Public can like blogs" ON blog_likes;
-CREATE POLICY "Public can like blogs" ON blog_likes
-  FOR INSERT WITH CHECK (true);
-
--- RLS Policies for comments (public read approved, insert)
 DROP POLICY IF EXISTS "Public can view approved comments" ON blog_comments;
-CREATE POLICY "Public can view approved comments" ON blog_comments
-  FOR SELECT USING (is_approved = true);
-
 DROP POLICY IF EXISTS "Public can add comments" ON blog_comments;
-CREATE POLICY "Public can add comments" ON blog_comments
-  FOR INSERT WITH CHECK (true);
-
--- RLS Policies for views (public insert)
 DROP POLICY IF EXISTS "Public can track views" ON blog_views;
-CREATE POLICY "Public can track views" ON blog_views
-  FOR INSERT WITH CHECK (true);
-
+REVOKE ALL ON blog_likes, blog_comments, blog_views FROM anon, authenticated;
+GRANT ALL ON blog_likes, blog_comments, blog_views TO service_role;

@@ -1,74 +1,50 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { validateAdminSession } from "@/lib/admin-auth"
-import { supabaseAdmin } from "@/supabase/server"
+import { NextRequest, NextResponse } from "next/server";
+import { supabaseAdmin } from "@/supabase/server";
+import { requireBlogAdmin, blogApiError, BlogHttpError } from "@/lib/blog-api";
 
+const types: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
 export async function POST(request: NextRequest) {
   try {
-    const sessionToken = request.cookies.get("admin_session")?.value
-
-    if (!sessionToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const admin = await validateAdminSession(sessionToken)
-    if (!admin) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 })
-    }
-
-    const formData = await request.formData()
-    const file = formData.get("file") as File
-
-    if (!file) {
-      return NextResponse.json({ error: "No file provided" }, { status: 400 })
-    }
-
-    // Validate file type
-    if (!file.type.startsWith("image/")) {
-      return NextResponse.json({ error: "File must be an image" }, { status: 400 })
-    }
-
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: "File size must be less than 5MB" }, { status: 400 })
-    }
-
-    // Generate unique filename
-    const timestamp = Date.now()
-    const filename = `${timestamp}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`
-    const filePath = `blog-images/${filename}`
-
-    // Convert File to ArrayBuffer
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-
-    // Upload to Supabase Storage
-    const { data, error } = await supabaseAdmin.storage
+    await requireBlogAdmin(request);
+    if (Number(request.headers.get("content-length")) > 6 * 1024 * 1024)
+      throw new BlogHttpError(413, "Choose an image no larger than 5 MB.");
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!(file instanceof File) || !file.size)
+      throw new BlogHttpError(400, "Choose an image to upload.");
+    if (!types[file.type])
+      throw new BlogHttpError(400, "Choose a JPEG, PNG, WebP or GIF image.");
+    if (file.size > 5 * 1024 * 1024)
+      throw new BlogHttpError(413, "Choose an image no larger than 5 MB.");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const signature =
+      file.type === "image/jpeg"
+        ? bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+        : file.type === "image/png"
+          ? [137, 80, 78, 71, 13, 10, 26, 10].every((b, i) => bytes[i] === b)
+          : file.type === "image/gif"
+            ? ["GIF87a", "GIF89a"].includes(
+                new TextDecoder().decode(bytes.slice(0, 6)),
+              )
+            : new TextDecoder().decode(bytes.slice(0, 4)) === "RIFF" &&
+              new TextDecoder().decode(bytes.slice(8, 12)) === "WEBP";
+    if (!signature)
+      throw new BlogHttpError(400, "The file does not match its image type.");
+    const path = `blog-images/${crypto.randomUUID()}.${types[file.type]}`;
+    const { error } = await supabaseAdmin.storage
       .from("blog-images")
-      .upload(filePath, buffer, {
-        contentType: file.type,
-        upsert: false,
-      })
-
-    if (error) {
-      console.error("Error uploading to Supabase:", error)
-      return NextResponse.json(
-        { error: "Failed to upload image" },
-        { status: 500 }
-      )
-    }
-
-    // Get public URL
-    const {
-      data: { publicUrl },
-    } = supabaseAdmin.storage.from("blog-images").getPublicUrl(filePath)
-
-    return NextResponse.json({
-      url: publicUrl,
-      path: filePath,
-    })
+      .upload(path, bytes, { contentType: file.type, upsert: false });
+    if (error) throw error;
+    const { data } = supabaseAdmin.storage
+      .from("blog-images")
+      .getPublicUrl(path);
+    return NextResponse.json({ url: data.publicUrl, path }, { status: 201 });
   } catch (error) {
-    console.error("Error uploading image:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return blogApiError(error);
   }
 }
-

@@ -20,6 +20,7 @@ export default function Footer() {
                 {service.title}
               </Link>
             ))}
+            <Link href="/real-estate">Real Estate AI & Property Films</Link>
             {site.nav
               .filter((item) => item.href === "/products/stelvoice")
               .map((item) => (

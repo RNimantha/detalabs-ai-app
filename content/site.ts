@@ -11,7 +11,7 @@ export const site = {
     { label: "StelVoice", href: "/products/stelvoice" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
-    { label: "Blog", href: "/blog" },
+    { label: "Insights", href: "/blog" },
   ],
   footer: "Build it. Ship it. Grow it.",
   footerDescription:
@@ -60,8 +60,8 @@ export const services = [
     intro: "Connect your message to the right audience, then learn what works.",
     capabilities: [
       "Advertising & campaign management",
-      "Content creation",
-      "Audience targeting",
+      "Property films & 3D visualisations",
+      "Social content & audience targeting",
       "Performance analytics",
     ],
     link: "Explore AI marketing",

@@ -92,7 +92,7 @@ export const serviceDetails: Record<
   },
   "ai-marketing": {
     description:
-      "Plan and run campaigns with a clear message, relevant targeting, and reporting your team can act on.",
+      "Create property films, social content and campaigns with a clear message, relevant targeting, and reporting your team can act on.",
     problems: [
       "Campaigns lack a clear connection between audience, message, and offer.",
       "Content production is taking time away from testing and learning.",
@@ -179,10 +179,10 @@ export const about = {
   productLink: "Explore StelVoice",
 };
 export const work = {
-  title: "Work, with the context behind it.",
-  eyebrow: "CASE STUDIES",
+  title: "The work, in motion.",
+  eyebrow: "SELECTED WORK",
   description:
-    "These three entries are editorial placeholders. They do not represent completed client projects. Approved project details and results will replace them.",
+    "Explore our property production examples, from floor-plan walkthroughs and 3D-controlled films to social reels, alongside our StelVoice product.",
 };
 export const legal = {
   privacy: {
@@ -233,11 +233,11 @@ export const notFoundContent = {
 };
 export const blog = {
   title: "Notes on AI, products, and growth.",
-  eyebrow: "THE DETALABS AI BLOG",
+  eyebrow: "DETALABS AI INSIGHTS",
   description: "Articles and perspectives from the studio.",
   empty: "No articles are available yet. Check back for new posts.",
   unavailable: "Articles are temporarily unavailable. Please try again later.",
-  back: "Back to blog",
+  back: "Back to insights",
   read: "Read article",
 };
 export const contact = {

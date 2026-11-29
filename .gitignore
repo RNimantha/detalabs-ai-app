@@ -33,3 +33,8 @@ next-env.d.ts
 /.open-next/
 /.wrangler/
 .dev.vars*
+
+resouress
+
+# Local audits, previews, and generated test output
+/tmp/

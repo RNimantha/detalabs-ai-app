@@ -1,0 +1,17 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "key": "safe-ai-cover",
+      "prompt": "Use case: stylized-concept. Asset type: wide editorial blog cover for DetaLabs AI, a Sri Lankan AI engineering studio. Primary request: a sophisticated conceptual illustration about responsible AI integrated into real business workflows. Scene: sculptural translucent glass information channels on a deep navy architectural surface, a warm gold thread of light traveling through a sequence of carefully designed open gateways, ending at a human-controlled brass dial. Visual metaphor for bounded AI capabilities, evidence, and accountable decisions. High-end 3D editorial still life, tactile frosted glass, satin gold, soft studio shadows, clear balanced landscape composition, rich navy and restrained warm gold consistent with the website. No words, no lettering, no logos, no shields, no padlocks, no humanoid robots, no fake interface screens, no certification symbols. Landscape 16:9, visually legible as a small cover as well as a full-size illustration. This is a conceptual illustration, not a depiction of an actual DetaLabs office or product."
+    },
+    {
+      "key": "safe-ai-human-review",
+      "prompt": "Use case: illustration-story. Asset type: landscape in-article editorial illustration for a DetaLabs AI article about meaningful human review. A thoughtful Sri Lankan business analyst seated at a desk comparing two document cards and a recorded conversation waveform on a monitor, one hand near a physical amber approval control. Natural inclusive representation, modern ordinary office setting, focus on careful checking rather than futuristic spectacle. Refined painterly digital editorial illustration with tactile paper-grain detail, deep navy, cool off-white and warm gold accents consistent with DetaLabs branding. Human proportion and hands anatomically correct. Landscape 16:9, full visual composition not an infographic. No readable text, no logos, no shield, no robot, no certification badge. The person is fictional; do not imply this depicts an actual employee or actual customer."
+    },
+    {
+      "key": "safe-ai-controlled-integration",
+      "prompt": "Use case: stylized-concept. Asset type: landscape mid-article editorial illustration about permission boundaries in AI integrations for DetaLabs AI. A quiet architecturally precise miniature landscape made of frosted glass rooms on a navy surface. Each room contains simple stacks of document-like objects; restrained gold connectors pass only through deliberate openings. One channel terminates at a closed amber gate while another reaches a small human-operated control console. Clear metaphor of separated workspaces, scoped data access and limited actions. Premium art-directed 3D still life, crisp material realism, soft volumetric studio lighting, rich navy and satin gold, subtle ivory highlights, roomy landscape 16:9. No words, no labels, no code, no logos, no shield or padlock cliché, no robots, no institutional badges. Conceptual illustration only, not a product diagram or a claim of certification."
+    }
+  ]
+}

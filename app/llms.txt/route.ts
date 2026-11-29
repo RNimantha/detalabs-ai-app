@@ -44,7 +44,8 @@ export function GET() {
     "",
     `- [About](${siteUrl}/about)`,
     `- [Work](${siteUrl}/work)`,
-    `- [Blog](${siteUrl}/blog)`,
+    `- [Real Estate AI & Property Films](${siteUrl}/real-estate): Property production from plans, photos and 3D models, and StelVoice call intelligence.`,
+    `- [Insights](${siteUrl}/blog)`,
     `- [Privacy policy](${siteUrl}/privacy)`,
   ];
   return new Response(lines.join("\n") + "\n", {

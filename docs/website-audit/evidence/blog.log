@@ -1,0 +1,33 @@
+
+> my-v0-project@0.1.0 test:blog
+> node --test scripts/test-blog.cjs scripts/test-admin-auth.cjs
+
+✔ explicitly linked Auth account signs in as its allowlisted admin (34.345667ms)
+✔ a Supabase account without an admin row cannot sign in (10.8655ms)
+✔ an Auth user ID mismatch does not grant admin access (9.46725ms)
+✔ incorrect Auth credentials do not create an admin session (8.429792ms)
+✔ existing bcrypt admins retain their login (18.791625ms)
+✔ rich content keeps lists, formatting and safe images but strips active HTML (101.864208ms)
+✔ empty editor markup and invalid inputs cannot be published (27.801ms)
+✔ comments are trimmed, bounded and require a valid email (8.23225ms)
+✔ updating a title preserves the published URL and defaults do not unpublish (11.597042ms)
+✔ slugs support non-Latin titles and always have a fallback (16.566791ms)
+✔ database failures are surfaced instead of returned as empty blogs (17.045917ms)
+✔ post API rejects empty content and ignores no validation errors (105.08325ms)
+✔ post creation sanitizes content and defaults to a draft (66.198375ms)
+✔ unauthenticated writes are rejected before touching the database (67.017ms)
+✔ public comments select only safe fields and never expose email (52.023625ms)
+✔ comment submission forces moderation and does not echo personal data (36.110208ms)
+✔ moderation delete failures do not report success (7.751416ms)
+✔ duplicate view requests use the same primary key, different visitors do not (2.629292ms)
+✔ view deduplication returns actual counts without incrementing cached counters (28.424167ms)
+✔ concurrent posts with the same title retry a URL collision (6.173041ms)
+✔ image upload rejects SVG, missing files and disguised content (46.208833ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 798.968834

@@ -1,87 +1,50 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { supabaseAdmin } from "@/supabase/server"
-import { getBlogBySlug } from "@/lib/blog-db"
-
-// GET - Get comments for a blog
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
+import { NextRequest, NextResponse } from "next/server";
+import { supabaseAdmin } from "@/supabase/server";
+import { getBlogBySlug } from "@/lib/blog-db";
+import {
+  blogApiError,
+  BlogHttpError,
+  requireBlogConfiguration,
+  readBlogJson,
+} from "@/lib/blog-api";
+import { publicCommentFields } from "@/lib/blog-interactions";
+import { commentInputSchema } from "@/lib/blog-comment-validation";
+type Context = { params: Promise<{ slug: string }> };
+export async function GET(_request: NextRequest, { params }: Context) {
   try {
-    const blog = await getBlogBySlug((await params).slug)
-    if (!blog) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 })
-    }
-
-    const { data: comments, error } = await supabaseAdmin
+    requireBlogConfiguration(true);
+    const blog = await getBlogBySlug((await params).slug);
+    if (!blog) throw new BlogHttpError(404, "Post not found");
+    const { data, error } = await supabaseAdmin
       .from("blog_comments")
-      .select("*")
+      .select(publicCommentFields)
       .eq("blog_id", blog.id)
       .eq("is_approved", true)
-      .order("created_at", { ascending: false })
-
-    if (error) {
-      console.error("Error fetching comments:", error)
-      return NextResponse.json({ comments: [] })
-    }
-
-    return NextResponse.json({ comments: comments || [] })
-  } catch (error) {
-    console.error("Error fetching comments:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
-  }
-}
-
-// POST - Add a comment
-export async function POST(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
-  try {
-    const blog = await getBlogBySlug((await params).slug)
-    if (!blog) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 })
-    }
-
-    const body = await request.json()
-    const { author_name, author_email, content } = body
-
-    if (!author_name || !author_email || !content) {
-      return NextResponse.json(
-        { error: "Name, email, and content are required" },
-        { status: 400 }
-      )
-    }
-
-    // Insert comment (requires admin approval by default)
-    // Use admin client to bypass RLS for inserts
-    const { data: comment, error } = await supabaseAdmin
-      .from("blog_comments")
-      .insert({
-        blog_id: blog.id,
-        author_name,
-        author_email,
-        content,
-        is_approved: false, // Requires admin approval
-      })
-      .select()
-      .single()
-
-    if (error) {
-      console.error("Error inserting comment:", error)
-      throw error
-    }
-
+      .order("created_at", { ascending: false });
+    if (error) throw error;
     return NextResponse.json(
-      { 
-        comment,
-        message: "Comment submitted! It will be visible after admin approval."
-      },
-      { status: 201 }
-    )
+      { comments: data || [] },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
-    console.error("Error adding comment:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return blogApiError(error);
   }
 }
-
+export async function POST(request: NextRequest, { params }: Context) {
+  try {
+    requireBlogConfiguration(true);
+    const blog = await getBlogBySlug((await params).slug);
+    if (!blog) throw new BlogHttpError(404, "Post not found");
+    const input = commentInputSchema.parse(await readBlogJson(request));
+    const { error } = await supabaseAdmin
+      .from("blog_comments")
+      .insert({ ...input, blog_id: blog.id, is_approved: false });
+    if (error) throw error;
+    return NextResponse.json(
+      { message: "Comment submitted. It will appear after approval." },
+      { status: 201 },
+    );
+  } catch (error) {
+    return blogApiError(error);
+  }
+}

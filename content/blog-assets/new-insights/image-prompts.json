@@ -1,0 +1,17 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "key": "knowledge-assistant",
+      "prompt": "Use case: stylized-concept. Asset type: editorial cover for a DetaLabs AI Insights article about building useful business knowledge assistants. Wide landscape 16:9. A carefully arranged sculptural library of frosted glass document tiles, with one relevant document illuminated by a fine warm gold line connecting to a minimal dialogue-shaped object. Premium 3D editorial still life on a deep navy architectural surface. Tactile satin brass, translucent glass, soft studio lighting, understated ivory highlights. The visual should convey finding evidence within business knowledge, not magic or omniscience. No text, labels, logos, human faces, robots, shields, charts, certification marks or fake product interface. Elegant, legible at thumbnail scale."
+    },
+    {
+      "key": "practical-forecasting",
+      "prompt": "Use case: stylized-concept. Asset type: editorial blog cover for DetaLabs AI, about practical business forecasting and uncertainty. Wide landscape 16:9. A line of tactile navy and ivory calendar-like blocks on an architectural desk, with warm gold light following the completed sequence; beyond the current block, three translucent possible paths gently diverge into a softly lit horizon. A subtle ordinary business notebook at the edge for context. Premium art-directed 3D editorial still life, frosted glass, satin brass, soft studio lighting, deep navy and restrained gold brand palette. Conceptual image only; no plotted numerical data, no claims of actual forecasting results, no readable text, no logos, no robots, no shields. Clear balanced composition."
+    },
+    {
+      "key": "focused-web-product",
+      "prompt": "Use case: stylized-concept. Asset type: wide 16:9 editorial cover for DetaLabs AI Insights about launching a focused first web product. A small, beautifully crafted architectural workbench: three simple ivory interface-like cards form one clear continuous path across a navy base, while a few unused component tiles sit neatly aside. An amber lens in front of the central task represents focus and testing. Premium 3D editorial still life, matte navy, soft ivory, satin warm gold, realistic soft studio shadows, subtle paper and glass textures. Generic composition rather than a screenshot of actual software. No readable text, no logos, no arrows, no robots, no shields, no glowing cyberpunk effects. Visually sophisticated and easy to understand at thumbnail scale."
+    }
+  ]
+}

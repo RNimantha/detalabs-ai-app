@@ -1,0 +1,1211 @@
+[
+  {
+    "path": "app/about/page.tsx",
+    "lines": 125,
+    "bytes": 4478,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/admin/comments/page.tsx",
+    "lines": 206,
+    "bytes": 7011,
+    "exports": []
+  },
+  {
+    "path": "app/admin/contacts/page.tsx",
+    "lines": 482,
+    "bytes": 19671,
+    "exports": []
+  },
+  {
+    "path": "app/admin/layout.tsx",
+    "lines": 16,
+    "bytes": 320,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/admin/login/page.tsx",
+    "lines": 274,
+    "bytes": 10945,
+    "exports": []
+  },
+  {
+    "path": "app/admin/uploader/page.tsx",
+    "lines": 738,
+    "bytes": 25190,
+    "exports": []
+  },
+  {
+    "path": "app/api/admin/blogs/[id]/route.ts",
+    "lines": 58,
+    "bytes": 1722,
+    "exports": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ]
+  },
+  {
+    "path": "app/api/admin/blogs/route.ts",
+    "lines": 28,
+    "bytes": 864,
+    "exports": [
+      "GET",
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/admin/comments/[id]/route.ts",
+    "lines": 55,
+    "bytes": 1532,
+    "exports": [
+      "PUT",
+      "DELETE"
+    ]
+  },
+  {
+    "path": "app/api/admin/comments/route.ts",
+    "lines": 20,
+    "bytes": 647,
+    "exports": [
+      "GET"
+    ]
+  },
+  {
+    "path": "app/api/admin/contacts/[id]/route.ts",
+    "lines": 74,
+    "bytes": 2081,
+    "exports": [
+      "PUT",
+      "DELETE"
+    ]
+  },
+  {
+    "path": "app/api/admin/contacts/route.ts",
+    "lines": 37,
+    "bytes": 1111,
+    "exports": [
+      "GET"
+    ]
+  },
+  {
+    "path": "app/api/admin/login/route.ts",
+    "lines": 58,
+    "bytes": 1416,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/admin/logout/route.ts",
+    "lines": 22,
+    "bytes": 622,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/admin/me/route.ts",
+    "lines": 24,
+    "bytes": 724,
+    "exports": [
+      "GET"
+    ]
+  },
+  {
+    "path": "app/api/admin/upload-image/route.ts",
+    "lines": 51,
+    "bytes": 2162,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/blog/[slug]/comments/route.ts",
+    "lines": 51,
+    "bytes": 1786,
+    "exports": [
+      "GET",
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/blog/[slug]/interactions/route.ts",
+    "lines": 67,
+    "bytes": 2152,
+    "exports": [
+      "GET",
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/blog/[slug]/view/route.ts",
+    "lines": 48,
+    "bytes": 1524,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/blog/route.ts",
+    "lines": 47,
+    "bytes": 1306,
+    "exports": [
+      "dynamic",
+      "revalidate",
+      "GET"
+    ]
+  },
+  {
+    "path": "app/api/contact/route.ts",
+    "lines": 67,
+    "bytes": 2475,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/api/test/route.ts",
+    "lines": 6,
+    "bytes": 171,
+    "exports": [
+      "GET"
+    ]
+  },
+  {
+    "path": "app/api/test-notifications/route.ts",
+    "lines": 34,
+    "bytes": 976,
+    "exports": [
+      "POST"
+    ]
+  },
+  {
+    "path": "app/blog/[slug]/page.tsx",
+    "lines": 193,
+    "bytes": 7092,
+    "exports": [
+      "dynamic",
+      "revalidate",
+      "generateMetadata"
+    ]
+  },
+  {
+    "path": "app/blog/error.tsx",
+    "lines": 27,
+    "bytes": 739,
+    "exports": []
+  },
+  {
+    "path": "app/blog/page.tsx",
+    "lines": 68,
+    "bytes": 2310,
+    "exports": [
+      "dynamic",
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/contact/page.tsx",
+    "lines": 101,
+    "bytes": 3653,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/globals.css",
+    "lines": 2801,
+    "bytes": 59124,
+    "exports": []
+  },
+  {
+    "path": "app/layout.tsx",
+    "lines": 83,
+    "bytes": 2256,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/llms.txt/route.ts",
+    "lines": 55,
+    "bytes": 1970,
+    "exports": [
+      "dynamic",
+      "GET"
+    ]
+  },
+  {
+    "path": "app/not-found.tsx",
+    "lines": 15,
+    "bytes": 497,
+    "exports": []
+  },
+  {
+    "path": "app/page.tsx",
+    "lines": 192,
+    "bytes": 6441,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/privacy/page.tsx",
+    "lines": 22,
+    "bytes": 726,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/products/stelvoice/page.tsx",
+    "lines": 284,
+    "bytes": 8969,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/real-estate/page.tsx",
+    "lines": 100,
+    "bytes": 7010,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/robots.ts",
+    "lines": 34,
+    "bytes": 942,
+    "exports": []
+  },
+  {
+    "path": "app/services/[slug]/page.tsx",
+    "lines": 120,
+    "bytes": 4281,
+    "exports": [
+      "generateStaticParams",
+      "generateMetadata"
+    ]
+  },
+  {
+    "path": "app/services/page.tsx",
+    "lines": 34,
+    "bytes": 876,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/sitemap.ts",
+    "lines": 48,
+    "bytes": 1544,
+    "exports": [
+      "dynamic"
+    ]
+  },
+  {
+    "path": "app/stelvoice/page.tsx",
+    "lines": 6,
+    "bytes": 189,
+    "exports": []
+  },
+  {
+    "path": "app/terms/page.tsx",
+    "lines": 22,
+    "bytes": 722,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "app/work/page.tsx",
+    "lines": 22,
+    "bytes": 1093,
+    "exports": [
+      "metadata"
+    ]
+  },
+  {
+    "path": "components/blog/BlogEditor.tsx",
+    "lines": 148,
+    "bytes": 4655,
+    "exports": []
+  },
+  {
+    "path": "components/blog/BlogInteractions.tsx",
+    "lines": 130,
+    "bytes": 3823,
+    "exports": []
+  },
+  {
+    "path": "components/blog/CommentSection.tsx",
+    "lines": 196,
+    "bytes": 6529,
+    "exports": []
+  },
+  {
+    "path": "components/layout/ConditionalLayout.tsx",
+    "lines": 23,
+    "bytes": 571,
+    "exports": []
+  },
+  {
+    "path": "components/layout/Footer.tsx",
+    "lines": 55,
+    "bytes": 1748,
+    "exports": []
+  },
+  {
+    "path": "components/layout/Header.tsx",
+    "lines": 194,
+    "bytes": 6504,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/ContactForm.tsx",
+    "lines": 231,
+    "bytes": 7384,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/ProductInquiryForm.tsx",
+    "lines": 226,
+    "bytes": 7454,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/ProductScreenshot.tsx",
+    "lines": 74,
+    "bytes": 2001,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/ProductSignIn.tsx",
+    "lines": 17,
+    "bytes": 439,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/PropertyFilms.tsx",
+    "lines": 46,
+    "bytes": 1976,
+    "exports": [
+      "PropertyFilmCard"
+    ]
+  },
+  {
+    "path": "components/marketing/ServiceStack.tsx",
+    "lines": 112,
+    "bytes": 3411,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/SuccessDialog.tsx",
+    "lines": 60,
+    "bytes": 1596,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/Testimonials.tsx",
+    "lines": 62,
+    "bytes": 1907,
+    "exports": []
+  },
+  {
+    "path": "components/marketing/shared.tsx",
+    "lines": 168,
+    "bytes": 4020,
+    "exports": [
+      "Container",
+      "Section",
+      "Card",
+      "Action",
+      "ServiceCard",
+      "CaseStudyCard",
+      "CTABand",
+      "FAQ"
+    ]
+  },
+  {
+    "path": "components/seo/JsonLd.tsx",
+    "lines": 12,
+    "bytes": 345,
+    "exports": []
+  },
+  {
+    "path": "components/theme-provider.tsx",
+    "lines": 12,
+    "bytes": 292,
+    "exports": [
+      "ThemeProvider"
+    ]
+  },
+  {
+    "path": "components/ui/accordion.tsx",
+    "lines": 59,
+    "bytes": 1991,
+    "exports": []
+  },
+  {
+    "path": "components/ui/alert-dialog.tsx",
+    "lines": 142,
+    "bytes": 4434,
+    "exports": []
+  },
+  {
+    "path": "components/ui/alert.tsx",
+    "lines": 60,
+    "bytes": 1584,
+    "exports": []
+  },
+  {
+    "path": "components/ui/aspect-ratio.tsx",
+    "lines": 8,
+    "bytes": 154,
+    "exports": []
+  },
+  {
+    "path": "components/ui/avatar.tsx",
+    "lines": 51,
+    "bytes": 1419,
+    "exports": []
+  },
+  {
+    "path": "components/ui/badge.tsx",
+    "lines": 37,
+    "bytes": 1128,
+    "exports": []
+  },
+  {
+    "path": "components/ui/breadcrumb.tsx",
+    "lines": 116,
+    "bytes": 2712,
+    "exports": []
+  },
+  {
+    "path": "components/ui/button.tsx",
+    "lines": 55,
+    "bytes": 1885,
+    "exports": [
+      "buttonVariants",
+      "Button"
+    ]
+  },
+  {
+    "path": "components/ui/calendar.tsx",
+    "lines": 214,
+    "bytes": 7648,
+    "exports": []
+  },
+  {
+    "path": "components/ui/card.tsx",
+    "lines": 80,
+    "bytes": 1948,
+    "exports": []
+  },
+  {
+    "path": "components/ui/carousel.tsx",
+    "lines": 263,
+    "bytes": 6224,
+    "exports": []
+  },
+  {
+    "path": "components/ui/chart.tsx",
+    "lines": 366,
+    "bytes": 10480,
+    "exports": []
+  },
+  {
+    "path": "components/ui/checkbox.tsx",
+    "lines": 31,
+    "bytes": 1070,
+    "exports": []
+  },
+  {
+    "path": "components/ui/collapsible.tsx",
+    "lines": 12,
+    "bytes": 329,
+    "exports": []
+  },
+  {
+    "path": "components/ui/command.tsx",
+    "lines": 154,
+    "bytes": 4899,
+    "exports": []
+  },
+  {
+    "path": "components/ui/context-menu.tsx",
+    "lines": 201,
+    "bytes": 7260,
+    "exports": []
+  },
+  {
+    "path": "components/ui/dialog.tsx",
+    "lines": 123,
+    "bytes": 3849,
+    "exports": []
+  },
+  {
+    "path": "components/ui/drawer.tsx",
+    "lines": 119,
+    "bytes": 3021,
+    "exports": []
+  },
+  {
+    "path": "components/ui/dropdown-menu.tsx",
+    "lines": 201,
+    "bytes": 7433,
+    "exports": []
+  },
+  {
+    "path": "components/ui/form.tsx",
+    "lines": 179,
+    "bytes": 4099,
+    "exports": []
+  },
+  {
+    "path": "components/ui/hover-card.tsx",
+    "lines": 30,
+    "bytes": 1198,
+    "exports": []
+  },
+  {
+    "path": "components/ui/input-otp.tsx",
+    "lines": 72,
+    "bytes": 2168,
+    "exports": []
+  },
+  {
+    "path": "components/ui/input.tsx",
+    "lines": 23,
+    "bytes": 791,
+    "exports": []
+  },
+  {
+    "path": "components/ui/label.tsx",
+    "lines": 27,
+    "bytes": 724,
+    "exports": []
+  },
+  {
+    "path": "components/ui/menubar.tsx",
+    "lines": 237,
+    "bytes": 7988,
+    "exports": []
+  },
+  {
+    "path": "components/ui/navigation-menu.tsx",
+    "lines": 129,
+    "bytes": 5046,
+    "exports": []
+  },
+  {
+    "path": "components/ui/pagination.tsx",
+    "lines": 118,
+    "bytes": 2751,
+    "exports": []
+  },
+  {
+    "path": "components/ui/popover.tsx",
+    "lines": 32,
+    "bytes": 1244,
+    "exports": []
+  },
+  {
+    "path": "components/ui/progress.tsx",
+    "lines": 29,
+    "bytes": 791,
+    "exports": []
+  },
+  {
+    "path": "components/ui/radio-group.tsx",
+    "lines": 45,
+    "bytes": 1481,
+    "exports": []
+  },
+  {
+    "path": "components/ui/resizable.tsx",
+    "lines": 46,
+    "bytes": 1723,
+    "exports": []
+  },
+  {
+    "path": "components/ui/scroll-area.tsx",
+    "lines": 49,
+    "bytes": 1656,
+    "exports": []
+  },
+  {
+    "path": "components/ui/select.tsx",
+    "lines": 161,
+    "bytes": 5629,
+    "exports": []
+  },
+  {
+    "path": "components/ui/separator.tsx",
+    "lines": 32,
+    "bytes": 770,
+    "exports": []
+  },
+  {
+    "path": "components/ui/sheet.tsx",
+    "lines": 141,
+    "bytes": 4281,
+    "exports": []
+  },
+  {
+    "path": "components/ui/sidebar.tsx",
+    "lines": 764,
+    "bytes": 23381,
+    "exports": []
+  },
+  {
+    "path": "components/ui/skeleton.tsx",
+    "lines": 16,
+    "bytes": 261,
+    "exports": []
+  },
+  {
+    "path": "components/ui/slider.tsx",
+    "lines": 29,
+    "bytes": 1091,
+    "exports": []
+  },
+  {
+    "path": "components/ui/sonner.tsx",
+    "lines": 32,
+    "bytes": 894,
+    "exports": []
+  },
+  {
+    "path": "components/ui/switch.tsx",
+    "lines": 30,
+    "bytes": 1153,
+    "exports": []
+  },
+  {
+    "path": "components/ui/table.tsx",
+    "lines": 118,
+    "bytes": 2765,
+    "exports": []
+  },
+  {
+    "path": "components/ui/tabs.tsx",
+    "lines": 56,
+    "bytes": 1897,
+    "exports": []
+  },
+  {
+    "path": "components/ui/textarea.tsx",
+    "lines": 23,
+    "bytes": 689,
+    "exports": []
+  },
+  {
+    "path": "components/ui/toast.tsx",
+    "lines": 130,
+    "bytes": 4859,
+    "exports": []
+  },
+  {
+    "path": "components/ui/toaster.tsx",
+    "lines": 36,
+    "bytes": 786,
+    "exports": [
+      "Toaster"
+    ]
+  },
+  {
+    "path": "components/ui/toggle-group.tsx",
+    "lines": 62,
+    "bytes": 1753,
+    "exports": []
+  },
+  {
+    "path": "components/ui/toggle.tsx",
+    "lines": 46,
+    "bytes": 1541,
+    "exports": []
+  },
+  {
+    "path": "components/ui/tooltip.tsx",
+    "lines": 31,
+    "bytes": 1159,
+    "exports": []
+  },
+  {
+    "path": "components/ui/use-mobile.tsx",
+    "lines": 20,
+    "bytes": 565,
+    "exports": [
+      "useIsMobile"
+    ]
+  },
+  {
+    "path": "components/ui/use-toast.ts",
+    "lines": 195,
+    "bytes": 3948,
+    "exports": [
+      "reducer"
+    ]
+  },
+  {
+    "path": "content/leadership.ts",
+    "lines": 47,
+    "bytes": 1701,
+    "exports": [
+      "leadership"
+    ]
+  },
+  {
+    "path": "content/pages.ts",
+    "lines": 328,
+    "bytes": 14000,
+    "exports": [
+      "pageLabels",
+      "serviceDetails",
+      "about",
+      "work",
+      "legal",
+      "notFoundContent",
+      "blog",
+      "contact"
+    ]
+  },
+  {
+    "path": "content/property-films.ts",
+    "lines": 54,
+    "bytes": 1928,
+    "exports": [
+      "propertyFilms"
+    ]
+  },
+  {
+    "path": "content/readiness.ts",
+    "lines": 23,
+    "bytes": 2776,
+    "exports": [
+      "readiness"
+    ]
+  },
+  {
+    "path": "content/site.ts",
+    "lines": 250,
+    "bytes": 9019,
+    "exports": [
+      "site",
+      "services",
+      "caseStudies",
+      "testimonials",
+      "home"
+    ]
+  },
+  {
+    "path": "content/stelvoice.ts",
+    "lines": 375,
+    "bytes": 15273,
+    "exports": [
+      "stelvoice"
+    ]
+  },
+  {
+    "path": "lib/admin-auth.ts",
+    "lines": 139,
+    "bytes": 3669,
+    "exports": [
+      "AdminAuthError",
+      "hashPassword",
+      "verifyPassword",
+      "generateSessionToken",
+      "createAdminSession",
+      "validateAdminSession",
+      "deleteAdminSession",
+      "authenticateAdmin"
+    ]
+  },
+  {
+    "path": "lib/blog-api.ts",
+    "lines": 64,
+    "bytes": 1999,
+    "exports": [
+      "BlogHttpError",
+      "requireBlogConfiguration",
+      "requireBlogAdmin",
+      "readBlogJson",
+      "blogApiError"
+    ]
+  },
+  {
+    "path": "lib/blog-comment-validation.ts",
+    "lines": 12,
+    "bytes": 351,
+    "exports": [
+      "commentInputSchema"
+    ]
+  },
+  {
+    "path": "lib/blog-content.ts",
+    "lines": 111,
+    "bytes": 2527,
+    "exports": [
+      "sanitizeBlogHtml",
+      "blogText",
+      "hasBlogContent",
+      "isBlogImageUrl"
+    ]
+  },
+  {
+    "path": "lib/blog-db.ts",
+    "lines": 155,
+    "bytes": 4136,
+    "exports": [
+      "generateSlug",
+      "getPublicBlogs",
+      "getAllBlogs",
+      "getBlogBySlug",
+      "getBlogById",
+      "createBlog",
+      "updateBlog",
+      "deleteBlog"
+    ]
+  },
+  {
+    "path": "lib/blog-format.ts",
+    "lines": 21,
+    "bytes": 559,
+    "exports": [
+      "localBlogDate",
+      "formatBlogDate"
+    ]
+  },
+  {
+    "path": "lib/blog-interactions.ts",
+    "lines": 66,
+    "bytes": 2125,
+    "exports": [
+      "publicCommentFields",
+      "blogVisitor",
+      "viewRecordId",
+      "getBlogStats"
+    ]
+  },
+  {
+    "path": "lib/blog-upload.ts",
+    "lines": 25,
+    "bytes": 845,
+    "exports": [
+      "uploadBlogImage"
+    ]
+  },
+  {
+    "path": "lib/blog-validation.ts",
+    "lines": 51,
+    "bytes": 1351,
+    "exports": [
+      "blogInputSchema"
+    ]
+  },
+  {
+    "path": "lib/contact-db.ts",
+    "lines": 124,
+    "bytes": 3169,
+    "exports": [
+      "createContactSubmission",
+      "getAllContactSubmissions",
+      "getContactSubmissionById",
+      "updateContactSubmissionStatus",
+      "deleteContactSubmission",
+      "getContactStats"
+    ]
+  },
+  {
+    "path": "lib/contact-validation.ts",
+    "lines": 75,
+    "bytes": 1990,
+    "exports": [
+      "contactSchema",
+      "productInquirySchema"
+    ]
+  },
+  {
+    "path": "lib/google-leads.ts",
+    "lines": 100,
+    "bytes": 3219,
+    "exports": [
+      "LeadDeliveryError",
+      "sendGoogleLead"
+    ]
+  },
+  {
+    "path": "lib/notifications.ts",
+    "lines": 146,
+    "bytes": 4560,
+    "exports": [
+      "sendEmailNotification",
+      "sendWhatsAppNotification",
+      "sendNotifications"
+    ]
+  },
+  {
+    "path": "lib/product-analytics.ts",
+    "lines": 14,
+    "bytes": 425,
+    "exports": [
+      "productEvent"
+    ]
+  },
+  {
+    "path": "lib/seo.ts",
+    "lines": 68,
+    "bytes": 1706,
+    "exports": [
+      "siteUrl",
+      "siteName",
+      "defaultOgImage",
+      "schemaIds",
+      "absoluteUrl",
+      "pageMetadata",
+      "breadcrumbSchema"
+    ]
+  },
+  {
+    "path": "lib/structured-data.ts",
+    "lines": 102,
+    "bytes": 3246,
+    "exports": [
+      "personSchema",
+      "organizationGraph"
+    ]
+  },
+  {
+    "path": "lib/theme.ts",
+    "lines": 83,
+    "bytes": 1746,
+    "exports": [
+      "theme"
+    ]
+  },
+  {
+    "path": "lib/types.ts",
+    "lines": 23,
+    "bytes": 327,
+    "exports": []
+  },
+  {
+    "path": "lib/utils.ts",
+    "lines": 7,
+    "bytes": 166,
+    "exports": [
+      "cn"
+    ]
+  },
+  {
+    "path": "hooks/use-lead-submission-id.ts",
+    "lines": 21,
+    "bytes": 664,
+    "exports": [
+      "useLeadSubmissionId"
+    ]
+  },
+  {
+    "path": "hooks/use-mobile.tsx",
+    "lines": 20,
+    "bytes": 565,
+    "exports": [
+      "useIsMobile"
+    ]
+  },
+  {
+    "path": "hooks/use-toast.ts",
+    "lines": 195,
+    "bytes": 3948,
+    "exports": [
+      "reducer"
+    ]
+  },
+  {
+    "path": "integrations/google-apps-script/Code.gs",
+    "lines": 656,
+    "bytes": 23210,
+    "exports": []
+  },
+  {
+    "path": "integrations/google-apps-script/Code.test.cjs",
+    "lines": 421,
+    "bytes": 13318,
+    "exports": []
+  },
+  {
+    "path": "integrations/google-apps-script/preview-emails.cjs",
+    "lines": 44,
+    "bytes": 1396,
+    "exports": []
+  },
+  {
+    "path": "scripts/build-cloudflare.mjs",
+    "lines": 22,
+    "bytes": 592,
+    "exports": []
+  },
+  {
+    "path": "scripts/test-admin-auth.cjs",
+    "lines": 121,
+    "bytes": 3571,
+    "exports": []
+  },
+  {
+    "path": "scripts/test-blog-browser.cjs",
+    "lines": 423,
+    "bytes": 14536,
+    "exports": []
+  },
+  {
+    "path": "scripts/test-blog.cjs",
+    "lines": 368,
+    "bytes": 12386,
+    "exports": []
+  },
+  {
+    "path": "scripts/test-google-leads-integration.cjs",
+    "lines": 196,
+    "bytes": 6779,
+    "exports": []
+  },
+  {
+    "path": "scripts/validate-env.js",
+    "lines": 85,
+    "bytes": 2112,
+    "exports": []
+  },
+  {
+    "path": "supabase/README.md",
+    "lines": 44,
+    "bytes": 4025,
+    "exports": []
+  },
+  {
+    "path": "supabase/blog-privacy.sql",
+    "lines": 13,
+    "bytes": 802,
+    "exports": []
+  },
+  {
+    "path": "supabase/client.ts",
+    "lines": 13,
+    "bytes": 542,
+    "exports": [
+      "supabase"
+    ]
+  },
+  {
+    "path": "supabase/complete-schema.sql",
+    "lines": 154,
+    "bytes": 6994,
+    "exports": []
+  },
+  {
+    "path": "supabase/config.jsonc",
+    "lines": 499,
+    "bytes": 19523,
+    "exports": []
+  },
+  {
+    "path": "supabase/contact-schema.sql",
+    "lines": 28,
+    "bytes": 1253,
+    "exports": []
+  },
+  {
+    "path": "supabase/create-admin-auto.js",
+    "lines": 81,
+    "bytes": 2320,
+    "exports": []
+  },
+  {
+    "path": "supabase/create-admin.js",
+    "lines": 69,
+    "bytes": 1902,
+    "exports": []
+  },
+  {
+    "path": "supabase/fix-comments-rls.sql",
+    "lines": 33,
+    "bytes": 751,
+    "exports": []
+  },
+  {
+    "path": "supabase/fix-rls-policy.sql",
+    "lines": 30,
+    "bytes": 661,
+    "exports": []
+  },
+  {
+    "path": "supabase/interactions-schema.sql",
+    "lines": 62,
+    "bytes": 2789,
+    "exports": []
+  },
+  {
+    "path": "supabase/migrate.js",
+    "lines": 56,
+    "bytes": 3017,
+    "exports": []
+  },
+  {
+    "path": "supabase/migrations/20261129000000_blog_schema.sql",
+    "lines": 169,
+    "bytes": 7744,
+    "exports": []
+  },
+  {
+    "path": "supabase/schema.sql",
+    "lines": 131,
+    "bytes": 5317,
+    "exports": []
+  },
+  {
+    "path": "supabase/server.ts",
+    "lines": 19,
+    "bytes": 783,
+    "exports": [
+      "supabase",
+      "supabaseAdmin"
+    ]
+  },
+  {
+    "path": "supabase/setup-contact-schema.js",
+    "lines": 81,
+    "bytes": 2772,
+    "exports": []
+  },
+  {
+    "path": "supabase/setup-storage.js",
+    "lines": 104,
+    "bytes": 2835,
+    "exports": []
+  },
+  {
+    "path": "supabase/storage-policies.sql",
+    "lines": 12,
+    "bytes": 619,
+    "exports": []
+  },
+  {
+    "path": "supabase/types.ts",
+    "lines": 96,
+    "bytes": 1722,
+    "exports": []
+  },
+  {
+    "path": "supabase/update-admin-password.js",
+    "lines": 72,
+    "bytes": 2036,
+    "exports": []
+  }
+]

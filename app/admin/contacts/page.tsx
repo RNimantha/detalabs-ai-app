@@ -188,7 +188,7 @@ export default function AdminContacts() {
               <Link href="/admin/uploader">
                 <Button variant="outline" size="sm" className="bg-slate-800/50 border-white/10 text-white hover:bg-slate-700/50">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Blog Uploader
+                  Insights studio
                 </Button>
               </Link>
               <Link href="/admin/comments">

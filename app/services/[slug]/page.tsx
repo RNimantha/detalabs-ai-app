@@ -1,3 +1,4 @@
+import PropertyFilms from "@/components/marketing/PropertyFilms";
 import { notFound } from "next/navigation";
 import { services, site, home } from "@/content/site";
 import { serviceDetails, pageLabels } from "@/content/pages";
@@ -75,6 +76,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </ol>
         </Container>
       </Section>
+      {service.slug === "ai-marketing" && <>
+        <PropertyFilms featured />
+        <Section className="process-section"><Container>
+          <div className="section-heading"><p className="eyebrow">REAL ESTATE PRODUCTION</p>
+            <h2>Give buyers a clearer picture of the property.</h2>
+            <p>Walkthroughs from floor plans, films from listing photos, 3D-controlled visuals and vertical social reels. Start with your existing material and agree the formats your campaign needs.</p>
+          </div><Action href="/real-estate">Explore property films and real estate AI</Action>
+        </Container></Section>
+      </>}
       <FAQ title={pageLabels.faq} items={details.faqs} />
       <CTABand />
       <JsonLd

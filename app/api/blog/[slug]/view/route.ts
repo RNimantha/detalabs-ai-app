@@ -1,55 +1,47 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { supabase, supabaseAdmin } from "@/supabase/server"
-import { getBlogBySlug } from "@/lib/blog-db"
-
-// POST - Track a view
+import { NextRequest } from "next/server";
+import { supabaseAdmin } from "@/supabase/server";
+import { getBlogBySlug } from "@/lib/blog-db";
+import {
+  blogApiError,
+  BlogHttpError,
+  requireBlogConfiguration,
+} from "@/lib/blog-api";
+import {
+  blogVisitor,
+  getBlogStats,
+  viewRecordId,
+} from "@/lib/blog-interactions";
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
+  { params }: { params: Promise<{ slug: string }> },
 ) {
   try {
-    const blog = await getBlogBySlug((await params).slug)
-    if (!blog) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 })
-    }
-
-    const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0] || 
-                     request.headers.get("x-real-ip") || 
-                     "unknown"
-    const userAgent = request.headers.get("user-agent") || "unknown"
-
-    // Check if viewed in last 24 hours (to avoid duplicate counts)
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-    
-    const { data: recentView } = await supabaseAdmin
+    requireBlogConfiguration(true);
+    const blog = await getBlogBySlug((await params).slug);
+    if (!blog) throw new BlogHttpError(404, "Post not found");
+    const visitor = blogVisitor(request);
+    const recent = await supabaseAdmin
       .from("blog_views")
       .select("id")
       .eq("blog_id", blog.id)
-      .eq("user_ip", clientIp)
-      .gte("viewed_at", oneDayAgo)
-      .single()
-
-    if (!recentView) {
-      // Record the view (use admin client to bypass RLS)
-      await supabaseAdmin
+      .eq("user_ip", visitor.id)
+      .gte("viewed_at", new Date(Date.now() - 86400000).toISOString())
+      .limit(1);
+    if (recent.error) throw recent.error;
+    if (!recent.data?.length) {
+      const { error } = await supabaseAdmin
         .from("blog_views")
         .insert({
+          id: viewRecordId(blog.id, visitor.id),
           blog_id: blog.id,
-          user_ip: clientIp,
-          user_agent: userAgent,
-        })
-
-      // Update blog view count
-      await supabaseAdmin
-        .from("blog_blogs")
-        .update({ view_count: (blog.view_count || 0) + 1 })
-        .eq("id", blog.id)
+          user_ip: visitor.id,
+          user_agent: request.headers.get("user-agent")?.slice(0, 500) || null,
+        });
+      // Deterministic primary keys make simultaneous view requests idempotent.
+      if (error && error.code !== "23505") throw error;
     }
-
-    return NextResponse.json({ success: true })
+    return visitor.respond({ success: true, ...(await getBlogStats(blog.id)) });
   } catch (error) {
-    console.error("Error tracking view:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return blogApiError(error);
   }
 }
-

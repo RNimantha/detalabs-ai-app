@@ -1,41 +1,19 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { validateAdminSession } from "@/lib/admin-auth"
-import { supabaseAdmin } from "@/supabase/server"
-
-// GET - Get all comments (admin only)
+import { NextRequest, NextResponse } from "next/server";
+import { supabaseAdmin } from "@/supabase/server";
+import { requireBlogAdmin, blogApiError } from "@/lib/blog-api";
 export async function GET(request: NextRequest) {
   try {
-    const sessionToken = request.cookies.get("admin_session")?.value
-
-    if (!sessionToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const admin = await validateAdminSession(sessionToken)
-    if (!admin) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 })
-    }
-
-    const { data: comments, error } = await supabaseAdmin
+    await requireBlogAdmin(request);
+    const { data, error } = await supabaseAdmin
       .from("blog_comments")
-      .select(`
-        *,
-        blog_blogs (
-          id,
-          slug,
-          title
-        )
-      `)
-      .order("created_at", { ascending: false })
-
-    if (error) {
-      throw error
-    }
-
-    return NextResponse.json({ comments: comments || [] })
+      .select("*,blog_blogs(id,slug,title)")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return NextResponse.json(
+      { comments: data || [] },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
-    console.error("Error fetching comments:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return blogApiError(error);
   }
 }
-

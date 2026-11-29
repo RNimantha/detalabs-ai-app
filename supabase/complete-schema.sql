@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS blog_blogs (
   date DATE NOT NULL,
   image VARCHAR(500),
   keywords TEXT[],
-  is_public BOOLEAN DEFAULT true,
+  is_public BOOLEAN DEFAULT false,
   view_count INTEGER DEFAULT 0,
   like_count INTEGER DEFAULT 0,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
@@ -133,28 +133,15 @@ DROP POLICY IF EXISTS "Public blogs are viewable by everyone" ON blog_blogs;
 CREATE POLICY "Public blogs are viewable by everyone" ON blog_blogs
   FOR SELECT USING (is_public = true);
 
--- RLS Policies for likes (public read, insert)
+-- Interactions are served by authenticated server code using the service role.
+-- Public clients must not read commenter emails/visitor identifiers or self-approve comments.
 DROP POLICY IF EXISTS "Public can view likes" ON blog_likes;
-CREATE POLICY "Public can view likes" ON blog_likes
-  FOR SELECT USING (true);
-
 DROP POLICY IF EXISTS "Public can like blogs" ON blog_likes;
-CREATE POLICY "Public can like blogs" ON blog_likes
-  FOR INSERT WITH CHECK (true);
-
--- RLS Policies for comments (public read approved, insert)
 DROP POLICY IF EXISTS "Public can view approved comments" ON blog_comments;
-CREATE POLICY "Public can view approved comments" ON blog_comments
-  FOR SELECT USING (is_approved = true);
-
 DROP POLICY IF EXISTS "Public can add comments" ON blog_comments;
-CREATE POLICY "Public can add comments" ON blog_comments
-  FOR INSERT WITH CHECK (true);
-
--- RLS Policies for views (public insert)
 DROP POLICY IF EXISTS "Public can track views" ON blog_views;
-CREATE POLICY "Public can track views" ON blog_views
-  FOR INSERT WITH CHECK (true);
+REVOKE ALL ON blog_likes, blog_comments, blog_views FROM anon, authenticated;
+GRANT ALL ON blog_likes, blog_comments, blog_views TO service_role;
 
 -- RLS Policies for contact submissions (public insert)
 DROP POLICY IF EXISTS "Public can submit contact forms" ON blog_contact_submissions;

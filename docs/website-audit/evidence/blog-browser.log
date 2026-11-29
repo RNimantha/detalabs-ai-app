@@ -1,0 +1,47 @@
+
+> my-v0-project@0.1.0 test:blog:browser
+> node scripts/test-blog-browser.cjs
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3111
+   - Network:      http://192.168.8.179:3111
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1615ms
+ ○ Compiling /admin/uploader ...
+ ✓ Compiled /admin/uploader in 2.4s (2315 modules)
+ ✓ Compiled in 800ms (1098 modules)
+ GET /admin/uploader 200 in 3184ms
+ ✓ Compiled in 422ms (1098 modules)
+ ✓ Compiled in 235ms (1098 modules)
+ GET /admin/uploader 200 in 202ms
+ ✓ Compiled in 170ms (1098 modules)
+ ✓ Compiled in 168ms (1098 modules)
+ ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /api/admin/blogs ...
+ ✓ Compiled /api/admin/upload-image in 2.1s (2470 modules)
+ GET /api/admin/blogs 200 in 2310ms
+ POST /api/admin/upload-image 201 in 948ms
+ ✓ Compiled in 179ms (1098 modules)
+ GET /admin/uploader 200 in 367ms
+ POST /api/admin/upload-image 201 in 36ms
+ GET /admin/uploader 200 in 12ms
+ POST /api/admin/blogs 201 in 15ms
+ GET /api/admin/blogs 200 in 10ms
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<strong>Bold(?:&nbsp;|\s)text<\/strong>/. Input:
+
+'<p>A first paragraph.</p><p><strong><img src="http://127.0.0.1:51760/storage/v1/object/public/blog-images/blog-images/96e7b7af-5c6f-4cda-8abc-4d01e8536cd7.png" />Bold text</strong></p>'
+
+    at /Users/Nimantha/Desktop/NImantha/detalabs-ai-app/scripts/test-blog-browser.cjs:260:12
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<p>A first paragraph.</p><p><strong><img src="http://127.0.0.1:51760/storage/v1/object/public/blog-images/blog-images/96e7b7af-5c6f-4cda-8abc-4d01e8536cd7.png" />Bold text</strong></p>',
+  expected: /<strong>Bold(?:&nbsp;|\s)text<\/strong>/,
+  operator: 'match',
+  diff: 'simple'
+}

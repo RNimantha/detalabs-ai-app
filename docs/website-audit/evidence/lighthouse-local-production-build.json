@@ -1,0 +1,631 @@
+{
+  "lighthouseVersion": "13.6.0",
+  "fetchTime": "2026-11-29T12:01:26.558Z",
+  "requestedUrl": "http://localhost:3128/",
+  "finalDisplayedUrl": "http://localhost:3128/",
+  "configSettings": {
+    "output": [
+      "json"
+    ],
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "cli",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "extraHeaders": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "performance",
+      "accessibility",
+      "seo",
+      "best-practices"
+    ],
+    "skipAudits": null
+  },
+  "environment": {
+    "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "hostUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 3635,
+    "credits": {
+      "axe-core": "4.14.0"
+    }
+  },
+  "runtimeError": null,
+  "categories": {
+    "performance": 1,
+    "accessibility": 0.96,
+    "best-practices": 1,
+    "seo": 1
+  },
+  "audits": {
+    "first-contentful-paint": {
+      "title": "First Contentful Paint",
+      "score": 0.99,
+      "displayValue": "1.2\u00a0s",
+      "numericValue": 1155.3641,
+      "details": null
+    },
+    "largest-contentful-paint": {
+      "title": "Largest Contentful Paint",
+      "score": 1,
+      "displayValue": "1.2\u00a0s",
+      "numericValue": 1155.3641,
+      "details": null
+    },
+    "speed-index": {
+      "title": "Speed Index",
+      "score": 0.99,
+      "displayValue": "2.2\u00a0s",
+      "numericValue": 2236.0113563238515,
+      "details": null
+    },
+    "total-blocking-time": {
+      "title": "Total Blocking Time",
+      "score": 1,
+      "displayValue": "10\u00a0ms",
+      "numericValue": 7,
+      "details": null
+    },
+    "cumulative-layout-shift": {
+      "title": "Cumulative Layout Shift",
+      "score": 1,
+      "displayValue": "0",
+      "numericValue": 8.955077931968843e-05,
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "cumulativeLayoutShiftMainFrame": 8.955077931968843e-05,
+            "newEngineResult": {
+              "cumulativeLayoutShift": 8.955077931968843e-05,
+              "cumulativeLayoutShiftMainFrame": 8.955077931968843e-05
+            },
+            "newEngineResultDiffered": false
+          }
+        ]
+      }
+    },
+    "color-contrast": {
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "score": 0,
+      "displayValue": null,
+      "numericValue": null,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "relatedNode",
+              "valueType": "node"
+            },
+            "label": "Failing Elements"
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "1-0-SPAN",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,1,SECTION,0,DIV,1,OL,0,LI,0,ARTICLE,0,DIV,0,DIV,0,SPAN",
+              "selector": "article.stack-card-inner > div.stack-card-main > div.stack-card-top > span.stack-card-number",
+              "boundingRect": {
+                "top": 1473,
+                "bottom": 1494,
+                "left": 43,
+                "right": 63,
+                "width": 20,
+                "height": 21
+              },
+              "snippet": "<span class=\"stack-card-number\" aria-hidden=\"true\">",
+              "nodeLabel": "01",
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.41 (foreground color: #c9a227, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "relatedNode": {
+                    "type": "node",
+                    "lhId": "1-1-ARTICLE",
+                    "path": "2,HTML,1,BODY,2,DIV,2,MAIN,1,SECTION,0,DIV,1,OL,0,LI,0,ARTICLE",
+                    "selector": "div.marketing-container > ol.service-stack > li.stack-card > article.stack-card-inner",
+                    "boundingRect": {
+                      "top": 1426,
+                      "bottom": 1980,
+                      "left": 20,
+                      "right": 392,
+                      "width": 372,
+                      "height": 554
+                    },
+                    "snippet": "<article class=\"stack-card-inner\">",
+                    "nodeLabel": "01\nAI Engineering\n\nTurn your data and workflows into systems your team can use.\u2026"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "lhId": "1-2-SPAN",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,1,SECTION,0,DIV,1,OL,2,LI,0,ARTICLE,0,DIV,0,DIV,0,SPAN",
+              "selector": "article.stack-card-inner > div.stack-card-main > div.stack-card-top > span.stack-card-number",
+              "boundingRect": {
+                "top": 2666,
+                "bottom": 2687,
+                "left": 43,
+                "right": 65,
+                "width": 22,
+                "height": 21
+              },
+              "snippet": "<span class=\"stack-card-number\" aria-hidden=\"true\">",
+              "nodeLabel": "03",
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.41 (foreground color: #c9a227, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "relatedNode": {
+                    "type": "node",
+                    "lhId": "1-3-ARTICLE",
+                    "path": "2,HTML,1,BODY,2,DIV,2,MAIN,1,SECTION,0,DIV,1,OL,2,LI,0,ARTICLE",
+                    "selector": "div.marketing-container > ol.service-stack > li.stack-card > article.stack-card-inner",
+                    "boundingRect": {
+                      "top": 2618,
+                      "bottom": 3172,
+                      "left": 20,
+                      "right": 392,
+                      "width": 372,
+                      "height": 554
+                    },
+                    "snippet": "<article class=\"stack-card-inner\">",
+                    "nodeLabel": "03\nAI Marketing\n\nConnect your message to the right audience, then learn what wo\u2026"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ]
+        }
+      }
+    },
+    "label-content-name-mismatch": {
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "displayValue": null,
+      "numericValue": null,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "relatedNode",
+              "valueType": "node"
+            },
+            "label": "Failing Elements"
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "1-4-A",
+              "path": "2,HTML,1,BODY,2,DIV,1,HEADER,0,DIV,0,A",
+              "selector": "div.public-site > header.site-header > div.marketing-container > a.wordmark",
+              "boundingRect": {
+                "top": 21,
+                "bottom": 55,
+                "left": 20,
+                "right": 174,
+                "width": 154,
+                "height": 35
+              },
+              "snippet": "<a class=\"wordmark\" aria-label=\"DetaLabs AI\" href=\"/\">",
+              "nodeLabel": "DetaLabs\nAI",
+              "explanation": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ]
+        }
+      }
+    },
+    "total-byte-weight": {
+      "title": "Avoids enormous network payloads",
+      "score": 1,
+      "displayValue": "Total size was 1,862\u00a0KiB",
+      "numericValue": 1906470,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          }
+        ],
+        "items": [
+          {
+            "url": "http://localhost:3128/property-films/posters/photos_to_film.png",
+            "totalBytes": 597214
+          },
+          {
+            "url": "http://localhost:3128/property-films/posters/hero_villa_film.png",
+            "totalBytes": 499766
+          },
+          {
+            "url": "http://localhost:3128/property-films/posters/floorplan_walkthrough.png",
+            "totalBytes": 332310
+          },
+          {
+            "url": "http://localhost:3128/stelvoice/stelvoice-hero-poster.jpg",
+            "totalBytes": 213487
+          },
+          {
+            "url": "http://localhost:3128/_next/static/chunks/4bd1b696-f785427dddbba9fb.js",
+            "totalBytes": 54796
+          },
+          {
+            "url": "http://localhost:3128/_next/static/media/e4af272ccee01ff0-s.p.woff2",
+            "totalBytes": 48732
+          },
+          {
+            "url": "http://localhost:3128/_next/static/chunks/1255-b84741b894bb9354.js",
+            "totalBytes": 47137
+          },
+          {
+            "url": "http://localhost:3128/_next/static/media/8760c4774489e4ba-s.p.woff2",
+            "totalBytes": 24736
+          },
+          {
+            "url": "http://localhost:3128/_next/static/css/ed98fdadd96ae645.css",
+            "totalBytes": 23103
+          },
+          {
+            "url": "http://localhost:3128/",
+            "totalBytes": 13330
+          }
+        ],
+        "sortedBy": [
+          "totalBytes"
+        ]
+      }
+    },
+    "unused-css-rules": {
+      "title": "Reduce unused CSS",
+      "score": 0,
+      "displayValue": "Est savings of 19\u00a0KiB",
+      "numericValue": 150,
+      "details": {
+        "type": "opportunity",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "label": "Est Savings"
+          }
+        ],
+        "items": [
+          {
+            "url": "http://localhost:3128/_next/static/css/ed98fdadd96ae645.css",
+            "wastedBytes": 18965,
+            "wastedPercent": 83.40954122847127,
+            "totalBytes": 22737
+          }
+        ],
+        "overallSavingsMs": 150,
+        "overallSavingsBytes": 18965,
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "metricSavings": {
+            "FCP": 150,
+            "LCP": 150
+          }
+        }
+      }
+    },
+    "image-delivery-insight": {
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 1,470\u00a0KiB",
+      "numericValue": 1505304,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "label": ""
+          },
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL",
+            "subItemsHeading": {
+              "key": "reason",
+              "valueType": "text"
+            }
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Resource Size"
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "label": "Est Savings",
+            "subItemsHeading": {
+              "key": "wastedBytes",
+              "valueType": "bytes"
+            }
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-10-VIDEO",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,3,SECTION,0,DIV,1,DIV,2,FIGURE,0,DIV,0,VIDEO",
+              "selector": "div.film-grid > figure#photos_to_film > div.film-player > video",
+              "boundingRect": {
+                "top": 5808,
+                "bottom": 6039,
+                "left": 21,
+                "right": 391,
+                "width": 370,
+                "height": 231
+              },
+              "snippet": "<video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"/property-films/posters/photos_to_film.png\" aria-label=\"Nine photos. One property film.\">",
+              "nodeLabel": "Nine photos. One property film."
+            },
+            "url": "http://localhost:3128/property-films/posters/photos_to_film.png",
+            "totalBytes": 596931,
+            "wastedBytes": 574302,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image\u2019s download size",
+                  "wastedBytes": 497385
+                },
+                {
+                  "reason": "This image file is larger than it needs to be (706x846) for its displayed dimensions (337x403). Use responsive images to reduce the image download size.",
+                  "wastedBytes": 461233
+                }
+              ]
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-11-VIDEO",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,3,SECTION,0,DIV,1,DIV,0,FIGURE,0,DIV,0,VIDEO",
+              "selector": "div.film-grid > figure#hero_villa_film > div.film-player > video",
+              "boundingRect": {
+                "top": 4948,
+                "bottom": 5179,
+                "left": 21,
+                "right": 391,
+                "width": 370,
+                "height": 231
+              },
+              "snippet": "<video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"/property-films/posters/hero_villa_film.png\" aria-label=\"A hillside villa, brought to life.\">",
+              "nodeLabel": "A hillside villa, brought to life."
+            },
+            "url": "http://localhost:3128/property-films/posters/hero_villa_film.png",
+            "totalBytes": 499483,
+            "wastedBytes": 460275,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image\u2019s download size",
+                  "wastedBytes": 451003
+                },
+                {
+                  "reason": "This image file is larger than it needs to be (720x404) for its displayed dimensions (648x363). Use responsive images to reduce the image download size.",
+                  "wastedBytes": 95529
+                }
+              ]
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-12-VIDEO",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,3,SECTION,0,DIV,1,DIV,1,FIGURE,0,DIV,0,VIDEO",
+              "selector": "div.film-grid > figure#floorplan_walkthrough > div.film-player > video",
+              "boundingRect": {
+                "top": 5392,
+                "bottom": 5622,
+                "left": 21,
+                "right": 391,
+                "width": 370,
+                "height": 231
+              },
+              "snippet": "<video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"/property-films/posters/floorplan_walkthrough.png\" aria-label=\"From floor plan to walkthrough.\">",
+              "nodeLabel": "From floor plan to walkthrough."
+            },
+            "url": "http://localhost:3128/property-films/posters/floorplan_walkthrough.png",
+            "totalBytes": 332027,
+            "wastedBytes": 292819,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image\u2019s download size",
+                  "wastedBytes": 283547
+                },
+                {
+                  "reason": "This image file is larger than it needs to be (720x404) for its displayed dimensions (648x363). Use responsive images to reduce the image download size.",
+                  "wastedBytes": 63502
+                }
+              ]
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-9-VIDEO",
+              "path": "2,HTML,1,BODY,2,DIV,2,MAIN,2,SECTION,0,DIV,1,FIGURE,0,VIDEO",
+              "selector": "section.marketing-section > div.marketing-container > figure.home-product-preview > video",
+              "boundingRect": {
+                "top": 4367,
+                "bottom": 4577,
+                "left": 20,
+                "right": 392,
+                "width": 372,
+                "height": 209
+              },
+              "snippet": "<video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"/stelvoice/stelvoice-hero-poster.jpg\" aria-label=\"StelVoice product video\">",
+              "nodeLabel": "StelVoice product video"
+            },
+            "url": "http://localhost:3128/stelvoice/stelvoice-hero-poster.jpg",
+            "totalBytes": 213203,
+            "wastedBytes": 177908,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "reason": "This image file is larger than it needs to be (1600x899) for its displayed dimensions (651x366). Use responsive images to reduce the image download size.",
+                  "wastedBytes": 177908
+                }
+              ]
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "wastedBytes": 1505304
+        }
+      }
+    },
+    "render-blocking-insight": {
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 450\u00a0ms",
+      "numericValue": 449,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          },
+          {
+            "key": "wastedMs",
+            "valueType": "timespanMs",
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "url": "http://localhost:3128/_next/static/css/ed98fdadd96ae645.css",
+            "totalBytes": 23103,
+            "wastedMs": 503
+          },
+          {
+            "url": "http://localhost:3128/_next/static/css/df094a8f9c9a6fd8.css",
+            "totalBytes": 1227,
+            "wastedMs": 203
+          }
+        ]
+      }
+    }
+  }
+}

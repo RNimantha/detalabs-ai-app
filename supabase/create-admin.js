@@ -12,6 +12,7 @@
 const { createClient } = require('@supabase/supabase-js')
 const bcrypt = require('bcryptjs')
 const readline = require('readline')
+require('@next/env').loadEnvConfig(require('node:path').resolve(__dirname, '..'))
 
 const rl = readline.createInterface({
   input: process.stdin,

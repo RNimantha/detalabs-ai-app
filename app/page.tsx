@@ -1,8 +1,8 @@
 import type React from "react";
 import type { Metadata } from "next";
+import PropertyFilms from "@/components/marketing/PropertyFilms";
 import ServiceStack from "@/components/marketing/ServiceStack";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
 import {
   BrainCircuit,
   Code2,
@@ -15,14 +15,12 @@ import {
   site,
   home,
   services,
-  caseStudies,
   testimonials,
 } from "@/content/site";
 import {
   Container,
   Section,
   Action,
-  CaseStudyCard,
   CTABand,
   Testimonials,
 } from "@/components/marketing/shared";
@@ -147,25 +145,7 @@ export default function Home() {
           </figure>
         </Container>
       </Section>
-      <Section>
-        <Container>
-          <div className="section-heading heading-with-link">
-            <div>
-              <p className="eyebrow">{home.workEyebrow}</p>
-              <h2>{home.workTitle}</h2>
-              <p>{home.workIntro}</p>
-            </div>
-            <Link className="text-link" href="/work">
-              {home.workLink}
-            </Link>
-          </div>
-          <div className="three-grid">
-            {caseStudies.map((study) => (
-              <CaseStudyCard key={study.title} study={study} />
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <PropertyFilms featured />
       <Section className="process-section">
         <Container>
           <div className="section-heading">

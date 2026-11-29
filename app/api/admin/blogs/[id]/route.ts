@@ -1,92 +1,57 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { validateAdminSession } from "@/lib/admin-auth"
-import { getBlogById, updateBlog, deleteBlog } from "@/lib/blog-db"
-import type { UpdateBlogInput } from "@/supabase/types"
-
-// GET - Get blog by ID (admin only)
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { getBlogById, updateBlog, deleteBlog } from "@/lib/blog-db";
+import { blogInputSchema } from "@/lib/blog-validation";
+import {
+  requireBlogAdmin,
+  readBlogJson,
+  blogApiError,
+  BlogHttpError,
+} from "@/lib/blog-api";
+type Context = { params: Promise<{ id: string }> };
+async function existingId(context: Context) {
+  const id = z
+    .string()
+    .uuid("Invalid post ID")
+    .parse((await context.params).id);
+  if (!(await getBlogById(id)))
+    throw new BlogHttpError(404, "This post no longer exists.");
+  return id;
+}
+export async function GET(request: NextRequest, context: Context) {
   try {
-    const sessionToken = request.cookies.get("admin_session")?.value
-
-    if (!sessionToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const admin = await validateAdminSession(sessionToken)
-    if (!admin) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 })
-    }
-
-    const blog = await getBlogById((await params).id)
-    if (!blog) {
-      return NextResponse.json({ error: "Blog not found" }, { status: 404 })
-    }
-
-    return NextResponse.json({ blog })
+    await requireBlogAdmin(request);
+    return NextResponse.json(
+      { blog: await getBlogById(await existingId(context)) },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
-    console.error("Error fetching blog:", error)
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return blogApiError(error);
   }
 }
-
-// PUT - Update blog (admin only)
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PUT(request: NextRequest, context: Context) {
   try {
-    const sessionToken = request.cookies.get("admin_session")?.value
-
-    if (!sessionToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const admin = await validateAdminSession(sessionToken)
-    if (!admin) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 })
-    }
-
-    const body: UpdateBlogInput = await request.json()
-    const blog = await updateBlog((await params).id, body)
-
-    return NextResponse.json({ blog })
-  } catch (error: any) {
-    console.error("Error updating blog:", error)
-    return NextResponse.json(
-      { error: error.message || "Internal server error" },
-      { status: 500 }
-    )
+    await requireBlogAdmin(request);
+    const id = await existingId(context);
+    const input = blogInputSchema
+      .partial()
+      .strict()
+      .refine(
+        (value) => Object.keys(value).length > 0,
+        "Provide changes to save",
+      )
+      .parse(await readBlogJson(request));
+    return NextResponse.json({ blog: await updateBlog(id, input) });
+  } catch (error) {
+    return blogApiError(error);
   }
 }
-
-// DELETE - Delete blog (admin only)
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function DELETE(request: NextRequest, context: Context) {
   try {
-    const sessionToken = request.cookies.get("admin_session")?.value
-
-    if (!sessionToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
-
-    const admin = await validateAdminSession(sessionToken)
-    if (!admin) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 })
-    }
-
-    await deleteBlog((await params).id)
-    return NextResponse.json({ message: "Blog deleted successfully" })
-  } catch (error: any) {
-    console.error("Error deleting blog:", error)
-    return NextResponse.json(
-      { error: error.message || "Internal server error" },
-      { status: 500 }
-    )
+    await requireBlogAdmin(request);
+    await deleteBlog(await existingId(context));
+    return NextResponse.json({ message: "Post deleted" });
+  } catch (error) {
+    return blogApiError(error);
   }
 }
-

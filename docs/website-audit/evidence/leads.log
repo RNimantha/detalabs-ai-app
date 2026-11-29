@@ -1,0 +1,43 @@
+
+> my-v0-project@0.1.0 test:leads
+> node --test integrations/google-apps-script/Code.test.cjs scripts/test-google-leads-integration.cjs
+
+✔ setup initializes a separate tab, keeps the secret, and installs one retry trigger without sending email (2.944834ms)
+✔ a consultation is stored and both recipients are notified with visitor reply-to (2.255709ms)
+✔ StelVoice demo, trial, and pricing requests retain their additional fields (2.118333ms)
+✔ unauthorized, malformed, oversized, and invalid requests cannot write or email (2.259542ms)
+✔ missing configuration and concurrent lock failure return retryable errors without writes (0.74475ms)
+✔ retries reuse the saved lead and do not resend a completed notification (0.565542ms)
+✔ quota exhaustion saves the lead, then the retry job sends once quota returns (0.982917ms)
+✔ email failure never loses the saved lead; a repeated request retries notification (0.886209ms)
+✔ spreadsheet formula text is neutralized, remains idempotent, and does not corrupt reply-to (0.849375ms)
+✔ unexpected sheet headers are never overwritten (0.8605ms)
+✔ visitor receives a branded HTML confirmation with a company reply-to (0.559542ms)
+✔ confirmation failure retries only the visitor email, not a sent team notification (0.52325ms)
+✔ team email failure does not block the confirmation or resend it later (0.934459ms)
+✔ one remaining quota slot can send the visitor confirmation and queue the team notification (0.606542ms)
+✔ HTML input is escaped in both templates and is not reflected as a message in the receipt (0.538416ms)
+✔ legacy sheet upgrade appends status columns without emailing historical customers (0.854208ms)
+✔ legacy upgrade refuses to overwrite unrelated extra columns (0.669ms)
+✔ an interrupted legacy upgrade can finish safely without sending receipts (0.410125ms)
+✔ recipient separators cannot create extra confirmation recipients (2.0785ms)
+✔ consultations and StelVoice inquiries reach Google without Supabase or SMTP (293.102167ms)
+✔ missing secret fails closed without sending a request (59.903333ms)
+✔ invalid lead or client ID is rejected before calling Google (70.048875ms)
+✔ Apps Script JSON errors are not mistaken for success despite HTTP 200 (34.369625ms)
+✔ stored lead is successful when notification is queued for retry (25.096375ms)
+✔ retryable failures reuse exactly the same lead ID (29.1175ms)
+✔ an unknown network result never reports success and retries are bounded (29.597709ms)
+✔ Google sign-in HTML is treated as a failed response (19.765959ms)
+✔ an unrelated endpoint cannot receive the secret (21.040833ms)
+✔ a mismatched confirmation ID cannot confirm this lead (19.987667ms)
+✔ browser attempts retain ID for unchanged data, change it for edits, and clear after success (2.132083ms)
+✔ remote setup errors remain unavailable rather than claiming a saved lead (14.057875ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 841.6245

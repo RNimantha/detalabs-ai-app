@@ -1,0 +1,115 @@
+
+> my-v0-project@0.1.0 prebuild
+> node scripts/validate-env.js
+
+🔍 Validating environment variables...
+
+
+📋 Optional environment variables:
+⚠️  GOOGLE_LEADS_WEBHOOK_SECRET: Not set (optional)
+⚠️  GOOGLE_LEADS_WEBHOOK_URL: Not set (optional)
+⚠️  SMTP_HOST: Not set (optional)
+⚠️  SMTP_PORT: Not set (optional)
+⚠️  SMTP_USER: Not set (optional)
+⚠️  SMTP_PASS: Not set (optional)
+⚠️  SMTP_FROM: Not set (optional)
+⚠️  TWILIO_ACCOUNT_SID: Not set (optional)
+⚠️  TWILIO_AUTH_TOKEN: Not set (optional)
+⚠️  TWILIO_WHATSAPP_FROM: Not set (optional)
+
+Database configuration pending: missing environment variables.
+
+Missing variables:
+  - NEXT_PUBLIC_SUPABASE_URL
+  - NEXT_PUBLIC_SUPABASE_ANON_KEY
+  - SUPABASE_SERVICE_ROLE_KEY
+
+💡 Please set these in Netlify Dashboard:
+   Site Settings > Environment Variables
+
+Marketing pages can build without Supabase. Blog and admin require these variables at runtime. Lead forms use the Google webhook and GOOGLE_LEADS_WEBHOOK_SECRET.
+🚀 Proceeding with build...
+
+
+> my-v0-project@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.7s
+   Linting and checking validity of types ...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '/tmp/detalabs-audit-build/types/**/*.ts'
+
+
+./app/admin/contacts/page.tsx
+47:6  Warning: React Hook useEffect has a missing dependency: 'checkAuth'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/33) ...
+   Generating static pages (8/33) 
+   Generating static pages (16/33) 
+   Generating static pages (24/33) 
+ ✓ Generating static pages (33/33)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      183 B         112 kB
+├ ○ /_not-found                            191 B         104 kB
+├ ○ /about                               3.17 kB         115 kB
+├ ○ /admin/comments                      2.58 kB         117 kB
+├ ○ /admin/contacts                      15.6 kB         130 kB
+├ ○ /admin/login                         4.67 kB         124 kB
+├ ○ /admin/uploader                      75.4 kB         208 kB
+├ ƒ /api/admin/blogs                       191 B         104 kB
+├ ƒ /api/admin/blogs/[id]                  191 B         104 kB
+├ ƒ /api/admin/comments                    191 B         104 kB
+├ ƒ /api/admin/comments/[id]               191 B         104 kB
+├ ƒ /api/admin/contacts                    191 B         104 kB
+├ ƒ /api/admin/contacts/[id]               191 B         104 kB
+├ ƒ /api/admin/login                       191 B         104 kB
+├ ƒ /api/admin/logout                      191 B         104 kB
+├ ƒ /api/admin/me                          191 B         104 kB
+├ ƒ /api/admin/upload-image                191 B         104 kB
+├ ƒ /api/blog                              191 B         104 kB
+├ ƒ /api/blog/[slug]/comments              191 B         104 kB
+├ ƒ /api/blog/[slug]/interactions          191 B         104 kB
+├ ƒ /api/blog/[slug]/view                  191 B         104 kB
+├ ƒ /api/contact                           191 B         104 kB
+├ ƒ /api/test                              191 B         104 kB
+├ ƒ /api/test-notifications                191 B         104 kB
+├ ƒ /blog                                3.17 kB         115 kB
+├ ƒ /blog/[slug]                         4.02 kB         136 kB
+├ ○ /contact                             1.87 kB         131 kB
+├ ○ /llms.txt                              191 B         104 kB
+├ ○ /privacy                             3.16 kB         110 kB
+├ ƒ /products/stelvoice                  2.77 kB         137 kB
+├ ○ /real-estate                         3.17 kB         115 kB
+├ ○ /robots.txt                            191 B         104 kB
+├ ○ /services                              184 B         112 kB
+├ ● /services/[slug]                     3.15 kB         110 kB
+├   ├ /services/ai-engineering
+├   ├ /services/data-science
+├   ├ /services/ai-marketing
+├   └ /services/web-development
+├ ƒ /sitemap.xml                           191 B         104 kB
+├ ○ /stelvoice                             191 B         104 kB
+├ ○ /terms                               3.16 kB         110 kB
+└ ○ /work                                3.15 kB         110 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/1255-b84741b894bb9354.js      46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          2.52 kB
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
