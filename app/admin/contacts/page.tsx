@@ -203,6 +203,19 @@ export default function AdminContacts() {
           </div>
         </div>
 
+        {/* Lead system of record: the public forms write to Google Sheets, not this table. */}
+        <div
+          role="note"
+          className="mb-8 rounded-lg border border-amber-400/40 bg-amber-500/10 p-4 text-sm text-amber-100"
+        >
+          <p className="font-semibold text-amber-200">New website enquiries are not listed here.</p>
+          <p className="mt-1">
+            The contact and StelVoice forms save every enquiry to the &ldquo;Website Leads&rdquo; tab of the
+            leads Google Sheet, and Google Apps Script emails the team. This page shows older submissions
+            stored in Supabase only. Work new enquiries from the sheet.
+          </p>
+        </div>
+
         {/* Stats Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
           <Card className="bg-slate-900/60 backdrop-blur-xl border border-white/10 p-4">

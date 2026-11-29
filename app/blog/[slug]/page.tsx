@@ -3,6 +3,8 @@ import { Section, Container, Action } from "@/components/marketing/shared";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { blog } from "@/content/pages";
 import { getBlogBySlug, getPublicPostNavigation } from "@/lib/blog-db";
 import {
   absoluteUrl,
@@ -115,31 +117,10 @@ export default async function BlogPostPage({
           />
           <article className="blog-reader insights-article">
             <header className="insights-article-header">
-              <nav
-                className="insights-article-navigation"
-                aria-label="Article navigation"
-              >
-                {navigation.previous ? (
-                  <Link href={`/blog/${navigation.previous.slug}`} rel="prev">
-                    <span>Previous insight</span>
-                    {navigation.previous.title}
-                  </Link>
-                ) : (
-                  <Link href="/blog">
-                    <span>Explore more</span>All insights
-                  </Link>
-                )}
-                {navigation.next && (
-                  <Link
-                    href={`/blog/${navigation.next.slug}`}
-                    rel="next"
-                    className="insights-next-article"
-                  >
-                    <span>Next insight</span>
-                    {navigation.next.title}
-                  </Link>
-                )}
-              </nav>
+              <Link href="/blog" className="insights-back-link">
+                <ArrowLeft size={16} aria-hidden="true" />
+                {blog.back}
+              </Link>
               <p className="insights-article-category">{category}</p>
               <h1>{post.title}</h1>
               {post.excerpt && (
@@ -173,6 +154,41 @@ export default async function BlogPostPage({
               />
             </div>
           </article>
+
+          {(navigation.previous || navigation.next) && (
+            <nav className="insights-post-nav" aria-label="More insights">
+              {navigation.previous && (
+                <Link
+                  href={`/blog/${navigation.previous.slug}`}
+                  rel="prev"
+                  className="insights-post-nav-link is-prev"
+                >
+                  <span className="insights-post-nav-label">
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    Previous
+                  </span>
+                  <span className="insights-post-nav-title">
+                    {navigation.previous.title}
+                  </span>
+                </Link>
+              )}
+              {navigation.next && (
+                <Link
+                  href={`/blog/${navigation.next.slug}`}
+                  rel="next"
+                  className="insights-post-nav-link is-next"
+                >
+                  <span className="insights-post-nav-label">
+                    Next
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </span>
+                  <span className="insights-post-nav-title">
+                    {navigation.next.title}
+                  </span>
+                </Link>
+              )}
+            </nav>
+          )}
 
           <div className="insights-article-discussion">
             {/* Blog Interactions */}

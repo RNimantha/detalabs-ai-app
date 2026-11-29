@@ -21,13 +21,11 @@ export default function Footer() {
               </Link>
             ))}
             <Link href="/real-estate">Real Estate AI & Property Films</Link>
-            {site.nav
-              .filter((item) => item.href === "/products/stelvoice")
-              .map((item) => (
-                <Link href={item.href} key={item.href}>
-                  {item.label}
-                </Link>
-              ))}
+            {site.products.map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <div>
             <h3>{site.consultation}</h3>

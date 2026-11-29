@@ -1,4 +1,4 @@
-import ServiceStack from "@/components/marketing/ServiceStack";
+import ServiceGrid from "@/components/marketing/ServiceGrid";
 import { services } from "@/content/site";
 import { pageLabels } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
@@ -24,7 +24,7 @@ export default function ServicesPage() {
       </Section>
       <Section>
         <Container>
-          <ServiceStack services={services} />
+          <ServiceGrid services={services} />
         </Container>
       </Section>
       <CTABand />

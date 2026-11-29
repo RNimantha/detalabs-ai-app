@@ -16,6 +16,7 @@
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "test:blog": "node --test scripts/test-blog.cjs scripts/test-admin-auth.cjs",
     "test:blog:browser": "node scripts/test-blog-browser.cjs",
+    "test:trust": "node --test scripts/test-trust-and-guards.cjs",
     "db:migrate": "node supabase/migrate.js"
   },
   "dependencies": {

@@ -8,10 +8,14 @@ export const site = {
   consultation: "Book a consultation",
   exploreProduct: "Explore StelVoice",
   nav: [
-    { label: "StelVoice", href: "/products/stelvoice" },
+    { label: "Real Estate", href: "/real-estate" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/blog" },
+  ],
+  products: [
+    { label: "StelVoice", href: "/products/stelvoice", description: "Sales call intelligence for real estate" },
+    { label: "Exora AI", href: "/products/exora", description: "Sinhala exam papers for A/L teachers" },
   ],
   footer: "Build it. Ship it. Grow it.",
   footerDescription:
@@ -82,96 +86,101 @@ export const services = [
   },
 ] as const;
 export type Service = (typeof services)[number];
-export type CaseStudy = {
-  title: string;
-  category: string;
-  problem: string;
-  built: string;
-  outcome: string;
+/**
+ * Publication gate for client proof. Only entries with an approval record and no
+ * editorial tokens are rendered. Never add sample, invented or unapproved entries:
+ * an empty list hides the section entirely.
+ */
+export type ProofApproval = {
+  status: "approved";
+  /** Person at DetaLabs AI who holds the client's written permission. */
+  approvedBy: string;
+  /** ISO date the client granted permission, e.g. "2027-01-15". */
+  approvedOn: string;
+  /** Whether the client agreed to be named or only to an anonymised description. */
+  attribution: "named" | "anonymised";
 };
-export const caseStudies: CaseStudy[] = [
-  {
-    title: "Knowledge retrieval system",
-    category: "AI Engineering",
-    problem: "[CLIENT PROBLEM]",
-    built: "[APPROVED PROJECT DESCRIPTION]",
-    outcome: "[CLIENT RESULT]",
-  },
-  {
-    title: "Performance marketing campaign",
-    category: "AI Marketing",
-    problem: "[CLIENT PROBLEM]",
-    built: "[APPROVED PROJECT DESCRIPTION]",
-    outcome: "[CLIENT RESULT]",
-  },
-  {
-    title: "Web product launch",
-    category: "Web Development",
-    problem: "[CLIENT PROBLEM]",
-    built: "[APPROVED PROJECT DESCRIPTION]",
-    outcome: "[CLIENT RESULT]",
-  },
-];
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  /** Service slug from `services`, so the story can link to the matching service. */
+  service: string;
+  /** Client name when attribution is "named"; a neutral descriptor otherwise. */
+  client: string;
+  problem: string;
+  delivered: string;
+  /** Approved, evidence-backed outcome. Omit rather than estimate. */
+  outcome?: string;
+  approval: ProofApproval;
+};
+// Add approved client stories here. None are approved yet.
+export const caseStudies: CaseStudy[] = [];
+
 export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  status: "sample" | "approved";
+  approval: ProofApproval;
 };
-// Restored from the previous homepage, where these entries were explicitly sample data.
-export const testimonials: Testimonial[] = [
-  {
-    name: "Chamara Silva",
-    role: "CEO at FlexiTech",
-    quote:
-      "DetaLabs AI transformed our data analytics completely. Their machine learning models increased our prediction accuracy by 40% and saved us countless hours of manual analysis.",
-    status: "sample",
-  },
-  {
-    name: "Michael Rodriguez",
-    role: "VP of Operations at University of Toledo",
-    quote:
-      "The AI automation solutions provided by DetaLabs have revolutionized our workflow. We've seen a 60% reduction in processing time and unprecedented accuracy in our operations.",
-    status: "sample",
-  },
-  {
-    name: "Emily Watson",
-    role: "Data Scientist at FlexiTech AI",
-    quote:
-      "Working with Nimantha and DetaLabs was a game-changer. Their expertise in AI and data science helped us unlock insights we never thought possible. Highly recommend their services!",
-    status: "sample",
-  },
-  {
-    name: "David Kim",
-    role: "Founder & CEO at StartupLab",
-    quote:
-      "DetaLabs team didn't just deliver a solution; they delivered a competitive advantage. Their SaaS tools are intuitive, powerful, and have scaled perfectly with our growth.",
-    status: "sample",
-  },
-  {
-    name: "Lisa Thompson",
-    role: "Head of Analytics at MetricsMax",
-    quote:
-      "The team at DetaLabs understands both the technical and business sides of AI implementation. Their solutions are not just cutting-edge but also practical and results-driven.",
-    status: "sample",
-  },
+// Add approved client feedback here. The previous five sample entries were removed
+// from publication (audit R03) because none was verified as genuine client feedback.
+export const testimonials: Testimonial[] = [];
+
+const EDITORIAL_TOKEN = /\[[A-Z][^\]]*\]|\bTODO\b|\bTBC\b|placeholder/i;
+
+/** True only for proof with a complete approval record and no unfinished text. */
+export function isPublishableProof(entry: {
+  approval?: Partial<ProofApproval>;
+  [key: string]: unknown;
+}): boolean {
+  const approval = entry.approval;
+  if (
+    !approval ||
+    approval.status !== "approved" ||
+    !approval.approvedBy?.trim() ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(approval.approvedOn ?? "") ||
+    (approval.attribution !== "named" && approval.attribution !== "anonymised")
+  )
+    return false;
+  return Object.entries(entry).every(
+    ([key, value]) =>
+      key === "approval" ||
+      value === undefined ||
+      (typeof value === "string" && value.trim() !== "" && !EDITORIAL_TOKEN.test(value)),
+  );
+}
+
+/** Client logos shown under the homepage hero. Add a client only with their permission. */
+export type ClientLogo = {
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  /** How to render the supplied file as a dark monochrome mark on the light strip. */
+  treatment: "multiply" | "darken" | "mono";
+  /** Shown beside a symbol-only logo, as on the client's own site. */
+  wordmark?: string;
+};
+export const clientLogos: ClientLogo[] = [
+  { name: "Varvani Media", logo: "/clients/varvani-media.png", width: 600, height: 162, treatment: "multiply" },
+  { name: "Inner Circle Management", logo: "/clients/inner-circle.png", width: 240, height: 240, treatment: "mono", wordmark: "Inner Circle" },
+  { name: "BenCo Realty", logo: "/clients/benco-realty.png", width: 640, height: 210, treatment: "darken" },
 ];
+
 export const home = {
   basedIn: "Based in Colombo, Sri Lanka",
   servingWorld: "Serving clients worldwide",
   eyebrow: "AI & DIGITAL STUDIO",
   headline: "Build the AI. Ship the product. Grow the business.",
   subhead:
-    "AI engineering, data science & machine learning, AI marketing, and web development — one team connecting your idea to the people who need it.",
+    "AI engineering, data science & machine learning, AI marketing, and web development, from one team that connects your idea to the people who need it.",
   heroNote: "From a focused first project to a full product launch.",
-  diagramLabel: "How our services connect",
-  diagramCenter: "Your business",
-  diagramCaption: "One team. A connected approach.",
-  diagramNodes: ["Intelligence", "Product", "Growth"],
   servicesEyebrow: "FOUR DISCIPLINES. ONE TEAM.",
   servicesTitle: "Everything your next idea needs.",
   servicesIntro:
     "Bring us a specific challenge or a product to build. We connect the technical work with the way it reaches your customers.",
+  servicesUnsure: "Not sure which you need? Tell us the problem",
   productEyebrow: "OUR OWN SAAS PRODUCT",
   productTitle: "Meet StelVoice.",
   productDescription:
@@ -188,14 +197,11 @@ export const home = {
   productVideoFallback: "Watch the StelVoice product video",
   productImageLabel: "StelVoice preview",
   productImageNote: "Illustrative application screen · Sample data",
-  workEyebrow: "SELECTED WORK",
-  workTitle: "The thinking behind the build.",
-  workIntro:
-    "Example case-study slots. These are placeholders, not completed projects or client results.",
+  workEyebrow: "CLIENT WORK",
+  workTitle: "Approved client stories.",
   workLink: "View all work",
-  placeholder: "PLACEHOLDER CASE STUDY",
   problem: "The problem",
-  built: "What we built",
+  built: "What we delivered",
   outcome: "The outcome",
   processEyebrow: "HOW WE WORK",
   processTitle: "A clear path from idea to launch.",
@@ -221,28 +227,25 @@ export const home = {
         "Monitor, maintain, and improve. Use feedback to decide what comes next.",
     },
   ],
-  techEyebrow: "TOOLS TO FIT THE TASK",
-  techTitle: "Built around your needs.",
-  techDescription:
-    "We select the stack around the problem, your existing systems, and the way your team works. Tools below illustrate the technologies in our service scope; they are not partner endorsements.",
-  technologies: [
-    "OpenAI",
-    "Anthropic",
-    "Hugging Face",
-    "PyTorch",
-    "Next.js",
-    "GCP",
-    "Azure",
-  ],
-  industriesTitle: "Your industry. Your context.",
-  industriesDescription:
-    "We start with how your business operates, then shape the work around it.",
-  industriesNote: "[TODO: Confirm industries served and target markets.]",
+  realEstateEyebrow: "REAL ESTATE · CASE STUDY",
+  realEstateTitle: "StelVoice for a Sri Lankan real estate developer.",
+  realEstateIntro:
+    "Every recorded sales call transcribed and scored against the team's own script, sentiment mapped across the call, and coaching points for each agent.",
+  realEstateStat: "70%",
+  realEstateStatLabel: "lower running cost after our redesign",
+  realEstateStatNote: "DetaLabs internal measurement.",
+  realEstateCaseLink: "Read the case study",
+  realEstateLink: "See how we help real estate teams",
+  clientsLabel: "Teams we work with",
+  insightsEyebrow: "LATEST INSIGHTS",
+  insightsTitle: "Notes from the studio.",
+  insightsIntro:
+    "What we are learning about AI, products and growth, written up for the teams building them.",
+  insightsLink: "View all insights",
+  insightsRead: "Read article",
   testimonialsTitle: "What our clients say",
   testimonialsPause: "Pause scrolling",
   testimonialsResume: "Resume scrolling",
-  testimonialsSampleNote:
-    "These entries are restored sample content from the previous website. Names, affiliations, and results have not been verified as client feedback.",
   ctaTitle: "Have a challenge worth solving?",
   ctaDescription:
     "Tell us what you want to build, improve, or bring to market.",

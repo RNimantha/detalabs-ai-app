@@ -13,27 +13,60 @@ export class LeadDeliveryError extends Error {
 
 type DeliveryResult = { id: string; emailed: boolean };
 
-export async function sendGoogleLead(
-  values: Inquiry | ProductInquiry,
-  leadId: string,
-): Promise<DeliveryResult> {
-  const secret = process.env.GOOGLE_LEADS_WEBHOOK_SECRET;
-  if (!secret?.trim()) throw new LeadDeliveryError("NOT_CONFIGURED");
+/** Only a deployed Apps Script /exec URL may receive the shared secret. */
+function resolveLeadEndpoint(): URL | null {
   const endpoint = process.env.GOOGLE_LEADS_WEBHOOK_URL || DEPLOYED_WEBHOOK;
   let url: URL;
   try {
     url = new URL(endpoint);
   } catch {
-    throw new LeadDeliveryError("INVALID_ENDPOINT");
+    return null;
   }
   if (
     url.origin !== "https://script.google.com" ||
     !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname) ||
     url.search ||
     url.hash
-  ) {
-    throw new LeadDeliveryError("INVALID_ENDPOINT");
-  }
+  )
+    return null;
+  return url;
+}
+
+export type LeadDeliveryReadiness = {
+  /** True only when both checks below pass. Does not prove Google accepts the secret. */
+  ready: boolean;
+  secretConfigured: boolean;
+  endpointValid: boolean;
+  endpointSource: "environment" | "default";
+};
+
+/**
+ * Local configuration check for operators. It never contacts Google, sends mail,
+ * or reveals the secret or endpoint, so it is safe to expose to signed-in admins.
+ */
+export function getLeadDeliveryReadiness(): LeadDeliveryReadiness {
+  const secretConfigured = Boolean(
+    process.env.GOOGLE_LEADS_WEBHOOK_SECRET?.trim(),
+  );
+  const endpointValid = resolveLeadEndpoint() !== null;
+  return {
+    ready: secretConfigured && endpointValid,
+    secretConfigured,
+    endpointValid,
+    endpointSource: process.env.GOOGLE_LEADS_WEBHOOK_URL
+      ? "environment"
+      : "default",
+  };
+}
+
+export async function sendGoogleLead(
+  values: Inquiry | ProductInquiry,
+  leadId: string,
+): Promise<DeliveryResult> {
+  const secret = process.env.GOOGLE_LEADS_WEBHOOK_SECRET;
+  if (!secret?.trim()) throw new LeadDeliveryError("NOT_CONFIGURED");
+  const url = resolveLeadEndpoint();
+  if (!url) throw new LeadDeliveryError("INVALID_ENDPOINT");
   const body = JSON.stringify({ ...values, leadId, secret });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

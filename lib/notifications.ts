@@ -1,3 +1,7 @@
+// NOT USED BY THE WEBSITE. Lead and acknowledgement emails are sent by Google Apps
+// Script (integrations/google-apps-script/Code.gs). This utility sends real email to
+// info@detalabsai.com and WhatsApp messages when SMTP/Twilio are configured.
+// Never call it from an unauthenticated route (audit R01; see scripts/test-trust-and-guards.cjs).
 import nodemailer from "nodemailer"
 import twilio from "twilio"
 

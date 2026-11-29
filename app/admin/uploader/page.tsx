@@ -547,9 +547,9 @@ export default function AdminUploader() {
                     change("is_public", e.target.value === "published")
                   }
                 >
-                  <option value="draft">Draft — only visible to admins</option>
+                  <option value="draft">Draft: only visible to admins</option>
                   <option value="published">
-                    Published — visible to everyone
+                    Published: visible to everyone
                   </option>
                 </select>
               </div>

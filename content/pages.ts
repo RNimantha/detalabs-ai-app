@@ -191,7 +191,7 @@ export const legal = {
       "Draft privacy notice for DetaLabs AI. Legal review and operational details are pending.",
     sections: [
       {
-        title: "Draft notice — TODO",
+        title: "Draft notice: TODO",
         text: "This is placeholder legal text, not a completed privacy policy. TODO: Confirm the legal entity, effective date, applicable laws, and contact for privacy requests.",
       },
       {
@@ -210,7 +210,7 @@ export const legal = {
       "Draft website terms for DetaLabs AI. Legal review is pending.",
     sections: [
       {
-        title: "Draft terms — TODO",
+        title: "Draft terms: TODO",
         text: "This is placeholder legal text, not final terms. TODO: Confirm the contracting entity, effective date, governing law, and dispute resolution process with legal counsel.",
       },
       {

@@ -149,35 +149,31 @@ export default function Header() {
                 <ChevronDown size={14} aria-hidden="true" />
               </summary>
               <div className="dropdown-panel">
-                {site.nav
-                  .filter((item) => item.href === "/products/stelvoice")
-                  .map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={(event) => {
-                        setOpen(false);
-                        event.currentTarget
-                          .closest("details")
-                          ?.removeAttribute("open");
-                      }}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                {site.products.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={(event) => {
+                      setOpen(false);
+                      event.currentTarget
+                        .closest("details")
+                        ?.removeAttribute("open");
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </details>
-            {site.nav
-              .filter((item) => item.href !== "/products/stelvoice")
-              .map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+            {site.nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
               className="marketing-button nav-cta"
               href="/contact"

@@ -78,7 +78,7 @@ export default function AboutPage() {
                       href={person.profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${person.name} — ${leadership.profileLabel}`}
+                      aria-label={`${person.name}, ${leadership.profileLabel}`}
                     >
                       {leadership.profileLabel}
                     </a>
@@ -87,7 +87,7 @@ export default function AboutPage() {
                         href={person.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${person.name} — ${leadership.githubLabel}`}
+                        aria-label={`${person.name}, ${leadership.githubLabel}`}
                       >
                         {leadership.githubLabel}
                       </a>
@@ -96,7 +96,7 @@ export default function AboutPage() {
                       href={person.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${person.name} — ${leadership.linkedinLabel}`}
+                      aria-label={`${person.name}, ${leadership.linkedinLabel}`}
                     >
                       {leadership.linkedinLabel}
                     </a>

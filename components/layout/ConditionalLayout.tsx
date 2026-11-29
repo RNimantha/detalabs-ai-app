@@ -10,6 +10,13 @@ export default function ConditionalLayout({
   const pathname = usePathname();
   if (pathname?.startsWith("/admin"))
     return <div className="min-h-screen bg-gray-50">{children}</div>;
+  // The real-estate experience carries its own navigation and footer (ported design).
+  if (pathname === "/real-estate")
+    return (
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+    );
   return (
     <div className="public-site">
       <Header />

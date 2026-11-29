@@ -26,6 +26,23 @@ export async function getPublicBlogs(): Promise<Blog[]> {
   return data || [];
 }
 
+export type BlogPreview = Pick<
+  Blog,
+  "id" | "slug" | "title" | "excerpt" | "author" | "date" | "image" | "keywords"
+>;
+
+// Newest published posts for the homepage; selects only the fields the cards show.
+export async function getLatestPublicBlogs(limit = 3): Promise<BlogPreview[]> {
+  const { data, error } = await supabase
+    .from("blog_blogs")
+    .select("id, slug, title, excerpt, author, date, image, keywords")
+    .eq("is_public", true)
+    .order("date", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error("Unable to load published posts");
+  return data || [];
+}
+
 // Get all blogs (admin only)
 export async function getAllBlogs(): Promise<Blog[]> {
   const { data, error } = await supabaseAdmin

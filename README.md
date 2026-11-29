@@ -213,7 +213,7 @@ The `lint` script invokes `next lint`. You can also run `npx eslint .` to check 
 
 Contact validation lives in [`lib/contact-validation.ts`](lib/contact-validation.ts). Consultations require `name`, `email`, `service`, and `budget`; permitted service and budget values come from `content/pages.ts`. StelVoice inquiries use `kind: "stelvoice"`, `requestType` (`demo`, `trial`, or `pricing`), `name`, `email`, and `company`. Both support optional details and a client-supplied UUID v4 `leadId` for retries.
 
-The contact endpoint returns `201` for confirmed storage, `400` for invalid input, `413` for oversized bodies, `503` for missing webhook configuration, and `502` for unconfirmed delivery. The repository also includes diagnostic `/api/test` and `/api/test-notifications` routes; inspect their implementation before invoking notification diagnostics.
+The contact endpoint returns `201` for confirmed storage, `400` for invalid input, `413` for oversized bodies, `503` for missing webhook configuration, and `502` for unconfirmed delivery. The unauthenticated `/api/test-notifications` diagnostic was removed (audit R01) because it could send real email and WhatsApp messages. Signed-in admins can check the deployed lead configuration, without sending anything, at `GET /api/admin/lead-health`; run `VALIDATE_ENV_STRICT=1 npm run validate-env` in a release pipeline to fail when lead delivery is not configured.
 
 ## Project structure
 

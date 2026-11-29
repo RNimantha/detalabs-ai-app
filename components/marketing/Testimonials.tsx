@@ -1,10 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { home, type Testimonial } from "@/content/site";
+import { home, isPublishableProof, type Testimonial } from "@/content/site";
 
-export default function Testimonials({ entries }: { entries: Testimonial[] }) {
+export default function Testimonials({
+  entries: allEntries,
+}: {
+  entries: Testimonial[];
+}) {
   const [paused, setPaused] = useState(false);
+  // Publication gate: only feedback with a complete client-permission record renders.
+  const entries = allEntries.filter(isPublishableProof);
   if (!entries.length) return null;
 
   function cards() {
@@ -30,9 +36,6 @@ export default function Testimonials({ entries }: { entries: Testimonial[] }) {
         <div className="testimonial-heading">
           <div className="section-heading">
             <h2 id="testimonials-heading">{home.testimonialsTitle}</h2>
-            {entries.some((entry) => entry.status === "sample") && (
-              <p>{home.testimonialsSampleNote}</p>
-            )}
           </div>
           <button
             type="button"

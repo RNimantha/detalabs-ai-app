@@ -1,16 +1,13 @@
-import type React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PropertyFilms from "@/components/marketing/PropertyFilms";
-import ServiceStack from "@/components/marketing/ServiceStack";
+import ServiceGrid from "@/components/marketing/ServiceGrid";
+import LatestInsights from "@/components/marketing/LatestInsights";
+import ClientLogos from "@/components/marketing/ClientLogos";
+import HeroParticles from "@/components/marketing/HeroParticles";
+import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
-import {
-  BrainCircuit,
-  Code2,
-  ChartNoAxesCombined,
-  Layers3,
-  Globe2,
-  MapPin,
-} from "lucide-react";
+import { Globe2, MapPin } from "lucide-react";
 import {
   site,
   home,
@@ -24,6 +21,8 @@ import {
   CTABand,
   Testimonials,
 } from "@/components/marketing/shared";
+// Rendered per request so newly published blog posts appear on the homepage straight away.
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   ...pageMetadata("Home", site.description, "/"),
   title: { absolute: "DetaLabs AI | AI Engineering, Marketing & Web Development" },
@@ -42,6 +41,8 @@ export default function Home() {
   return (
     <>
       <Section className="hero">
+        <HeroParticles />
+        <div className="hero-fade" aria-hidden="true" />
         <Container>
           <div className="hero-copy">
             <p className="hero-location">
@@ -73,50 +74,9 @@ export default function Home() {
             </div>
             <p className="hero-note">{home.heroNote}</p>
           </div>
-          <div
-            className="hero-diagram"
-            role="img"
-            aria-label={`${home.diagramLabel}: ${home.diagramNodes.join(", ")}. ${home.diagramCaption}`}
-          >
-            <div className="diagram-grid" />
-            <div className="diagram-glow" aria-hidden="true" />
-            <div className="diagram-top">
-              <span className="diagram-symbol">
-                <Layers3 size={22} />
-              </span>
-              <span>{home.diagramCenter}</span>
-            </div>
-            <div className="diagram-connector">
-              <span className="diagram-pulse" aria-hidden="true" />
-              <span className="diagram-branch is-left" aria-hidden="true" />
-              <span className="diagram-branch is-right" aria-hidden="true" />
-            </div>
-            <div className="diagram-nodes">
-              {[BrainCircuit, Code2, ChartNoAxesCombined].map((Icon, i) => (
-                <div
-                  className="diagram-node"
-                  key={i}
-                  style={{ "--i": i } as React.CSSProperties}
-                >
-                  <Icon size={25} />
-                  <span>{home.diagramNodes[i]}</span>
-                </div>
-              ))}
-            </div>
-            <div className="diagram-caption">{home.diagramCaption}</div>
-          </div>
         </Container>
       </Section>
-      <Section className="services-section">
-        <Container>
-          <div className="section-heading">
-            <p className="eyebrow">{home.servicesEyebrow}</p>
-            <h2>{home.servicesTitle}</h2>
-            <p>{home.servicesIntro}</p>
-          </div>
-          <ServiceStack services={services} />
-        </Container>
-      </Section>
+      <ClientLogos />
       <Section className="product-band">
         <Container>
           <div className="product-copy">
@@ -146,6 +106,43 @@ export default function Home() {
         </Container>
       </Section>
       <PropertyFilms featured />
+      <Section className="re-case-band">
+        <Container>
+          <div className="re-case-copy">
+            <p className="eyebrow">{home.realEstateEyebrow}</p>
+            <h2>{home.realEstateTitle}</h2>
+            <p>{home.realEstateIntro}</p>
+            <div className="re-case-actions">
+              <Action href="/real-estate#case-study">{home.realEstateCaseLink}</Action>
+              <Link className="re-case-link" href="/real-estate">
+                {home.realEstateLink}
+              </Link>
+            </div>
+          </div>
+          <Link className="re-case-stat" href="/real-estate#case-study">
+            <span className="re-case-number">{home.realEstateStat}</span>
+            <span className="re-case-label">{home.realEstateStatLabel}</span>
+            <span className="re-case-note">{home.realEstateStatNote}</span>
+          </Link>
+        </Container>
+      </Section>
+      <Section className="services-section">
+        <Container>
+          <div className="services-head">
+            <div>
+              <p className="eyebrow">{home.servicesEyebrow}</p>
+              <h2>{home.servicesTitle}</h2>
+            </div>
+            <div className="services-head-side">
+              <p>{home.servicesIntro}</p>
+              <Link className="text-link" href="/contact">
+                {home.servicesUnsure}
+              </Link>
+            </div>
+          </div>
+          <ServiceGrid services={services} />
+        </Container>
+      </Section>
       <Section className="process-section">
         <Container>
           <div className="section-heading">
@@ -163,27 +160,9 @@ export default function Home() {
           </ol>
         </Container>
       </Section>
-      <Section>
-        <Container>
-          <div className="section-heading">
-            <p className="eyebrow">{home.techEyebrow}</p>
-            <h2>{home.techTitle}</h2>
-            <p>{home.techDescription}</p>
-          </div>
-          <ul className="tech-row">
-            {home.technologies.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-          <div className="industries">
-            <h3>{home.industriesTitle}</h3>
-            <div>
-              <p>{home.industriesDescription}</p>
-              <p className="editorial-placeholder">{home.industriesNote}</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <Suspense fallback={null}>
+        <LatestInsights />
+      </Suspense>
       <Testimonials entries={testimonials} />
       <CTABand />
     </>

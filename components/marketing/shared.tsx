@@ -84,11 +84,17 @@ export function ServiceCard({ service }: { service: Service }) {
     </Card>
   );
 }
+/** Renders one approved client story. Callers must filter with `isPublishableProof`. */
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
+  const rows: [string, string][] = [
+    [home.problem, study.problem],
+    [home.built, study.delivered],
+  ];
+  if (study.outcome) rows.push([home.outcome, study.outcome]);
   return (
     <Card className="case-card">
       <div className="case-visual" aria-hidden="true">
-        <span>{study.category}</span>
+        <span>{study.client}</span>
         <div className="case-lines">
           <i />
           <i />
@@ -96,14 +102,9 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         </div>
       </div>
       <div className="case-copy">
-        <span className="placeholder-label">{home.placeholder}</span>
         <h3>{study.title}</h3>
         <dl>
-          {[
-            [home.problem, study.problem],
-            [home.built, study.built],
-            [home.outcome, study.outcome],
-          ].map(([label, value]) => (
+          {rows.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>{value}</dd>

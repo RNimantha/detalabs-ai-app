@@ -2,6 +2,7 @@ import { site, services } from "@/content/site";
 import { serviceDetails } from "@/content/pages";
 import { leadership } from "@/content/leadership";
 import { stelvoice } from "@/content/stelvoice";
+import { exora } from "@/content/exora";
 import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -23,9 +24,10 @@ export function GET() {
       ...service.capabilities.map((capability) => `  - ${capability}`),
     ]),
     "",
-    "## Product",
+    "## Products",
     "",
     `- [${stelvoice.name}](${siteUrl}${stelvoice.path}): ${stelvoice.shortDescription}`,
+    `- [${exora.name}](${siteUrl}${exora.path}): ${exora.shortDescription}`,
     "",
     "## Leadership",
     "",
