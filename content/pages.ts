@@ -339,59 +339,553 @@ export const work = {
       tag: "Real estate",
       title: "StelVoice: every sales call scored, mapped and coached",
       href: "/products/stelvoice",
-      image: "/stelvoice/call-analysis.webp",
+      image: "/media/product/StelVoice Call Intelligence Dashboard.png",
     },
     {
       tag: "Education",
       title: "Exora AI: Sinhala exam papers for A/L teachers",
       href: "/products/exora",
-      image: "/exora/ai-question-studio.webp",
+      image: "/media/product/Exora AI Physics Authoring Platform.png",
     },
   ],
   eyebrow: "SELECTED WORK",
   description:
     "Explore our property production examples, from floor-plan walkthroughs and 3D-controlled films to social reels, our engineering case studies in AI, data science and web development, and our StelVoice product.",
 };
+export type LegalBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "table"; headers: string[]; rows: string[][] };
+
+export type LegalDocument = {
+  title: string;
+  description: string;
+  effectiveDate: string;
+  sections: { title: string; blocks: LegalBlock[] }[];
+};
+
+// Transcribed from docs/website-audit/DetaLabs AI Privacy Policy and Terms and Conditions.docx.
+// Bracketed business choices are retained as supplied; drafting notes are excluded.
 export const legal = {
   privacy: {
-    title: "Privacy policy",
-    description:
-      "Draft privacy notice for DetaLabs AI. Legal review and operational details are pending.",
+    title: "Privacy Policy",
+    description: "How DetaLabs AI (Private) Limited collects, uses, shares and protects personal data.",
+    effectiveDate: "[1 January 2027]",
     sections: [
       {
-        title: "Draft notice: TODO",
-        text: "This is placeholder legal text, not a completed privacy policy. TODO: Confirm the legal entity, effective date, applicable laws, and contact for privacy requests.",
+        title: "1. Who we are",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "DetaLabs AI (Private) Limited (\"DetaLabs\", \"we\", \"us\") is a company incorporated in Sri Lanka under registration number PV 00352895, with its registered office at 238/A, Batagama North, Ja Ela, Sri Lanka. We are an AI creative production and automation studio."
+          },
+          {
+            type: "paragraph",
+            text: "This policy explains what personal data we collect, why, and the choices you have. We act as the data controller for data we collect for our own purposes, such as enquiries, client accounts and marketing. When we process data on a client's behalf (for example, leads passing through an automation we built for them), we act as a data processor and follow that client's instructions."
+          }
+        ]
       },
       {
-        title: "Information you submit",
-        text: "The consultation form requests your name, email, company, service interest, budget range, and message. TODO: Confirm lawful basis, purposes, retention periods, and how access and deletion requests are handled.",
+        title: "2. Scope",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "This policy covers detalabsai.com, our email, phone and WhatsApp channels, our social media pages, and the services we deliver to clients, including AI image and video production, AI models and digital characters, real estate visuals and walkthroughs, chatbots, CRM and WhatsApp automations, AI agents, and the StelVoice call intelligence platform."
+          }
+        ]
       },
       {
-        title: "Service providers and cookies",
-        text: "TODO: Confirm hosting, database, email providers, international transfers, analytics, and any cookies or consent requirements before publishing this notice as final.",
+        title: "3. Data we collect",
+        blocks: [
+          {
+            type: "table",
+            headers: [
+              "Category",
+              "Examples",
+              "Where it comes from"
+            ],
+            rows: [
+              [
+                "Contact details",
+                "Name, business name, job title, email, phone, WhatsApp number",
+                "You, when you contact us or sign a contract"
+              ],
+              [
+                "Business and billing details",
+                "Company registration, billing address, invoices, payment records",
+                "You, or your payment provider"
+              ],
+              [
+                "Project inputs",
+                "Briefs, brand assets, product photos, reference images, scripts, property plans",
+                "You, for your project"
+              ],
+              [
+                "Likeness data",
+                "Photos, video or voice of a person to be recreated as an AI model or character",
+                "You, with that person's written consent"
+              ],
+              [
+                "Client end-user data",
+                "Leads, enquiries, chat messages, CRM records, call recordings and transcripts",
+                "Your customers, passing through systems we build or run for you"
+              ],
+              [
+                "Communications",
+                "Emails, WhatsApp chats, call notes, feedback",
+                "You"
+              ],
+              [
+                "Website and technical data",
+                "IP address, browser, device, pages visited, referral source",
+                "Cookies and analytics tools"
+              ],
+              [
+                "Marketing data",
+                "Whether you opened an email or replied to outreach",
+                "Our email and messaging tools"
+              ]
+            ]
+          },
+          {
+            type: "paragraph",
+            text: "We do not knowingly collect special categories of personal data (such as health, religion or biometric identifiers used to identify you). If a project involves a person's face or voice, we use it only to produce the agreed content, not to identify that person."
+          }
+        ]
       },
-    ],
+      {
+        title: "4. How we use your data and why",
+        blocks: [
+          {
+            type: "table",
+            headers: [
+              "Purpose",
+              "Lawful basis"
+            ],
+            rows: [
+              [
+                "Answering enquiries and sending quotes",
+                "Steps you asked for before a contract"
+              ],
+              [
+                "Delivering projects, retainers and automations",
+                "Performance of our contract with you"
+              ],
+              [
+                "Invoicing, accounting and tax records",
+                "Legal obligation"
+              ],
+              [
+                "Running and securing our website and systems",
+                "Legitimate interest"
+              ],
+              [
+                "Showing work in our portfolio (see the Terms, section 11)",
+                "Your consent or our contract with you"
+              ],
+              [
+                "Sending updates, offers and outreach to businesses",
+                "Legitimate interest; you can opt out at any time"
+              ],
+              [
+                "Processing client end-user data",
+                "Our client's instructions, as their processor"
+              ]
+            ]
+          },
+          {
+            type: "paragraph",
+            text: "We do not sell personal data. We do not use your project inputs, likeness data or client end-user data to train our own models or to build products for anyone else, unless you agree in writing."
+          }
+        ]
+      },
+      {
+        title: "5. AI tools and automated processing",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Our work uses third-party AI models for image, video, voice and text generation. When we run your project, relevant inputs (such as a brief, reference image or transcript) are sent to those providers to generate output. We choose providers whose terms say they do not train on API inputs where that option exists, but each provider's own policy applies to its processing."
+          },
+          {
+            type: "paragraph",
+            text: "Some systems we build make automated decisions, such as scoring or routing a lead. These are configured by and for our client. If you are a client's customer and want a human to review an automated decision, contact that business directly, or contact us and we will pass your request on."
+          }
+        ]
+      },
+      {
+        title: "6. Who we share data with",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We share personal data only with:"
+          },
+          {
+            type: "list",
+            items: [
+              "Service providers that host or process data for us: [cloud hosting and databases (for example Hostinger, Supabase, Vercel), Google Workspace, WhatsApp Business (Meta), AI model providers (for example kie.ai), payment and accounting tools]. Each acts under contract and only for the services it provides us.",
+              "White-label and agency partners, when they bring us a project, limited to what that project needs.",
+              "Professional advisers, such as accountants and lawyers, under confidentiality duties.",
+              "Authorities, when the law requires it.",
+              "A buyer or successor, if DetaLabs is merged or sold, under the same protections as this policy."
+            ]
+          }
+        ]
+      },
+      {
+        title: "7. International transfers",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Many of our providers store or process data outside Sri Lanka, including in the United States, the European Union and Singapore. Where we transfer personal data abroad, we rely on the safeguards the Personal Data Protection Act permits, such as contractual protections with the provider, and we transfer only what the service needs."
+          }
+        ]
+      },
+      {
+        title: "8. How long we keep data",
+        blocks: [
+          {
+            type: "table",
+            headers: [
+              "Data",
+              "Kept for"
+            ],
+            rows: [
+              [
+                "Enquiries that do not become projects",
+                "[12 months] after last contact"
+              ],
+              [
+                "Project inputs and raw likeness data",
+                "Until the project ends plus [90 days], then deleted unless you ask us to keep them"
+              ],
+              [
+                "Final deliverables",
+                "[3 years], so we can resend or revise them"
+              ],
+              [
+                "Contracts, invoices and payment records",
+                "As long as tax and company law require"
+              ],
+              [
+                "Client end-user data",
+                "As set in our agreement with that client, and deleted or returned when the service ends"
+              ],
+              [
+                "Marketing contacts",
+                "Until you opt out"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        title: "9. Security",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We use access controls, encrypted connections, two-factor authentication on core accounts, and least-privilege access for staff and contractors. No system is fully secure. If a breach affects your personal data and puts you at risk, we will notify you and the Data Protection Authority of Sri Lanka as the law requires."
+          }
+        ]
+      },
+      {
+        title: "10. Your rights",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Under the Personal Data Protection Act you can ask us to:"
+          },
+          {
+            type: "list",
+            items: [
+              "give you access to, and a copy of, the personal data we hold about you;",
+              "correct or complete inaccurate data;",
+              "delete your data, where we no longer have a lawful reason to keep it;",
+              "withdraw consent, or object to processing, including direct marketing;",
+              "review a decision made solely by automated means that significantly affects you."
+            ]
+          },
+          {
+            type: "paragraph",
+            text: "To use any right, email info@detalabsai.com. We may need to verify your identity first, and we will reply within the time the law requires. If you are unhappy with our response, you can complain to the Data Protection Authority of Sri Lanka at dpa.gov.lk."
+          }
+        ]
+      },
+      {
+        title: "11. Children",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Our services are for businesses. We do not knowingly collect data from anyone under 18, and we do not create AI likenesses of minors."
+          }
+        ]
+      },
+      {
+        title: "12. Cookies",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Our website uses essential cookies to work and [analytics cookies, for example Google Analytics] to understand traffic. You can block or delete cookies in your browser settings. Blocking essential cookies may stop parts of the site from working."
+          }
+        ]
+      },
+      {
+        title: "13. Changes to this policy",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We may update this policy. The effective date at the top shows the latest version, and we will tell clients about significant changes by email."
+          }
+        ]
+      },
+      {
+        title: "14. Contact",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "DetaLabs AI (Private) Limited, 238/A, Batagama North, Ja Ela, Sri Lanka"
+          },
+          {
+            type: "paragraph",
+            text: "Email: info@detalabsai.com · Phone: +94 71 611 3385 · WhatsApp: +94 74 195 7668"
+          },
+          {
+            type: "paragraph",
+            text: "Data protection contact: [name of the director or Data Protection Officer responsible]"
+          }
+        ]
+      }
+    ]
   },
   terms: {
-    title: "Terms of use",
-    description:
-      "Draft website terms for DetaLabs AI. Legal review is pending.",
+    title: "Terms and Conditions",
+    description: "Terms and conditions for projects, retainers, AI creative production and automation services provided by DetaLabs AI (Private) Limited.",
+    effectiveDate: "[1 January 2027]",
     sections: [
       {
-        title: "Draft terms: TODO",
-        text: "This is placeholder legal text, not final terms. TODO: Confirm the contracting entity, effective date, governing law, and dispute resolution process with legal counsel.",
+        title: "1. Acceptance",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "These Terms govern every service DetaLabs AI (Private) Limited (\"DetaLabs\", \"we\", \"us\") provides to a client (\"you\"). You accept them by signing a proposal, paying an invoice, or instructing us to start work. If a signed proposal or agreement conflicts with these Terms, the signed document wins for that project."
+          }
+        ]
       },
       {
-        title: "Website information and inquiries",
-        text: "The website describes services and invites inquiries. Project scope, fees, delivery terms, intellectual property, and support should be agreed in a separate written agreement. TODO: Review and approve this wording.",
+        title: "2. Definitions",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Proposal: a quote, proposal or statement of work we send you, setting scope, price and timeline.",
+              "Inputs: anything you give us, such as briefs, brand assets, product photos, reference images, likeness material, data and credentials.",
+              "Deliverables: the final images, videos, characters, code, workflows, agents or other output named in the Proposal.",
+              "Background IP: our tools, prompts, prompt structures, workflows, templates, code libraries, models and know-how that exist before or apart from your project.",
+              "Retainer: a monthly service package with a set allowance of work."
+            ]
+          }
+        ]
       },
       {
-        title: "Product terms and responsibilities",
-        text: "TODO: Add approved terms for permitted use, third-party services, liability, and intellectual property. StelVoice requires confirmed product-specific terms before accepting subscriptions.",
+        title: "3. Services",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We provide AI creative production (campaign images, video, AI models and digital characters, real estate visuals and walkthroughs) and AI automation (chatbots, WhatsApp and CRM integrations, lead qualification, custom AI agents, and the StelVoice call intelligence platform). The exact scope of each project is what the Proposal states. Anything outside it is extra work, quoted separately."
+          }
+        ]
       },
-    ],
-  },
-};
+      {
+        title: "4. Proposals and retainers",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "A Proposal is valid for [14 days]. Retainers renew monthly until either side gives [30 days'] written notice. Unused retainer allowance does not roll over to the next month unless the Proposal says otherwise."
+          }
+        ]
+      },
+      {
+        title: "5. Fees and payment",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Projects: [50%] deposit before work starts, balance before final files are released.",
+              "Retainers: paid monthly in advance, by the [5th] of each month.",
+              "Invoices are due within [7 days]. We may pause work on overdue accounts and charge late interest of [2%] per month on overdue amounts.",
+              "Prices are in [LKR or USD], as the Proposal states, and exclude taxes and bank or transfer charges, which you pay.",
+              "Third-party costs you approve in advance (such as stock assets, voice licences, paid APIs or hosting) are billed at cost on top of our fees.",
+              "Deposits are non-refundable once work has started, because they cover time and generation costs already spent."
+            ]
+          }
+        ]
+      },
+      {
+        title: "6. Your responsibilities",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "You agree to give us complete, accurate Inputs and timely feedback, and to name one person who can approve work. You confirm you own or have permission to use every Input, including logos, product images, music, data and third-party content. Delays in Inputs or feedback move the timeline by at least the same amount."
+          },
+          {
+            type: "paragraph",
+            text: "For automations, you are responsible for your own accounts (such as WhatsApp Business, CRM and hosting), for following those platforms' rules, and for having a lawful basis and any consent needed to process your customers' data through the systems we build. We act as your data processor for that data, as our Privacy Policy describes."
+          }
+        ]
+      },
+      {
+        title: "7. Likeness, consent and prohibited content",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "If you ask us to recreate a real person as an AI model, character or voice, you must hold that person's written consent covering how the content will be used, and give us a copy on request. We will not create content that:"
+          },
+          {
+            type: "list",
+            items: [
+              "depicts a real person without their consent, or anyone under 18 as an AI likeness;",
+              "is sexual, defamatory, hateful, or designed to deceive (such as fake endorsements, fake reviews or impersonation of a real brand);",
+              "infringes someone else's copyright, trademark or character rights;",
+              "breaks the law, or the usage policies of the AI providers we use."
+            ]
+          },
+          {
+            type: "paragraph",
+            text: "We may refuse or stop any request we reasonably believe falls into these categories, and keep fees for work already done."
+          }
+        ]
+      },
+      {
+        title: "8. Revisions, delivery and approval",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Each Proposal states the number of revision rounds included, or, for Brand Builder retainers, that revisions are unlimited within the agreed scope. A revision changes existing work; a new concept, new scene or changed brief is new work. AI generation varies between runs, so we deliver to the brief and approved references, not to an exact copy of an imagined result."
+          },
+          {
+            type: "paragraph",
+            text: "Deliverables are treated as approved if you do not raise specific issues within [5 working days] of delivery. Timelines in a Proposal are good-faith estimates, not guarantees."
+          }
+        ]
+      },
+      {
+        title: "9. Intellectual property",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Once you have paid in full, we assign to you whatever rights we hold in the final Deliverables, so you can use them for any lawful purpose. Until then, all rights stay with us and you may not use the Deliverables publicly."
+          },
+          {
+            type: "paragraph",
+            text: "We keep all rights in our Background IP. Where a Deliverable contains Background IP (for example a workflow template inside your automation), you get a non-exclusive, perpetual licence to use it as part of that Deliverable, but not to resell or extract it. Drafts, unused concepts, raw generations and source prompts are not Deliverables unless the Proposal says so."
+          }
+        ]
+      },
+      {
+        title: "10. AI-generated output",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "You understand that our Deliverables are made with generative AI. In many countries, purely AI-generated material may have limited or no copyright protection, so we cannot guarantee you exclusive legal ownership that you could enforce against others. AI models can also produce output that resembles existing material. We review output with reasonable care, but you are responsible for final legal checks, such as trademark clearance, before using a Deliverable in a major campaign."
+          }
+        ]
+      },
+      {
+        title: "11. Portfolio and publicity",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We may show Deliverables in our portfolio, website and social media after you have published them, or after [60 days] from delivery if you have not. We will not name your business or use your logo without your written permission. If you need the work kept private, tell us before the project starts and we will not show it."
+          }
+        ]
+      },
+      {
+        title: "12. Confidentiality",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Each side will keep the other's non-public business information confidential and use it only for the project. This does not cover information that is already public, already known to the receiving side, or required by law to be disclosed. This duty continues for [2 years] after the work ends. We sign a separate NDA on request."
+          }
+        ]
+      },
+      {
+        title: "13. Third-party tools and hosting",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Our services rely on third-party platforms such as AI model providers, Meta's WhatsApp Business platform, CRM providers and cloud hosts. We are not responsible for their outages, price changes, policy changes or account suspensions. If a provider change affects a Deliverable, we will propose a fix, quoted as new work if it falls outside an active retainer. Ongoing hosting, monitoring and maintenance are included only if the Proposal says so."
+          }
+        ]
+      },
+      {
+        title: "14. Warranties and disclaimers",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We will perform our services with reasonable skill and care. Apart from that, Deliverables are provided as described in the Proposal, without any promise of specific business results, such as sales, leads, engagement or ad performance. AI chatbots and agents can make mistakes; you are responsible for supervising them and for any message they send to your customers."
+          }
+        ]
+      },
+      {
+        title: "15. Limitation of liability",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Our total liability for any claim connected to a project is limited to the fees you paid us for that project, or for retainers, the fees you paid in the [3 months] before the claim. We are not liable for indirect or consequential loss, including lost profits, lost data, or reputational harm. Nothing in these Terms limits liability that cannot be limited by law."
+          }
+        ]
+      },
+      {
+        title: "16. Indemnity",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "You will cover our reasonable losses and legal costs arising from a claim that your Inputs infringe someone's rights, that you lacked consent for a likeness or for customer data, or that you used a Deliverable unlawfully."
+          }
+        ]
+      },
+      {
+        title: "17. Termination",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Either side may end a project by written notice if the other materially breaches these Terms and does not fix it within [14 days]. If you cancel a project early, you pay for work done up to that date, and the deposit is kept. When an automation service ends, we will hand over or delete your data as agreed, and disable access we hold to your accounts."
+          }
+        ]
+      },
+      {
+        title: "18. Governing law and disputes",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "These Terms are governed by the laws of Sri Lanka. Both sides will first try to settle a dispute through good-faith discussion for [30 days]. If that fails, the courts of [Colombo], Sri Lanka, have exclusive jurisdiction."
+          }
+        ]
+      },
+      {
+        title: "19. General",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "We may update these Terms; changes apply to Proposals signed after the update. You may not transfer your rights under these Terms without our written consent. If any clause is found unenforceable, the rest still applies. Neither side is liable for delays caused by events beyond its reasonable control, such as power cuts, internet outages or natural disasters."
+          }
+        ]
+      },
+      {
+        title: "20. Contact",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "DetaLabs AI (Private) Limited, 238/A, Batagama North, Ja Ela, Sri Lanka"
+          },
+          {
+            type: "paragraph",
+            text: "Email: info@detalabsai.com · Phone: +94 71 611 3385 · WhatsApp: +94 74 195 7668 · Web: detalabsai.com"
+          }
+        ]
+      }
+    ]
+  }
+} satisfies Record<"privacy" | "terms", LegalDocument>;
 export const notFoundContent = {
   eyebrow: "404 · PAGE NOT FOUND",
   title: "This page isn’t here.",

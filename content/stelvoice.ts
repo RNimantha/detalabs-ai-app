@@ -197,6 +197,13 @@ export const stelvoice = {
   qualityNote:
     "Analysis quality depends on the recording quality and the accuracy and completeness of your approved project information.",
   screenshotsTitle: "See the work behind the insight.",
+  heroScreenshot: {
+    src: "/media/product/StelVoice Call Intelligence Dashboard.png",
+    width: 1672,
+    height: 941,
+    title: "Call intelligence dashboard",
+    caption: "See call activity and performance in one workspace.",
+  },
   screenshots: [
     {
       src: "/stelvoice/dashboard.webp",

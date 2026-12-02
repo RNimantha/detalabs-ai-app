@@ -1056,6 +1056,44 @@
 .legal-section {
   margin-top: 48px;
 }
+.legal-section p,
+.legal-section ul {
+  margin-top: 16px;
+}
+.legal-section ul {
+  padding-left: 24px;
+  list-style: disc;
+}
+.legal-section li + li {
+  margin-top: 10px;
+}
+.legal-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.legal-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.legal-table th,
+.legal-table td {
+  padding: 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.legal-table th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+.legal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
 .capabilities-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3663,7 +3701,7 @@
 .v2-related { margin-bottom: 0; }
 
 /* Team */
-.v2-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.v2-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
 .v2-person { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: #fff; }
 .v2-person-photo { position: relative; aspect-ratio: 4 / 4.2; background: var(--hv-ink, #071528); }
 .v2-person-photo img { object-fit: cover; object-position: center 20%; }

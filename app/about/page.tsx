@@ -80,46 +80,52 @@ export default function AboutPage() {
           {leadership.members.map((person) => (
             <li key={person.name} className="v2-person">
               <div className="v2-person-photo">
-                {person.image && <Image src={person.image} alt={person.name} fill sizes="(max-width: 760px) 90vw, 380px" />}
+                {person.image && <Image src={person.image} alt={person.name} fill sizes="(max-width: 760px) 90vw, (max-width: 1000px) 45vw, 25vw" />}
               </div>
               <div className="v2-person-body">
                 <h3>
-                  <a href={person.profile} target="_blank" rel="noopener noreferrer">
-                    {person.name}
-                  </a>
+                  {person.profile ? (
+                    <a href={person.profile} target="_blank" rel="noopener noreferrer">
+                      {person.name}
+                    </a>
+                  ) : person.name}
                 </h3>
                 <p className="v2-person-role">{person.role}</p>
                 <p>{person.bio}</p>
-                <div className="v2-person-links">
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${person.name}, ${leadership.linkedinLabel}`}
-                  >
-                    {leadership.linkedinLabel}
-                  </a>
-                  {person.github && (
-                    <a
-                      href={person.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${person.name}, ${leadership.githubLabel}`}
-                    >
-                      {leadership.githubLabel}
-                    </a>
-                  )}
-                  {person.profile !== person.linkedin && (
-                    <a
-                      href={person.profile}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${person.name}, ${leadership.profileLabel}`}
-                    >
-                      {leadership.profileLabel}
-                    </a>
-                  )}
-                </div>
+                {(person.linkedin || person.github || person.profile) && (
+                  <div className="v2-person-links">
+                    {person.linkedin && (
+                      <a
+                        href={person.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${person.name}, ${leadership.linkedinLabel}`}
+                      >
+                        {leadership.linkedinLabel}
+                      </a>
+                    )}
+                    {person.github && (
+                      <a
+                        href={person.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${person.name}, ${leadership.githubLabel}`}
+                      >
+                        {leadership.githubLabel}
+                      </a>
+                    )}
+                    {person.profile && person.profile !== person.linkedin && (
+                      <a
+                        href={person.profile}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${person.name}, ${leadership.profileLabel}`}
+                      >
+                        {leadership.profileLabel}
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </li>
           ))}

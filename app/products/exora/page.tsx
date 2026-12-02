@@ -142,7 +142,7 @@ export default function ExoraPage() {
             </div>
           </div>
           <div className="ex-hero-shot">
-            <Frame src="/exora/print-preview.webp" width={1600} height={1000} priority alt="Exora AI print preview showing a Sinhala Grade 13 Physics term test with MCQs and a velocity-time graph" />
+            <Frame src="/media/product/Exora AI Physics Authoring Platform.png" width={1672} height={941} priority alt="Exora AI physics authoring platform" />
             <div className="ex-prompt-card">
               <b>Ask in your own words</b>
               <span className="ex-si">Newton ge niyama walin MCQ 5k hadanna</span>

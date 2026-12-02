@@ -235,7 +235,6 @@ export type ClientLogo = {
 };
 export const clientLogos: ClientLogo[] = [
   { name: "Toyota Thailand", logo: "/clients/toyota-thailand.png", width: 903, height: 160, treatment: "darken" },
-  { name: "Prime Lands Sri Lanka", logo: "/clients/prime-lands.png", width: 640, height: 160, treatment: "darken" },
   { name: "Home Lands Sri Lanka", logo: "/clients/home-lands.png", width: 814, height: 160, treatment: "darken" },
   { name: "Varvani Media", logo: "/clients/varvani-media-transparent.png", width: 600, height: 162, treatment: "darken" },
   { name: "Inner Circle Management", logo: "/clients/inner-circle.png", width: 240, height: 240, treatment: "mono", wordmark: "Inner Circle" },
@@ -350,7 +349,7 @@ export const home = {
       tag: "Real estate",
       title: "StelVoice for a Sri Lankan real estate developer",
       href: "/real-estate#case-study",
-      image: "/stelvoice/dashboard.webp",
+      image: "/media/product/StelVoice Call Intelligence Dashboard.png",
     },
     {
       tag: "Property films",
@@ -362,7 +361,7 @@ export const home = {
       tag: "Education",
       title: "Exora AI: Sinhala exam papers for A/L teachers",
       href: "/products/exora",
-      image: "/exora/paper-builder.webp",
+      image: "/media/product/Exora AI Physics Authoring Platform.png",
     },
     {
       tag: "AI engineering",

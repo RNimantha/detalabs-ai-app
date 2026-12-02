@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
 import { stelvoice } from "@/content/stelvoice";
-type Screen = (typeof stelvoice.screenshots)[number];
+type Screen = { src: string; width: number; height: number; title: string; caption: string };
 export default function ProductScreenshot({
   screen,
   priority = false,

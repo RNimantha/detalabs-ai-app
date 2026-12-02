@@ -75,7 +75,7 @@ export default async function StelVoicePage({
                   {sv.name}
                   <span>{sv.assisted}</span>
                 </div>
-                <ProductScreenshot screen={sv.screenshots[0]} priority />
+                <ProductScreenshot screen={sv.heroScreenshot} priority />
               </div>
             </div>
           </section>

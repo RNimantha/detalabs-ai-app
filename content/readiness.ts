@@ -5,8 +5,8 @@ export const readiness = {
     "Industries: the unfinished homepage industries block was removed. Re-introduce it only with confirmed industries served.",
     "Case studies: none published; the bracketed placeholder slots were removed. Add approved client stories to caseStudies in content/site.ts with a client-permission record.",
     "StelVoice: production sign-in URL, trial allowance/duration, plan limits, upload size/duration limits, and approved data-handling terms remain to be confirmed. Public pricing is quotation-based.",
-    "Privacy: legal entity, effective date, governing requirements, privacy contact, lawful basis, purposes, retention, rights requests, providers, transfers, analytics, cookies, and consent requirements.",
-    "Terms: contracting entity, effective date, governing law, disputes, approved project-agreement wording, permitted use, third parties, liability, intellectual property, and product-specific terms.",
+    "Privacy: supplied policy is transcribed from docs/website-audit/DetaLabs AI Privacy Policy and Terms and Conditions.docx. Confirm its bracketed effective date, retention periods, service providers, analytics cookies, and data protection contact. The source requests legal review before publication.",
+    "Terms: supplied terms are transcribed from the same document. Confirm bracketed effective date, proposal and retainer periods, payment terms, approval window, portfolio period, confidentiality period, liability cap, termination period, and dispute provisions. The source requests legal review before publication.",
   ],
   configuration: [
     "Confirm the canonical domain. NEXT_PUBLIC_SITE_URL currently defaults to https://detalabsai.com; metadata, sitemap, and robots use it.",
