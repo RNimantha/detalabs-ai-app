@@ -298,7 +298,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
               </div>
             </div>
             <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "8px 24px", marginTop: "9svh", padding: "22px 0 26px", borderTop: "1px solid rgba(255,255,255,.16)", fontSize: "11px", fontWeight: "600", letterSpacing: ".18em", textTransform: "uppercase", color: "#cbd5e1" }}>
-              <span>AI studio · Sri Lanka · since 2022</span><span>Clients in the Gulf, Europe, UK, Australia and Asia</span>
+              <span>AI &amp; technology · Sri Lanka · since 2022</span><span>Clients in the Gulf, Europe, UK, Australia and Asia</span>
             </div>
           </header>
         

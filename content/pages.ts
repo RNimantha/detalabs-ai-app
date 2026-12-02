@@ -268,7 +268,7 @@ export const about = {
   title: "One team, from the first idea to what comes next.",
   eyebrow: "ABOUT DETALABS AI",
   description:
-    "DetaLabs AI is a studio based in Colombo, Sri Lanka. We bring AI engineering, data science, marketing, and web development together so the technical work and the way it reaches people can move in the same direction.",
+    "DetaLabs AI is an AI and technology company based in Colombo, Sri Lanka. We bring AI engineering, data science, marketing, and web development together so the technical work and the way it reaches people can move in the same direction.",
   heading: "Connected work. Clear decisions.",
   paragraphs: [
     "A useful AI system needs a way into your workflow. A web product needs a clear experience. A campaign needs an offer that delivers. We work across these connections.",
@@ -899,7 +899,7 @@ export const blog = {
   titleLead: "Notes on AI, products,",
   titlePill: "and growth.",
   eyebrow: "DETALABS AI INSIGHTS",
-  description: "Articles and perspectives from the studio.",
+  description: "Articles and perspectives from our team.",
   empty: "No articles are available yet. Check back for new posts.",
   unavailable: "Articles are temporarily unavailable. Please try again later.",
   back: "Back to insights",

@@ -11,6 +11,7 @@ import HeroParticles from "@/components/marketing/HeroParticles";
 import { LetsTalk } from "@/components/marketing/v2";
 import { IndustryPills } from "@/components/marketing/IndustryPills";
 import { ProjectCards } from "@/components/marketing/ProjectCards";
+import { AutoAdvance } from "@/components/marketing/AutoAdvance";
 import { pageMetadata } from "@/lib/seo";
 import { site, home, services, testimonials } from "@/content/site";
 import { Container, Section, Testimonials } from "@/components/marketing/shared";
@@ -124,7 +125,9 @@ export default function Home() {
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <ProjectCards items={home.projects} />
+          <AutoAdvance>
+            <ProjectCards items={home.projects} />
+          </AutoAdvance>
 
           <Testimonials entries={testimonials} />
         </div>

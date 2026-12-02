@@ -15,7 +15,7 @@ export function GET() {
     "",
     `> ${site.description} We serve clients worldwide.`,
     "",
-    `${site.name} is an AI and digital studio. One team covers AI engineering, AI marketing, and web development, and builds its own product, StelVoice.`,
+    `${site.name} is an AI and technology company based in Colombo, Sri Lanka. One team covers AI engineering, AI marketing, and web development, and builds its own product, StelVoice.`,
     "",
     "## Services",
     "",

@@ -244,7 +244,7 @@ export const clientLogos: ClientLogo[] = [
 export const home = {
   basedIn: "Based in Colombo, Sri Lanka",
   servingWorld: "Serving clients worldwide",
-  eyebrow: "AI & DIGITAL STUDIO",
+  eyebrow: "AI & TECHNOLOGY COMPANY",
   headline: "Build the AI. Ship the product. Grow the business.",
   subhead:
     "AI engineering, data science & machine learning, AI marketing, and web development, from one team that connects your idea to the people who need it.",
@@ -311,7 +311,7 @@ export const home = {
   realEstateLink: "See how we help real estate teams",
   clientsLabel: "Teams we work with",
   // Homepage layout (2026-11 redesign). Facts here must already be published elsewhere.
-  heroKicker: "AI STUDIO · COLOMBO, SRI LANKA · SINCE 2022",
+  heroKicker: "AI & TECHNOLOGY · COLOMBO, SRI LANKA · SINCE 2022",
   heroCta: "Book a free consultation",
   deliverLabel: "WHAT WE DELIVER",
   deliverItems: [
@@ -386,7 +386,7 @@ export const home = {
   talkText: "Book a free consultation. Tell us what you want to build, improve or bring to market.",
   talkNote: "You speak directly to the founders. Based in Sri Lanka (GMT+5:30), calls booked in your working hours.",
   insightsEyebrow: "LATEST INSIGHTS",
-  insightsTitle: "Notes from the studio.",
+  insightsTitle: "Notes from our team.",
   insightsIntro:
     "What we are learning about AI, products and growth, written up for the teams building them.",
   insightsLink: "View all insights",

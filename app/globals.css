@@ -1936,9 +1936,13 @@
   flex-shrink: 0;
 }
 .testimonial-section[data-paused="true"] .testimonial-track,
-.testimonial-viewport:hover .testimonial-track,
-.testimonial-viewport:focus-within .testimonial-track {
+.testimonial-viewport:has(:focus-visible) .testimonial-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .testimonial-viewport:hover .testimonial-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes testimonial-scroll {
   from {
@@ -2784,8 +2788,14 @@
   .client-strip-track {
     animation: client-scroll 40s linear infinite;
   }
-  .client-strip:hover .client-strip-track,
-  .client-strip:focus-within .client-strip-track {
+  /* Touch screens keep :hover after a tap, which froze the strip on phones. */
+  @media (hover: hover) {
+    .client-strip:hover .client-strip-track {
+      animation-play-state: paused;
+    }
+  }
+  .client-strip:focus-visible .client-strip-track,
+  .client-strip:has(:focus-visible) .client-strip-track {
     animation-play-state: paused;
   }
 }
@@ -3392,7 +3402,7 @@
 .hv-ticker-track li::after { content: ""; width: 7px; height: 7px; margin: 0 26px; border-radius: 50%; background: var(--gold-500); }
 @media (prefers-reduced-motion: no-preference) {
   .hv-ticker-track { animation: hv-ticker 48s linear infinite; }
-  .hv-ticker:hover .hv-ticker-track { animation-play-state: paused; }
+  @media (hover: hover) { .hv-ticker:hover .hv-ticker-track { animation-play-state: paused; } }
 }
 @keyframes hv-ticker { to { transform: translateX(-50%); } }
 
@@ -3516,7 +3526,8 @@
   .hv-stat-cta { border-top: 0; padding-top: 0; }
   .hv-row-head { flex-direction: column; align-items: flex-start; }
   .hv-projects { margin: 0 -18px; padding: 0 18px 12px; scroll-padding-inline: 18px; grid-auto-columns: 82%; }
-  .hv-project { min-height: 360px; }
+  /* Safari widened cards past their column to keep the aspect ratio at min-height, overlapping them. */
+  .hv-project { aspect-ratio: auto; min-height: 380px; }
   .hv-statement { padding: 80px 20px 72px; }
   .hv-pill { white-space: normal; }
   .hv-talk { padding-block: 72px 56px; }
@@ -3705,12 +3716,12 @@
 .v2-person { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: #fff; }
 .v2-person-photo { position: relative; aspect-ratio: 4 / 4.2; background: var(--hv-ink, #071528); }
 .v2-person-photo img { object-fit: cover; object-position: center 20%; }
-.v2-person-body { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px; flex: 1; }
+.v2-person-body { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px; flex: 1; text-align: center; }
 .public-site .v2-person h3 { margin: 0; font-size: 1.3rem; font-weight: 600; }
 .v2-person h3 a { color: var(--hv-ink, #071528); text-decoration: none; }
 .public-site .v2-person-role { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a8841a; }
-.public-site .v2-person-body > p:not(.v2-person-role) { margin: 0; font-size: .9375rem; line-height: 1.65; color: var(--text); }
-.v2-person-links { display: flex; gap: 18px; margin-top: auto; padding-top: 10px; }
+.public-site .v2-person-body > p:not(.v2-person-role) { margin: 0; font-size: .9375rem; line-height: 1.65; color: var(--text); text-align: left; }
+.v2-person-links { display: flex; justify-content: center; gap: 18px; margin-top: auto; padding-top: 10px; }
 .v2-person-links a { font-size: .875rem; font-weight: 600; color: var(--hv-ink, #071528); text-decoration: underline; text-decoration-color: var(--gold-500); text-underline-offset: 4px; }
 .public-site .v2-direct-note { margin: 36px 0 0; padding: 22px 28px; border-radius: 18px; background: var(--hv-ink, #071528); color: #fff; font-size: 1.0625rem; text-align: center; }
 .v2-products-head { margin-top: 88px; }
