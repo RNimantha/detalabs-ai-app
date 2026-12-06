@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { site } from "@/content/site";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -33,19 +34,15 @@ export default function AdminLogin() {
           href="/"
           className="inline-flex w-fit items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-200"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white p-2">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={32}
-              height={32}
-              className="h-8 w-8 object-contain"
-              priority
-            />
-          </span>
-          <span className="text-lg font-semibold tracking-tight">
-            DetaLabs <span className="text-gold-200">AI</span>
-          </span>
+          <Image
+            src={site.logo}
+            alt={site.name}
+            width={264}
+            height={264}
+            sizes="132px"
+            className="brand-logo"
+            priority
+          />
         </Link>
         <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-24 lg:py-16">
           <section aria-label="Insights studio introduction" className="max-w-xl">

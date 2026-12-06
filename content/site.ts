@@ -1,5 +1,6 @@
 export const site = {
   name: "DetaLabs AI",
+  logo: "/logo/new logo (1).png",
   description:
     "One team to build your AI and machine learning systems, turn your data into decisions, ship your web product, and run your marketing. Based in Colombo, Sri Lanka.",
   email: "info@detalabsai.com",

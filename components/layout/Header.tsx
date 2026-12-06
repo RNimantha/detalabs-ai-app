@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { site, services } from "@/content/site";
 import { Container } from "@/components/marketing/shared";
@@ -87,12 +88,30 @@ export default function Header() {
             }}
             aria-label={site.name}
           >
-            <span className="brand-mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            DetaLabs<span className="brand-ai">AI</span>
+            <Image
+              src={site.logo}
+              alt={site.name}
+              width={264}
+              height={264}
+              sizes="132px"
+              className="brand-logo"
+              priority
+            />
+            <svg
+              className="brand-santa-hat"
+              viewBox="0 0 64 48"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M10 35C13 19 23 5 36 5c10 0 17 8 18 20l-9 3c-2-8-5-11-9-11 1 7 5 13 8 19Z" fill="#C83D43" />
+              <path d="M15 33C20 17 27 9 36 5c-6 7-10 17-11 29Z" fill="#E45B5E" />
+              <path d="M39 10c5 3 8 9 9 16l-3 2c-2-8-5-11-9-11Z" fill="#A82A35" />
+              <rect x="6" y="31" width="43" height="12" rx="6" fill="#FFF8EA" />
+              <path d="M11 39h33" stroke="#E7DDCB" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="53" cy="28" r="8" fill="#FFF8EA" />
+              <circle cx="55" cy="26" r="3" fill="#FFFDF7" />
+            </svg>
           </Link>
           <button
             className="mobile-toggle"

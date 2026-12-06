@@ -30,7 +30,7 @@ export const leadership = {
       name: "Dishara Hettiarachchi",
       role: "Co-founder and Director",
       bio: "As Co-founder and Director of DetaLabs AI, he leads the company's AI systems architecture, product innovation, and creative direction. His expertise spans artificial intelligence, data science, intelligent automation, and visual storytelling. He is the architect behind StelVoice and its AI-powered conversation intelligence and sentiment analysis capabilities. He also oversees the company's creative productions, combining technical precision with artistic excellence. He holds an MSc in Data Science and AI from the University of Sri Jayewardenepura and a BSc in Physics. As an award-winning artist, he brings a unique perspective that bridges technology, science, and creativity to deliver distinctive digital experiences.",
-      image: "/dishara.jpeg",
+      image: "/media/team/Dishara Headshot.png",
       profile: "https://www.linkedin.com/in/disharahettiarachchi/",
       linkedin: "https://www.linkedin.com/in/disharahettiarachchi/",
     },

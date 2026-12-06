@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react";
 import { site, services } from "@/content/site";
 
@@ -13,12 +14,14 @@ export default function Footer() {
         <div className="sf-grid">
           <div className="sf-col sf-brand">
             <Link href="/" className="wordmark" aria-label={site.name}>
-              <span className="brand-mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              DetaLabs<span className="brand-ai">AI</span>
+              <Image
+                src={site.logo}
+                alt={site.name}
+                width={352}
+                height={352}
+                sizes="176px"
+                className="brand-logo"
+              />
             </Link>
             <p className="sf-tagline">{site.footer}</p>
             <h3 className="sf-caps">{L.getInTouch}</h3>

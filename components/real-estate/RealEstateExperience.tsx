@@ -33,6 +33,7 @@ const reelItems = [
   { src: "/media/real-estate/photos_to_film.mp4", poster: "/media/real-estate/posters/photos_to_film.jpg", ratio: "4:5", desc: "walkthrough from listing photos", r: 4 / 5 },
   { src: "/media/real-estate/reel_presenter.mp4", poster: "/media/real-estate/posters/reel_presenter.jpg", ratio: "9:16", desc: "presenter by the fireplace", r: 9 / 16 },
   { src: "/media/real-estate/model_to_film.mp4", poster: "/media/real-estate/posters/model_to_film.jpg", ratio: "1:1", desc: "photoreal film from a 3D model", r: 1 },
+  { src: "/media/real-estate/Gen1 final edit v2.mp4", poster: "/media/real-estate/posters/gen1-final-edit-v2.jpg", ratio: "9:16", desc: "property presenter reel outside a modern home", r: 9 / 16 },
 ];
 // Duplicated so the marquee can loop seamlessly.
 const reel = [...reelItems, ...reelItems];
@@ -281,7 +282,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
         
           {/* 1 HERO */}
           <header className="re-hero" data-screen-label="01 Hero" style={{ position: "relative", minHeight: "calc(100svh - 76px)", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", textAlign: "center", padding: "120px var(--re-gx) 0", overflow: "hidden" }}>
-            <Media kind="VIDEO" fill src="/media/real-estate/hero_villa_film.mp4" poster="/media/real-estate/posters/hero_villa_film.jpg" ratio="16:9" desc="hillside villa, SketchUp model turning into a photoreal film" style={{ position: "absolute", inset: "0" }} />
+            <Media kind="VIDEO" fill src="/media/real-estate/Sierra Fold - Website hero.mp4" poster="/media/real-estate/posters/sierra-fold-hero.jpg" ratio="16:9" desc="Sierra Fold property film" style={{ position: "absolute", inset: "0" }} />
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(5,15,31,.62) 0%, rgba(5,15,31,.08) 26%, rgba(5,15,31,.3) 52%, rgba(5,15,31,.94) 100%)" }}></div>
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", backgroundImage: "var(--re-grain)" }}></div>
             <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "28px", maxWidth: "1400px" }}>

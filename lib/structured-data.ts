@@ -28,7 +28,7 @@ export function organizationGraph() {
         "@id": schemaIds.organization,
         name: siteName,
         url: siteUrl,
-        logo: absoluteUrl("/apple-touch-icon.png"),
+        logo: absoluteUrl(site.logo),
         image: absoluteUrl("/og-image.png"),
         description: site.description,
         slogan: site.footer,
