@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react";
+import { Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react";
 import { site, services } from "@/content/site";
 
 const socialIcons = { linkedin: Linkedin, instagram: Instagram, youtube: Youtube } as const;
@@ -91,17 +91,6 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <h3 className="sf-office-title">{L.office}</h3>
-            <p className="sf-accent">{site.officeLabel}</p>
-            <address className="sf-address">
-              {site.addressLines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </address>
-            <a className="sf-directions" href={site.mapUrl} target="_blank" rel="noopener noreferrer">
-              {L.directions}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
           </div>
         </div>
 

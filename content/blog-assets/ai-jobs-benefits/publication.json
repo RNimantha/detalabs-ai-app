@@ -1,0 +1,39 @@
+{
+  "post": {
+    "id": "ca818dd9-fff0-4db6-bf0a-7e1331d4aebb",
+    "slug": "is-ai-harmful-jobs-risks-benefits",
+    "title": "Is AI Really That Harmful? Jobs, Risks, and the Good Side of AI",
+    "is_public": true,
+    "date": "2026-12-15",
+    "image": "https://osjulvmdordkgdpspidw.supabase.co/storage/v1/object/public/blog-images/articles/ai-jobs-benefits/ai-jobs-benefits-cover-v1.webp"
+  },
+  "url": "https://detalabsai.com/blog/is-ai-harmful-jobs-risks-benefits",
+  "image_bytes": 125630,
+  "published_at": "2026-12-15T16:44:02.936Z",
+  "verification": {
+    "checked_at": "2026-12-15T16:44:18.840Z",
+    "anonymous_read": true,
+    "pages": [
+      {
+        "url": "https://detalabsai.com",
+        "status": 200,
+        "postPresent": true
+      },
+      {
+        "url": "https://detalabsai.com/blog",
+        "status": 200,
+        "postPresent": true
+      },
+      {
+        "url": "https://detalabsai.com/sitemap.xml",
+        "status": 200,
+        "postPresent": true
+      },
+      {
+        "url": "https://detalabsai.com/blog/is-ai-harmful-jobs-risks-benefits",
+        "status": 200,
+        "postPresent": true
+      }
+    ]
+  }
+}
