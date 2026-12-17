@@ -330,9 +330,8 @@
   display: block;
   width: 132px;
   height: 72px;
-  /* Frame the artwork inside the source image's transparent square canvas. */
-  object-fit: cover;
-  object-position: center 55%;
+  object-fit: contain;
+  object-position: center;
 }
 .site-footer .brand-logo {
   width: 176px;

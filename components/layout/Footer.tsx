@@ -17,8 +17,8 @@ export default function Footer() {
               <Image
                 src={site.logo}
                 alt={site.name}
-                width={352}
-                height={352}
+                width={1566}
+                height={1038}
                 sizes="176px"
                 className="brand-logo"
               />

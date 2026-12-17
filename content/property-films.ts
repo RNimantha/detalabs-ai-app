@@ -1,6 +1,22 @@
+export const sierraFoldVideo = {
+  src: "/newassets/Sierra Fold - Website hero.mp4",
+  poster: "/newassets/sierra-fold-poster.jpg",
+} as const;
+
+export const modelToFilmVideo = {
+  src: "/newassets/Rowan Field - Website hero v3.mp4",
+  poster: "/newassets/rowan-field-poster.jpg",
+} as const;
+
+export const floorplanWalkthroughVideo = {
+  src: "/newassets/107th-Place-Walkthrough-Minimap-Web.mp4",
+  poster: "/newassets/107th-place-walkthrough-poster.jpg",
+} as const;
+
 export const propertyFilms = [
   {
     id: "hero_villa_film",
+    ...sierraFoldVideo,
     title: "A hillside villa, brought to life.",
     category: "Property film",
     description: "A cinematic exterior film showing the architecture, setting and approach to a hillside home.",
@@ -8,10 +24,11 @@ export const propertyFilms = [
   },
   {
     id: "floorplan_walkthrough",
+    ...floorplanWalkthroughVideo,
     title: "From floor plan to walkthrough.",
     category: "Off-plan presentation",
     description: "A walkthrough with the floor plan in view, helping buyers understand how the rooms connect.",
-    format: "landscape",
+    format: "vertical",
   },
   {
     id: "photos_to_film",
@@ -22,6 +39,7 @@ export const propertyFilms = [
   },
   {
     id: "model_to_film",
+    ...modelToFilmVideo,
     title: "The model sets the scene.",
     category: "3D-controlled production",
     description: "A photoreal film made from a 3D model, with the model guiding the building geometry and camera movement.",

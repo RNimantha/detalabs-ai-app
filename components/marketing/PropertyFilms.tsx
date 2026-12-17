@@ -3,12 +3,17 @@ import { propertyFilms, type PropertyFilm } from "@/content/property-films";
 import { Container, Section } from "@/components/marketing/shared";
 
 export function PropertyFilmCard({ film }: { film: PropertyFilm }) {
+  const video = "src" in film ? film : {
+    src: `/property-films/${film.id}.mp4`,
+    poster: `/property-films/posters/${film.id}.png`,
+  };
+
   return (
     <figure className="film-card" id={film.id}>
       <div className={`film-player film-player-${film.format}`}>
-        <video controls playsInline preload="none" poster={`/property-films/posters/${film.id}.png`} aria-label={film.title}>
-          <source src={`/property-films/${film.id}.mp4`} type="video/mp4" />
-          <a href={`/property-films/${film.id}.mp4`}>Download {film.title}</a>
+        <video controls playsInline preload="none" poster={video.poster} aria-label={film.title}>
+          <source src={video.src} type="video/mp4" />
+          <a href={video.src}>Download {film.title}</a>
         </video>
       </div>
       <figcaption>

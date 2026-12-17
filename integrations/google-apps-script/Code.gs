@@ -503,7 +503,7 @@ function emailShell_(preheader, eyebrow, title, content, action) {
     content +
     button +
     "</td></tr>" +
-    '<tr><td bgcolor="#F7F8FB" style="padding:24px 28px;border-top:1px solid #E2E8F0"><p style="margin:0 0 8px;font-size:13px;line-height:21px;color:#334155"><strong>DetaLabs AI</strong> · Colombo, Sri Lanka</p><p style="margin:0;font-size:13px;line-height:22px"><a href="mailto:info@detalabsai.com" style="color:#1E3A5F">info@detalabsai.com</a> · <a href="' +
+    '<tr><td bgcolor="#F7F8FB" style="padding:24px 28px;border-top:1px solid #E2E8F0"><p style="margin:0 0 8px;font-size:13px;line-height:21px;color:#334155"><strong>DetaLabs AI</strong> · 238/A, Batagama (North), Ja-Ela 11350</p><p style="margin:0;font-size:13px;line-height:22px"><a href="mailto:info@detalabsai.com" style="color:#1E3A5F">info@detalabsai.com</a> · <a href="' +
     escapeHtml_(LEADS_CONFIG.website) +
     '" style="color:#1E3A5F">detalabsai.com</a></p></td></tr></table></td></tr></table></body></html>'
   );

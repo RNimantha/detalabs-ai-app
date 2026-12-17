@@ -1,21 +1,21 @@
 export const site = {
   name: "DetaLabs AI",
-  logo: "/logo/new logo (1).png",
+  logo: "/newassets/DetaLabs AI logo.svg",
   description:
-    "One team to build your AI and machine learning systems, turn your data into decisions, ship your web product, and run your marketing. Based in Colombo, Sri Lanka.",
+    "One team to build your AI and machine learning systems, turn your data into decisions, ship your web product, and run your marketing. Based in Ja-Ela, Sri Lanka.",
   email: "info@detalabsai.com",
   phone: "+94 74 195 7668",
-  location: "Colombo, Sri Lanka",
-  address: "Level 12, One Galle Face Tower, 1A Centre Road, Colombo 00200, Sri Lanka",
+  location: "Ja-Ela, Sri Lanka",
+  address: "238/A, Batagama (North), Ja-Ela 11350",
   addressParts: {
-    street: "Level 12, One Galle Face Tower, 1A Centre Road",
-    locality: "Colombo",
-    postalCode: "00200",
+    street: "238/A, Batagama (North)",
+    locality: "Ja-Ela",
+    postalCode: "11350",
     country: "LK",
   },
-  addressLines: ["Level 12, One Galle Face Tower", "1A Centre Road", "Colombo 00200", "Sri Lanka"],
-  officeLabel: "Colombo (HQ)",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=One+Galle+Face+Tower%2C+1A+Centre+Road%2C+Colombo+00200",
+  addressLines: ["238/A, Batagama (North)", "Ja-Ela 11350"],
+  officeLabel: "Ja-Ela (HQ)",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=238%2FA%2C+Batagama+%28North%29%2C+Ja-Ela+11350%2C+Sri+Lanka",
   consultation: "Book a consultation",
   headerCta: "Let's talk",
   followLabel: "Follow us",
@@ -243,7 +243,7 @@ export const clientLogos: ClientLogo[] = [
 ];
 
 export const home = {
-  basedIn: "Based in Colombo, Sri Lanka",
+  basedIn: "Based in Ja-Ela, Sri Lanka",
   servingWorld: "Serving clients worldwide",
   eyebrow: "AI & TECHNOLOGY COMPANY",
   headline: "Build the AI. Ship the product. Grow the business.",
@@ -312,7 +312,7 @@ export const home = {
   realEstateLink: "See how we help real estate teams",
   clientsLabel: "Teams we work with",
   // Homepage layout (2026-11 redesign). Facts here must already be published elsewhere.
-  heroKicker: "AI & TECHNOLOGY · COLOMBO, SRI LANKA · SINCE 2022",
+  heroKicker: "AI & TECHNOLOGY · JA-ELA, SRI LANKA · SINCE 2022",
   heroCta: "Book a free consultation",
   deliverLabel: "WHAT WE DELIVER",
   deliverItems: [
@@ -356,7 +356,7 @@ export const home = {
       tag: "Property films",
       title: "Property films from floor plans and 3D models",
       href: "/real-estate",
-      image: "/media/real-estate/posters/hero_villa_film.jpg",
+      image: "/newassets/sierra-fold-poster.jpg",
     },
     {
       tag: "Education",

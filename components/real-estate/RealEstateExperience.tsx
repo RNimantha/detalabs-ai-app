@@ -13,6 +13,7 @@ import {
   type PointerEvent,
 } from "react";
 import Link from "next/link";
+import { floorplanWalkthroughVideo, modelToFilmVideo, sierraFoldVideo } from "@/content/property-films";
 
 export type RealEstatePost = {
   id: string;
@@ -27,12 +28,12 @@ export type RealEstatePost = {
 type Crop = { l: string; t: string; w: string; h: string };
 
 const reelItems = [
-  { src: "/media/real-estate/hero_villa_film.mp4", poster: "/media/real-estate/posters/hero_villa_film.jpg", ratio: "16:9", desc: "hillside villa film", r: 16 / 9 },
+  { ...sierraFoldVideo, ratio: "16:9", desc: "hillside villa film", r: 16 / 9 },
   { src: "/media/real-estate/reel_exterior.mp4", poster: "/media/real-estate/posters/reel_exterior.jpg", ratio: "9:16", desc: "Mediterranean villa exterior", r: 9 / 16 },
-  { src: "/media/real-estate/floorplan_walkthrough.mp4", poster: "/media/real-estate/posters/floorplan_walkthrough.jpg", ratio: "16:9", desc: "walkthrough from floor plans", r: 16 / 9 },
+  { ...floorplanWalkthroughVideo, ratio: "9:16", desc: "walkthrough from floor plans", r: 9 / 16 },
   { src: "/media/real-estate/photos_to_film.mp4", poster: "/media/real-estate/posters/photos_to_film.jpg", ratio: "4:5", desc: "walkthrough from listing photos", r: 4 / 5 },
   { src: "/media/real-estate/reel_presenter.mp4", poster: "/media/real-estate/posters/reel_presenter.jpg", ratio: "9:16", desc: "presenter by the fireplace", r: 9 / 16 },
-  { src: "/media/real-estate/model_to_film.mp4", poster: "/media/real-estate/posters/model_to_film.jpg", ratio: "1:1", desc: "photoreal film from a 3D model", r: 1 },
+  { ...modelToFilmVideo, ratio: "1:1", desc: "photoreal film from a 3D model", r: 1 },
   { src: "/media/real-estate/Gen1 final edit v2.mp4", poster: "/media/real-estate/posters/gen1-final-edit-v2.jpg", ratio: "9:16", desc: "property presenter reel outside a modern home", r: 9 / 16 },
 ];
 // Duplicated so the marquee can loop seamlessly.
@@ -282,7 +283,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
         
           {/* 1 HERO */}
           <header className="re-hero" data-screen-label="01 Hero" style={{ position: "relative", minHeight: "calc(100svh - 76px)", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", textAlign: "center", padding: "120px var(--re-gx) 0", overflow: "hidden" }}>
-            <Media kind="VIDEO" fill src="/media/real-estate/Sierra Fold - Website hero.mp4" poster="/media/real-estate/posters/sierra-fold-hero.jpg" ratio="16:9" desc="Sierra Fold property film" style={{ position: "absolute", inset: "0" }} />
+            <Media kind="VIDEO" fill {...sierraFoldVideo} ratio="16:9" desc="Sierra Fold property film" style={{ position: "absolute", inset: "0" }} />
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(5,15,31,.62) 0%, rgba(5,15,31,.08) 26%, rgba(5,15,31,.3) 52%, rgba(5,15,31,.94) 100%)" }}></div>
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", backgroundImage: "var(--re-grain)" }}></div>
             <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "28px", maxWidth: "1400px" }}>
@@ -507,7 +508,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
                         <div style={{ alignSelf: "flex-end", maxWidth: "84%", display: "flex", flexDirection: "column", gap: "8px", padding: "8px", borderRadius: "14px 14px 4px 14px", background: "#1e3a5f" }}>
                           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
                             <div style={{ aspectRatio: "1", borderRadius: "8px", background: "#f8fafc", color: "#071528", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "2px", padding: "8px", fontSize: "11px", fontWeight: "700" }}>Floor plan<span style={{ fontWeight: "500", color: "#64748b" }}>PDF</span></div>
-                            <div style={{ position: "relative", aspectRatio: "1", borderRadius: "8px", overflow: "hidden", background: "#0d2645" }}><img src="/media/real-estate/posters/floorplan_walkthrough.jpg" alt="Video tour still" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><span style={{ position: "absolute", left: "50%", top: "50%", width: "28px", height: "28px", margin: "-14px 0 0 -14px", borderRadius: "50%", background: "rgba(7,21,40,.7)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: "0", height: "0", borderLeft: "8px solid #ffffff", borderTop: "5px solid transparent", borderBottom: "5px solid transparent", marginLeft: "2px" }}></span></span></div>
+                            <div style={{ position: "relative", aspectRatio: "1", borderRadius: "8px", overflow: "hidden", background: "#0d2645" }}><img src={floorplanWalkthroughVideo.poster} alt="Video tour still" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /><span style={{ position: "absolute", left: "50%", top: "50%", width: "28px", height: "28px", margin: "-14px 0 0 -14px", borderRadius: "50%", background: "rgba(7,21,40,.7)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: "0", height: "0", borderLeft: "8px solid #ffffff", borderTop: "5px solid transparent", borderBottom: "5px solid transparent", marginLeft: "2px" }}></span></span></div>
                           </div>
                           <span style={{ padding: "0 5px" }}>Yes. Here is the floor plan and a video tour. When would you like to view it?<span style={{ display: "block", marginTop: "4px", fontSize: "10.5px", color: "#d5dde8" }}>21:47</span></span>
                         </div>
@@ -554,11 +555,11 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
                 <p data-reveal="340" style={{ margin: "0", fontSize: "18px", lineHeight: "1.55", color: "#334155", maxWidth: "520px", "--d": "340ms" } as CSSProperties}>Films and tours that make the listing worth calling about.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "8px 20px", paddingTop: "18px", borderTop: "1px solid rgba(7,21,40,.28)" }}><span style={{ fontFamily: "var(--re-serif)", fontSize: "clamp(23px, 2.3cqw, 29px)", lineHeight: "1" }}>Delivered in days, <span style={{ fontStyle: "normal", color: "#a8841a" }}>not months.</span></span><span style={{ fontSize: "15px", color: "#334155" }}>Volume and turnaround quoted per project.</span></div>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "min(3cqw, 36px)" }}>
-                <div data-reveal="0" style={{ "--d": "0ms" } as CSSProperties}>
-                  <Media kind="VIDEO" src="/media/real-estate/floorplan_walkthrough.mp4" poster="/media/real-estate/posters/floorplan_walkthrough.jpg" ratio="16:9" desc="walkthrough with the floor plan inset" radius="4px" />
+              <div style={{ display: "grid", gridTemplateColumns: "var(--re-split57)", alignItems: "center", gap: "36px min(5cqw, 60px)" }}>
+                <div data-reveal="0" style={{ width: "100%", maxWidth: "380px", marginInline: "auto", "--d": "0ms" } as CSSProperties}>
+                  <Media kind="VIDEO" {...floorplanWalkthroughVideo} ratio="9:16" desc="walkthrough with the floor plan inset" radius="4px" />
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "var(--re-half)", gap: "24px min(5cqw, 60px)", paddingTop: "22px", borderTop: "1px solid rgba(7,21,40,.28)" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "24px", paddingTop: "22px", borderTop: "1px solid rgba(7,21,40,.28)" }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: ".14em", padding: "6px 12px", borderRadius: "999px", background: "#c9a227", color: "#071528" }}><span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#071528" }}></span>LIVE</span><span style={{ fontSize: "12px", fontWeight: "600", color: "#475569" }}>From floor plans</span></div>
                     <h3 style={{ margin: "0", fontFamily: "var(--re-serif)", fontWeight: "400", fontSize: "clamp(27px, 2.6cqw, 33px)", lineHeight: "1", letterSpacing: "-.015em" }}>From floor plan to walkthrough, <span style={{ fontStyle: "normal" }}>before it is built.</span></h3>
@@ -571,7 +572,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
                   </div>
                 </div>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "var(--re-split75)", gap: "48px min(6cqw, 72px)", alignItems: "center", padding: "min(6cqw, 72px) var(--re-gx)", margin: "0 calc(-1 * var(--re-gx))", background: "#e3e9f1" }}>
+              <div id="photos-to-film" style={{ display: "grid", gridTemplateColumns: "var(--re-photos-cols, var(--re-split57))", gap: "48px min(6cqw, 72px)", alignItems: "center", padding: "min(6cqw, 72px) var(--re-gx)", margin: "0 calc(-1 * var(--re-gx))", background: "#e3e9f1" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: ".14em", padding: "6px 12px", borderRadius: "999px", background: "#c9a227", color: "#071528" }}><span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#071528" }}></span>LIVE</span><span style={{ fontSize: "12px", fontWeight: "600", color: "#475569" }}>From listing photos</span></div>
                   <h3 style={{ margin: "0", fontFamily: "var(--re-serif)", fontWeight: "400", fontSize: "clamp(35px, 3.5cqw, 45px)", lineHeight: ".92", letterSpacing: "-.025em" }}><span data-reveal="0" style={{ display: "block", "--d": "0ms" } as CSSProperties}>No floor plans?</span><span data-reveal="140" style={{ display: "block", fontStyle: "normal", color: "#a8841a", "--d": "140ms" } as CSSProperties}>Your photos will do.</span></h3>
@@ -583,9 +584,12 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
                     <span style={{ padding: "11px 0", borderTop: "1px solid rgba(7,21,40,.16)", borderBottom: "1px solid rgba(7,21,40,.16)" }}><b>Ready for portals and social.</b> Vertical and horizontal versions.</span>
                   </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "center" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "var(--re-half)", gap: "24px", justifyItems: "center", alignItems: "start" }}>
                   <div data-reveal="150" style={{ width: "100%", maxWidth: "460px", padding: "10px", background: "#f3f5f8", borderRadius: "6px", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "150ms" } as CSSProperties}>
                     <Media kind="VIDEO" src="/media/real-estate/photos_to_film.mp4" poster="/media/real-estate/posters/photos_to_film.jpg" ratio="4:5" desc="9 listing photos become one walkthrough film" radius="2px" />
+                  </div>
+                  <div data-reveal="250" style={{ width: "100%", maxWidth: "460px", padding: "10px", background: "#f3f5f8", borderRadius: "6px", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "250ms" } as CSSProperties}>
+                    <Media kind="VIDEO" src="/newassets/Gen1 - Photos to Reel.mp4" poster="/newassets/gen1-photos-to-reel-poster.jpg" ratio="4:5" desc="Gen1 property reel made from listing photos" radius="2px" />
                   </div>
                 </div>
               </div>
@@ -603,9 +607,9 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
               </div>
               <div style={{ padding: "12px", background: "#f3f5f8", borderRadius: "6px", boxShadow: "0 60px 120px rgba(0,0,0,.55)" }}>
                 <div data-wipe="wa" role="slider" tabIndex={0} aria-label="Compare the 3D model with the photoreal film" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(wipeA.value)} onPointerDown={wipeA.down} onPointerMove={wipeA.move} onPointerUp={wipeA.up} onPointerCancel={wipeA.up} onKeyDown={wipeA.key} style={{ position: "relative", aspectRatio: "var(--re-wipe-ar)", cursor: "ew-resize", touchAction: "pan-y", userSelect: "none", overflow: "hidden", borderRadius: "2px", outline: "none" }}>
-                  <Media kind="IMAGE" fill src="/media/real-estate/sketchup_model.jpg" ratio="16:9" desc="SketchUp model of a modern house" pos="50% 52%" style={{ position: "absolute", inset: "0" }} />
+                  <Media kind="VIDEO" fill src="/newassets/Model orbit.mp4" poster="/newassets/model-orbit-poster.jpg" ratio="1:1" desc="Orbit around the 3D model of the house" style={{ position: "absolute", inset: "0" }} />
                   <div style={{ position: "absolute", inset: "0", clipPath: `inset(0 0 0 ${wipeA.pct})` }}>
-                    <Media kind="VIDEO" fill src="/media/real-estate/model_to_film.mp4" poster="/media/real-estate/posters/model_to_film.jpg" ratio="1:1" desc="photoreal film of the same house" style={{ position: "absolute", inset: "0" }} />
+                    <Media kind="VIDEO" fill {...modelToFilmVideo} ratio="1:1" desc="photoreal film of the same house" style={{ position: "absolute", inset: "0" }} />
                   </div>
                   <div style={{ position: "absolute", top: "0", bottom: "0", left: `${wipeA.pct}`, width: "2px", marginLeft: "-1px", background: "#f3f5f8", pointerEvents: "none" }}>
                     <div style={{ position: "absolute", left: "50%", top: "50%", width: "64px", height: "64px", margin: "-32px 0 0 -32px", borderRadius: "50%", background: "#c9a227", boxShadow: "0 10px 30px rgba(0,0,0,.4)", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
@@ -710,23 +714,29 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
           </section>
         
           {/* 6 REELS */}
-          <section data-screen-label="06 Social reels" style={{ position: "relative", background: "#eef2f7", color: "#071528", padding: "min(12cqw, 96px) var(--re-gx) min(12cqw, 96px)" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "var(--re-split57)", gap: "56px min(6cqw, 72px)", alignItems: "center" }}>
+          <section id="social-reels" data-screen-label="06 Social reels" style={{ position: "relative", background: "#eef2f7", color: "#071528", padding: "min(12cqw, 96px) var(--re-gx) min(12cqw, 96px)" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                 <div data-reveal="0" style={{ fontSize: "12px", fontWeight: "700", letterSpacing: ".2em", textTransform: "uppercase", color: "#a8841a", "--d": "0ms" } as CSSProperties}>Social reels</div>
                 <h2 style={{ margin: "0", fontFamily: "var(--re-serif)", fontWeight: "400", fontSize: "clamp(36px, 3.7cqw, 47px)", lineHeight: ".92", letterSpacing: "-.025em" }}><span data-reveal="80" style={{ display: "block", "--d": "80ms" } as CSSProperties}>Built for</span><span data-reveal="200" style={{ display: "block", fontStyle: "normal", color: "#a8841a", "--d": "200ms" } as CSSProperties}>vertical social.</span></h2>
                 <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#334155", maxWidth: "440px", textWrap: "pretty" }}>9:16 reels for social feeds and WhatsApp. Exterior and lifestyle hero shots that make a listing stop the scroll.</p>
               </div>
-              <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-start", gap: "min(4cqw, 48px)" }}>
-                <div data-reveal="0" style={{ width: "var(--re-phone-w)", padding: "8px", borderRadius: "38px", background: "#071528", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "0ms" } as CSSProperties}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", width: "100%", maxWidth: "960px", marginInline: "auto", justifyItems: "center", alignItems: "start", gap: "24px" }}>
+                <div data-reveal="0" style={{ width: "100%", maxWidth: "280px", padding: "8px", borderRadius: "38px", background: "#071528", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "0ms" } as CSSProperties}>
                   <div style={{ position: "relative", borderRadius: "31px", overflow: "hidden" }}>
                     <Media kind="VIDEO" src="/media/real-estate/reel_exterior.mp4" poster="/media/real-estate/posters/reel_exterior.jpg" ratio="9:16" desc="Mediterranean villa exterior" />
                     <div style={{ position: "absolute", left: "50%", top: "10px", width: "30%", height: "20px", marginLeft: "-15%", borderRadius: "999px", background: "#071528" }}></div>
                   </div>
                 </div>
-                <div data-reveal="160" style={{ width: "var(--re-phone-w)", marginTop: "var(--re-phone-offset)", padding: "8px", borderRadius: "38px", background: "#071528", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "160ms" } as CSSProperties}>
+                <div data-reveal="160" style={{ width: "100%", maxWidth: "280px", padding: "8px", borderRadius: "38px", background: "#071528", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "160ms" } as CSSProperties}>
                   <div style={{ position: "relative", borderRadius: "31px", overflow: "hidden" }}>
                     <Media kind="VIDEO" src="/media/real-estate/reel_presenter.mp4" poster="/media/real-estate/posters/reel_presenter.jpg" ratio="9:16" desc="presenter in a living room by the fireplace" />
+                    <div style={{ position: "absolute", left: "50%", top: "10px", width: "30%", height: "20px", marginLeft: "-15%", borderRadius: "999px", background: "#071528" }}></div>
+                  </div>
+                </div>
+                <div data-reveal="320" style={{ width: "100%", maxWidth: "280px", padding: "8px", borderRadius: "38px", background: "#071528", boxShadow: "0 40px 80px rgba(7,21,40,.35)", "--d": "320ms" } as CSSProperties}>
+                  <div style={{ position: "relative", borderRadius: "31px", overflow: "hidden" }}>
+                    <Media kind="VIDEO" src="/newassets/Canopy House - Website hero.mp4" poster="/newassets/canopy-house-poster.jpg" ratio="9:16" desc="Canopy House property reel" />
                     <div style={{ position: "absolute", left: "50%", top: "10px", width: "30%", height: "20px", marginLeft: "-15%", borderRadius: "999px", background: "#071528" }}></div>
                   </div>
                 </div>
@@ -839,7 +849,7 @@ export default function RealEstateExperience({ posts }: { posts: RealEstatePost[
         
           {/* 11 FINAL CTA */}
           <section id="cta" data-screen-label="11 Final CTA" style={{ position: "relative", minHeight: "var(--re-cta-h)", display: "flex", flexDirection: "column", justifyContent: "center", padding: "min(14cqw, 112px) var(--re-gx) min(10cqw, 80px)", overflow: "hidden", background: "#071528" }}>
-            <Media kind="VIDEO" fill src="/media/real-estate/model_to_film.mp4" poster="/media/real-estate/posters/model_to_film.jpg" ratio="1:1" desc="photoreal film of the house, background" style={{ position: "absolute", inset: "0" }} />
+            <Media kind="VIDEO" fill src="/newassets/Solana-walkthrough-1080p.mp4" poster="/newassets/solana-walkthrough-poster.jpg" ratio="16:9" desc="Solana property walkthrough, background" style={{ position: "absolute", inset: "0" }} />
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(7,21,40,.9) 0%, rgba(7,21,40,.72) 50%, rgba(7,21,40,.96) 100%)" }}></div>
             <div style={{ position: "absolute", inset: "0", pointerEvents: "none", backgroundImage: "var(--re-grain)" }}></div>
             <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "min(5cqw, 60px)" }}>

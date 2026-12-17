@@ -44,6 +44,11 @@
 .re-page .re-desk {
   display: contents;
 }
+@container (max-width: 1100px) {
+  .re-page {
+    --re-photos-cols: minmax(0, 1fr);
+  }
+}
 @container (max-width: 759.98px) {
   .re-page {
     --re-ledger-cols: minmax(0, 1fr);

@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 export type FAQItem = { question: string; answer: string };
 export const pageLabels = {
   problems: "Problems we solve",
@@ -268,7 +270,7 @@ export const about = {
   title: "One team, from the first idea to what comes next.",
   eyebrow: "ABOUT DETALABS AI",
   description:
-    "DetaLabs AI is an AI and technology company based in Colombo, Sri Lanka. We bring AI engineering, data science, marketing, and web development together so the technical work and the way it reaches people can move in the same direction.",
+    `DetaLabs AI is an AI and technology company based in ${site.location}. We bring AI engineering, data science, marketing, and web development together so the technical work and the way it reaches people can move in the same direction.`,
   heading: "Connected work. Clear decisions.",
   paragraphs: [
     "A useful AI system needs a way into your workflow. A web product needs a clear experience. A campaign needs an offer that delivers. We work across these connections.",
@@ -286,8 +288,8 @@ export const about = {
   titlePill: "what comes next.",
   glanceTitle: "DetaLabs AI at a glance",
   glance: [
-    { label: "Headquarters", value: "Colombo, Sri Lanka" },
-    { label: "Office", value: "Level 12, One Galle Face Tower, 1A Centre Road, Colombo 00200" },
+    { label: "Headquarters", value: site.location },
+    { label: "Office", value: site.address },
     {
       label: "Core expertise",
       value: ["AI Engineering", "Data Science & ML", "Data Engineering", "AI-native Software", "Web Development", "Product Design", "AI Marketing"],

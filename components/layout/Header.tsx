@@ -91,8 +91,8 @@ export default function Header() {
             <Image
               src={site.logo}
               alt={site.name}
-              width={264}
-              height={264}
+              width={1566}
+              height={1038}
               sizes="132px"
               className="brand-logo"
               priority
